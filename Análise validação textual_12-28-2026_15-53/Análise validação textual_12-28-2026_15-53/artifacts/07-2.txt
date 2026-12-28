@@ -1,0 +1,6 @@
+ii  obsidian  1.15.0  amd64
+
+Command 'flatpak' not found, but can be installed with:
+sudo apt install flatpak
+
+lrwxrwxrwx 1 root root 26 Mar 23 2026 /usr/bin/obsidian -> /etc/alternatives/obsidian

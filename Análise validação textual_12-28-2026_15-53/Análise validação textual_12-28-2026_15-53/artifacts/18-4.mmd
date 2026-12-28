@@ -1,0 +1,27 @@
+flowchart TB
+    T["Tarefa identificada"] --> S["Seletor determinístico"]
+    G["Grafo de conhecimento"] --> S
+    P["Política de recuperação"] --> S
+
+    S --> F["Filtrar tipo, versão, estado e escopo"]
+    F --> D["Resolver dependências obrigatórias"]
+    D --> C{"Critérios cobertos?"}
+
+    C -->|Não| L["Identificar informação ausente"]
+    L --> A{"Ampliação autorizada?"}
+    A -->|Sim| S
+    A -->|Não| B["Registrar impedimento"]
+
+    C -->|Sim| M["Contexto mínimo candidato"]
+    M --> AG["Codex ou Claude Code"]
+    AG --> V["Verificação independente"]
+    V --> E["Evidências e métricas"]
+
+    classDef origem fill:#e8f1fb,stroke:#2563eb,color:#0f172a
+    classDef controle fill:#fef3c7,stroke:#d97706,color:#451a03
+    classDef sucesso fill:#ecfdf5,stroke:#059669,color:#064e3b
+    classDef erro fill:#fef2f2,stroke:#dc2626,color:#7f1d1d
+    class T,G,P,AG origem
+    class S,F,D,C,L,A controle
+    class M,V,E sucesso
+    class B erro

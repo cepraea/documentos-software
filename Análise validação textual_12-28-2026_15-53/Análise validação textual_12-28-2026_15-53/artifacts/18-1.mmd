@@ -1,0 +1,13 @@
+flowchart TB
+    ACA["ACA — Ação"] -->|produz| EVI["EVI — Evidência"]
+    VER["VER — Verificação"] -->|verifica| IMP["IMP — Implementação"]
+    VER -->|verifica| CAC["CAC — Critério de aceitação"]
+    VAL["VAL — Validação"] -->|valida| CAC
+    VAL -->|valida| NEC["NEC — Necessidade"]
+    VER -.->|Vínculo a definir| EVI
+    VAL -.->|Vínculo a definir| EVI
+
+    classDef existente fill:#e8f1fb,stroke:#2563eb,color:#0f172a
+    classDef evidencia fill:#fef3c7,stroke:#d97706,color:#451a03
+    class ACA,VER,VAL,IMP,CAC,NEC existente
+    class EVI evidencia

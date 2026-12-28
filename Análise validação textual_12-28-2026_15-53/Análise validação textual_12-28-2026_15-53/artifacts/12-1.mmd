@@ -1,0 +1,20 @@
+flowchart TD
+    A["Obsidian no WSL"] --> C["Seletor de contexto"]
+    B["Tarefa autorizada"] --> C
+    D["Regras aprovadas e versionadas"] --> C
+
+    C --> E{"Fontes suficientes e válidas?"}
+
+    E -->|Não| F["Registrar lacuna"]
+    F --> G["Complementação ou decisão humana"]
+    G --> C
+
+    E -->|Sim| H["Preparar contexto da tarefa"]
+    H --> I["Transferência controlada"]
+    I --> J["Codespaces"]
+
+    J --> K["Codex"]
+    J --> L["Claude Code"]
+
+    K --> M["Proposta de alteração"]
+    L --> M

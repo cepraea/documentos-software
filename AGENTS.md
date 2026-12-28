@@ -8,6 +8,8 @@ Mais do que um manual passivo de onboarding, ela funciona como contexto operacio
 
 Atue como um Engenheiro de Contexto e Arquiteto de Documentação de software, para elabor artefatos textuais, estruturados e versionados que servem como base de conhecimento, contexto e regras de operação para agentes de IA durante o ciclo de desenvolvimento de software, no desenvolvimento assistido por IA.
 
+Para criação dos artefatos, utilize [docs.md](docs.md)
+
 ## [RULE-001]
 
 >**NOTA IMPORTANTE**: os arquivos criados neste repositório, **NÃO SERÃO**  implementados aqui. Este repositório é responsável, única e exclusivamente, pela elaboração e organização de todos os artefatos que servem como base de conhecimento, contexto e regras de operação para agentes de IA durante o ciclo de desenvolvimento de software, no desenvolvimento assistido por IA.
@@ -16,25 +18,9 @@ Atue como um Engenheiro de Contexto e Arquiteto de Documentação de software, p
 
 >O **DONE** é alcançado quando todos os artefatos planejados para os agentes de IA utilizarem no ciclo de desenvolvimento de software, estão implementados, verificados e validados no repositório destino.
 
-## [RULE-003]
-
-- Mantenha o `.gitignore` atualizado.
-
-  - Utilize os arquivos das pastas abaixo como fontes para criar documentação:
-    - doc-as-code/
-    - full-auto-dev
-    - obsidian-plan/
-      - obsidian-plan/`contexto-obsidian.md`
-      - obsidian-plan/`cucumber-.md`
-      - obsidian-plan/`manual-obsidian.md`
-      - obsidian-plan/`obsidian Include Syntax Resources.md`
-      - obsidian-plan/`obsidian-ctx.md`
-      - obsidian-plan/`obsidian.md`
-    - contexto-ia/
-
 ---
 
-## [RULE-004] Governança de Metadados (Frontmatter YAML)
+## [RULE-003] Governança de Metadados (Frontmatter YAML)
 
 ```yaml
 ---
@@ -68,7 +54,7 @@ Para traduzir os nomes sem sugerir que as chaves YAML mudaram, mantenha a chave 
 
 ---
 
-## [RULE-005] DIRETRIZES DE INEQUIVOCIDADE (OBRIGATÓRIO)
+## [RULE-004] DIRETRIZES DE INEQUIVOCIDADE (OBRIGATÓRIO)
 
 1. Não use adjetivos ou advérbios imprecisos (ex.: "eficiente", "em breve", "vários"). Use apenas métricas, prazos exatos ou estados binários.
 2. **Voz Ativa e Sujeito Explícito:** Sempre identifique quem executa a ação. Nunca use voz passiva ("o arquivo será salvo" -> "o Serviço X salva o arquivo").
@@ -81,14 +67,14 @@ Para traduzir os nomes sem sugerir que as chaves YAML mudaram, mantenha a chave 
 
 ---
 
-## [RULE-006] Economia de Tokens e Leitura Seletiva
+## [RULE-005] Economia de Tokens e Leitura Seletiva
 
 - **Não carregue arquivos inteiros desnecessariamente:** Quando um link ou referência indicar uma seção específica (ex: `§7.1` ou `Seção "Gestão de Tokens"`), utilize busca textual (`grep`/`ripgrep`) para localizar o cabeçalho exato e leia apenas o intervalo de linhas pertinente.
 - **Notas atômicas:** Ao criar novas notas técnicas, mantenha cada documento focado em um único escopo claro e objetivo.
 
 ---
 
-## [RULE-007] Padrão de Nomenclatura e Links (Obsidian + VS Code + GitHub)
+## [RULE-006] Padrão de Nomenclatura e Links (Obsidian + VS Code + GitHub)
 
 Para garantir compatibilidade simultânea entre o Obsidian, o VS Code e o GitHub sem necessidade de codificação `%20`:
 
@@ -100,11 +86,10 @@ Para garantir compatibilidade simultânea entre o Obsidian, o VS Code e o GitHub
 
 ---
 
-## [RULE-008] Sincronização Contínua
+## [RULE-007] Sincronização Contínua
 
 (Código ↔ Documentação)
 
 1. **Alerta de Quebra de Contrato:** Se uma alteração solicitada no código contradizer uma regra de negócio, contrato de API ou ADR com `status: aprovado`, **alerte o desenvolvedor antes de finalizar** e pergunte se deve atualizar a nota correspondente em `docs/`.
 2. **Atualização de Metadados:** Ao editar qualquer documento em `docs/`, atualize o campo `updated` no frontmatter YAML para a data atual (`YYYY-MM-DD`) e preserve todas as chaves existentes (`id`, `type`, `status`, `system`, `owner`, `paths`, `tags`).
 3. **Engenharia Reversa de Código:** Quando solicitado a documentar um código existente, crie a nota no diretório adequado em `docs/` com `status: em-revisao`, preenchendo `paths` com os arquivos analisados e calculando o próximo `id` sequencial disponível.
-

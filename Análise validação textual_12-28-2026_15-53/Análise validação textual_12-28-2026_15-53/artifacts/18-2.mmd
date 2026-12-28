@@ -1,0 +1,13 @@
+flowchart TB
+    PRB["PRB"] -->|motiva| ACA["ACA"]
+    ACA -->|expoe| PRB
+    ACA -->|produz| ARQ["ARQ"]
+    ARQ -->|determina| REQ["REQ"]
+    REQ -->|especifica| IMP["IMP"]
+    IMP -->|implementa| REQ
+    IMP -->|implementa| ARQ
+    ARQ -->|fundamenta| DEC["DEC"]
+    DEC -->|determina| IMP
+
+    classDef entidade fill:#e8f1fb,stroke:#2563eb,color:#0f172a
+    class PRB,ACA,ARQ,REQ,IMP,DEC entidade

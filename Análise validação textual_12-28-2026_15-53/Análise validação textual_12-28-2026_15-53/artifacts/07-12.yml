@@ -1,0 +1,14 @@
+---
+id: DOC-001
+title: Título Técnico do Documento
+type: adr # opcoes: adr | arquitetura | api | runbook | requisito | guia
+status: rascunho # opcoes: rascunho | em-revisao | aprovado | obsoleto
+version: 1.0.0
+system: nome-do-sistema
+owner: "@seu-usuario"
+created: 2026-12-26
+updated: 2026-12-26
+tags:
+  - docs/tecnica
+aliases: []
+---

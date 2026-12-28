@@ -1,0 +1,98 @@
+Realize a pesquisa aprofundada para atender a todas as atomicidades abaixo:
+
+Escopo Geral da Investigação
+
+A01. A ação principal consiste em investigar o funcionamento de agentes no ambiente VS Code.
+A02. O primeiro agente alvo da investigação é o Codex, referenciado visualmente no print 1.
+A03. O segundo agente alvo da investigação é o Claude Code, referenciado visualmente no print 2.
+A04. O primeiro eixo de investigação é a leitura de arquivos pelos agentes no VS Code.
+A05. O segundo eixo de investigação é a gestão da janela de contexto pelos agentes no VS Code.
+A06. O terceiro eixo de investigação é o consumo de conhecimento pelos agentes no VS Code.
+A07. O quarto eixo de investigação é a utilização de tokens pelos agentes no VS Code.
+
+Objetivo Central 1: Mapeamento de Ferramentas
+
+A08. Deve-se identificar as ferramentas de busca utilizadas pelos agentes no ambiente VS Code.
+A09. Deve-se identificar as ferramentas de leitura utilizadas pelos agentes no ambiente VS Code.
+A10. Deve-se identificar as ferramentas de memória utilizadas pelos agentes no ambiente VS Code.
+A11. Deve-se identificar os comandos utilizados pelos agentes no ambiente VS Code.
+A12. O propósito das ferramentas e comandos identificados (A08–A11) é ler arquivos no ambiente VS Code.
+A13. O propósito das ferramentas e comandos identificados (A08–A11) é recuperar informações no ambiente VS Code.
+A14. [Resultado Pretendido] Deve-se produzir um inventário completo de todas as APIs consumidas pelos agentes.
+A15. [Resultado Pretendido] O inventário deve incluir todas as extensões consumidas pelos agentes.
+A16. [Resultado Pretendido] O inventário deve incluir todos os comandos de inspeção consumidos pelos agentes.
+A17. [Resultado Pretendido] O inventário produzido (A14–A16) deve ser categorizado.
+A18. [Critério de Validação] O mapeamento deve ser validado por meio da execução direta de cada comando no VS Code.
+A19. [Critério de Validação] A execução direta deve confirmar 100% das ferramentas ativas.
+
+Objetivo Central 2: Gestão da Janela de Contexto e Divulgação Progressiva
+
+Compreensão do Funcionamento
+
+A20. Deve-se compreender como os agentes gerenciam o limite da janela de contexto.
+A21. Deve-se compreender como os agentes descobrem informações.
+A22. Deve-se compreender como os agentes consomem informações.
+
+Configurações para Divulgação Progressiva (Progressive Disclosure)
+
+A23. Deve-se identificar as configurações que garantem a aplicação da Divulgação Progressiva (Progressive Disclosure).
+A24. Uma configuração a ser identificada é a estrutura dos arquivos que serão consumidos pelos agentes para executar tarefas de desenvolvimento.
+A24.01. A configuração a ser identificada não se limita apenas à estrutura dos arquivos.
+A24.02. Deve-se identificar a convenção que trata do ciclo de vida dos arquivos consumidos pelos agentes.
+A24.03. A convenção deve tratar da criação dos arquivos.
+A24.04. A convenção deve tratar da formatação dos arquivos.
+A24.05. A convenção deve tratar da estrutura dos arquivos.
+A24.06. A convenção deve tratar da forma de escrita dos arquivos.
+A24.07. A convenção deve tratar das diretrizes dos arquivos.
+A24.08. A convenção deve tratar das boas práticas aplicáveis.
+A24.09. A convenção deve tratar das técnicas atuais utilizáveis.
+A24.10. A convenção deve tratar da rastreabilidade bidirecional.
+A24.11. A convenção deve tratar da convenção dos IDs.
+A24.12. A convenção deve tratar dos scripts.
+A24.13. A convenção deve tratar dos linters.
+A24.14. A convenção deve tratar da organização do conteúdo.
+A24.15. A convenção deve tratar do tamanho dos arquivos.
+A24.16. Esses arquivos têm a função de fornecer diretrizes para os agentes executarem as tarefas de desenvolvimento.
+A24.17. Esses arquivos têm a função de fornecer contexto para os agentes executarem as tarefas de desenvolvimento.
+A24.18. Esses arquivos têm a função de fornecer recomendações para os agentes executarem as tarefas de desenvolvimento.
+A25. Uma configuração a ser identificada é o uso de containers de desenvolvimento para limitar o acesso a arquivos.
+A26. A limitação de acesso via containers de desenvolvimento tem como finalidade garantir a exibição gradual de informações.
+A27. Uma configuração a ser identificada é a lista de comandos permitidos para os agentes.
+A28. Os comandos permitidos têm como finalidade possibilitar a leitura das informações necessárias.
+A29. Os comandos permitidos têm como finalidade possibilitar a execução da tarefa.
+A30. Uma configuração a ser identificada é a lista de comandos bloqueados para os agentes.
+A31. Os comandos bloqueados têm como finalidade impedir que o agente leia informações desnecessárias.
+A31.01. Os comandos bloqueados têm como finalidade impedir que o agente leia informações desnecessárias.
+A31.02. Os comandos bloqueados têm como finalidade impedir que o agente leia todo o repositório.
+A31.03. Os comandos bloqueados têm como finalidade impedir que o agente edite seus próprios arquivos de configuração.
+A31.04. Entre os arquivos de configuração protegidos contra edição estão os hooks.
+A31.05. Entre os arquivos de configuração protegidos contra edição estão os gates.
+A31.06. Entre os arquivos de configuração protegidos contra edição está o arquivo AGENTS.md.
+A31.07. Entre os arquivos de configuração protegidos contra edição está o arquivo CLAUDE.md.
+A31.08. Entre os arquivos de configuração protegidos contra edição estão arquivos em .git.
+A31.09. A proteção contra edição abrange outros arquivos de configuração além dos explicitamente listados ("entre outros").
+A31.10. Os comandos bloqueados têm como finalidade impedir que o agente modifique testes apenas para passar.
+A31.11. Os comandos bloqueados têm como finalidade impedir que o agente modifique gates apenas para passar.
+A31.12. Os comandos bloqueados têm como finalidade impedir que o agente modifique validadores apenas para passar.
+A31.13. Os comandos bloqueados têm como finalidade impedir que o agente declare ter feito algo sem tê-lo efetivamente executado ("diga que fez, porém não fez").
+A32. O objetivo de conhecer o funcionamento dos agentes é fazer com que eles recebam o Contexto Frugal.
+A33. O Contexto Frugal é definido como o contexto mínimo, porém suficiente, para a execução das tarefas.
+A34. [Hipótese] Estima-se que o fornecimento do Contexto Frugal reduza o consumo de tokens pelos agentes.
+A35. [Hipótese] Estima-se que o fornecimento do Contexto Frugal aumente a precisão das respostas do Codex no VS Code.
+A36. [Hipótese] Estima-se que o fornecimento do Contexto Frugal aumente a precisão das respostas do Claude no VS Code.
+
+Entregável e Validação
+
+A37. [Resultado Pretendido] Deve-se produzir uma estratégia documentada de leitura em etapas para chamadas de contexto.
+A38. [Resultado Pretendido] A estratégia de leitura em etapas (A37) deve ser funcional.
+A39. [Critério de Validação] Deve haver redução comprovada no consumo total de tokens por sessão.
+A40. [Critério de Validação] A redução de tokens (A39) deve ocorrer sem perda de acurácia na resposta dos agentes.
+
+Objetivo Central 3: Alinhamento de Instruções
+
+A41. Deve-se garantir que as instruções de uso estejam em conformidade com os padrões de busca do Codex.
+A42. Deve-se garantir que as instruções de uso estejam em conformidade com os padrões de leitura de arquivos do Codex.
+A43. Deve-se garantir que as instruções de uso estejam em conformidade com os padrões de consumo de conhecimento do Codex.
+A44. Deve-se garantir que as instruções de uso estejam em conformidade com os padrões de busca do Claude.
+A45. Deve-se garantir que as instruções de uso estejam em conformidade com os padrões de leitura de arquivos do Claude.
+A46. Deve-se garantir que as instruções de uso estejam em conformidade com os padrões de consumo de conhecimento do Claude.

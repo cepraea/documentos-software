@@ -1,0 +1,70 @@
+flowchart TD
+    subgraph P["1. Autoridade e planejamento"]
+        U["Usuário"]
+        PJ["GitHub Project"]
+        IS["GitHub Issues"]
+        U --> PJ
+        PJ --> IS
+    end
+
+    subgraph K["2. Conhecimento de engenharia"]
+        OB["Obsidian no WSL"]
+        MD["Documentação Markdown"]
+        ID["Índice reconstruível"]
+        OB --> MD
+        MD --> ID
+    end
+
+    subgraph S["3. Preparação do contexto"]
+        SE["Seletor de contexto"]
+        VA{"Fontes e autorização válidas?"}
+        CT["Contexto mínimo da tarefa"]
+        MF["Manifesto de seleção"]
+        SE --> VA
+        VA -->|Sim| CT
+        VA -->|Não| PE["Pendência identificada"]
+        SE --> MF
+    end
+
+    subgraph A["4. Execução remota no Produto A"]
+        CS["GitHub Codespaces"]
+        CX["Codex"]
+        CL["Claude Code"]
+        PR["Proposta de alteração"]
+        CS --> CX
+        CS --> CL
+        CX --> PR
+        CL --> PR
+    end
+
+    subgraph B["5. Governança independente"]
+        RG["Regras canônicas"]
+        TS["Testes protegidos"]
+        VI["Validador do Repositório B"]
+        APP["GitHub App"]
+        CH["Verificação oficial"]
+        RG --> VI
+        TS --> VI
+        VI --> APP
+        APP --> CH
+    end
+
+    subgraph D["6. Aceite e entrega"]
+        RV["Revisão humana"]
+        AC{"Aceite autorizado?"}
+        EN["Integração e entrega"]
+        RV --> AC
+        AC -->|Sim| EN
+        AC -->|Não| CO["Correção ou revisão"]
+    end
+
+    IS --> SE
+    ID --> SE
+    RG -->|"Conteúdo autorizado"| SE
+    CT --> CS
+    PR --> VI
+    MF --> VI
+    CH --> RV
+    PE --> U
+    CO --> IS
+    EN -->|"Evidências"| IS

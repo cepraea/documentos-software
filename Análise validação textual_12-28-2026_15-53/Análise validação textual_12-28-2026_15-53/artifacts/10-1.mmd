@@ -1,0 +1,30 @@
+flowchart TD
+    A["Obsidian<br/>Documentação e conhecimento"]
+    B["Usuário<br/>Objetivo, escopo e critérios de aceite"]
+    C["Git<br/>Código-fonte"]
+    D["Indexador local"]
+    E["Seletor de contexto"]
+    F["Contexto específico da tarefa"]
+    G["Codex no VS Code"]
+    H["Claude Code no VS Code"]
+    I["Verificação independente"]
+    J["Evidências"]
+    K["Decisão humana"]
+
+    A --> D
+    D --> E
+    B --> E
+    C --> E
+    E --> F
+    F --> G
+    F --> H
+    G --> I
+    H --> I
+    I --> J
+    J --> K
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#000
+    style D fill:#ccfbf1,stroke:#0f766e,color:#000
+    style E fill:#ccfbf1,stroke:#0f766e,color:#000
+    style F fill:#dcfce7,stroke:#16a34a,color:#000
+    style K fill:#fef3c7,stroke:#d97706,color:#000

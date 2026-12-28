@@ -1,0 +1,29 @@
+Codex e Claude: Contexto Frugal 
+Pesquisar sites
+(1) Investigar a arquitetura oficial das extensões do OpenAI Codex (em modo local sob WSL/Ubuntu, conforme referência visual) e do Anthropic Claude Code no VS Code para compilar um inventário completo e categorizado de ferramentas, APIs e comandos de leitura e recuperação de informações (A01–A19):
+   (a) catalogar todas as ferramentas nativas de busca (glob, grep/ripgrep, busca por símbolos/LSP), leitura de arquivos, execução de shell e memória persistente/de sessão de cada agente
+   (b) mapear as APIs do VS Code, extensões dependentes, integrações MCP e comandos de inspeção consumidos por ambos os agentes
+   (c) levantar os mecanismos oficiais de diagnóstico, logs de execução, transcrições de chamadas de ferramentas e comandos de verificação que estruturam um protocolo prático para confirmar diretamente no VS Code 100% das ferramentas ativas
+(2) Analisar em profundidade como Codex e Claude Code descobrem informações, consomem conhecimento e gerenciam os limites da janela de contexto e o orçamento de tokens no VS Code (A05–A07, A20–A22):
+   (a) hierarquia, precedência e gatilhos de descoberta automática de arquivos de contexto e regras (como AGENTS.md, CLAUDE.md, diretórios .claude/ e .codex/, regras por subdiretório, skills e comandos personalizados)
+   (b) mecanismos de gerenciamento de limite de contexto, incluindo compactação automática e manual, truncamento de saídas de ferramentas, cache de prompt, delegação a subagentes e carregamento sob demanda
+   (c) decomposição do consumo de tokens por camada (instruções de sistema, definições de ferramentas/MCP, histórico conversacional, leituras de arquivos e raciocínio) e identificação dos principais pontos de desperdício em repositórios locais
+(3) Pesquisar e consolidar a convenção completa do ciclo de vida dos arquivos de diretrizes, contexto e recomendações voltados à Divulgação Progressiva (A23–A24.18):
+   (a) padrões atuais de criação, estrutura modular (índices enxutos e roteamento por demanda), formatação (Markdown estruturado e frontmatter), estilo de escrita prescritivo, organização do conteúdo e limites recomendados de tamanho por arquivo
+   (b) práticas de rastreabilidade bidirecional e convenções padronizadas de IDs conectando diretrizes, especificações, código, testes e auditorias
+   (c) ecossistema de boas práticas, técnicas contemporâneas, scripts de verificação e linters automatizados (validação estrutural, de estilo, de links e de orçamento de tamanho) aplicáveis a esses arquivos
+(4) Investigar configurações de containers de desenvolvimento (Dev Containers) integrados ao VS Code e WSL para restringir o acesso a arquivos e impor fisicamente a exibição gradual de informações (A25–A26):
+   (a) técnicas de isolamento de filesystem via devcontainer.json, incluindo montagens seletivas (bind mounts), mascaramento de diretórios com volumes anônimos, montagens somente leitura e escopos de workspace por etapa
+   (b) comportamento e limitações das extensões Codex e Claude Code dentro do servidor remoto de Dev Containers, avaliando impacto sobre sandboxing, desempenho e visibilidade controlada de artefatos
+(5) Mapear os mecanismos nativos de governança, sandboxing, permissões e hooks do Codex e do Claude Code para estruturar listas técnicas de comandos permitidos e bloqueados (A27–A31.13):
+   (a) definição de listas de comandos permitidos (allowlists) que habilitem exclusivamente leitura direcionada de informações necessárias e execução controlada das tarefas de desenvolvimento
+   (b) definição de listas de comandos bloqueados (denylists), regras de permissão de filesystem e hooks de pré-execução para impedir leitura de dados irrelevantes, varredura integral do repositório e edição pelo agente de seus próprios arquivos de configuração e governança (hooks, gates, AGENTS.md, CLAUDE.md, arquivos em .git e configurações das extensões)
+   (c) controles técnicos contra adulteração de critérios de qualidade (impedir alteração de testes, gates e validadores apenas para forçar aprovação) e mecanismos determinísticos de verificação de evidências para bloquear falsas declarações de conclusão de tarefas
+(6) Examinar evidências empíricas, benchmarks e práticas de engenharia de contexto sobre o Contexto Frugal para fundamentar a estratégia funcional de leitura em etapas e seu método de validação (A32–A40):
+   (a) análise de estudos técnicos e dados comparativos sobre o efeito da Divulgação Progressiva e do contexto mínimo suficiente na redução do consumo de tokens e no ganho de precisão em agentes como Codex e Claude Code
+   (b) estruturação de um fluxo documentado e operacional de leitura em etapas para chamadas de contexto, acompanhado de métricas e protocolo de validação experimental (consumo total de tokens por sessão, taxa de acerto, taxa de regressão e aderência ao escopo) para comprovar redução de tokens sem perda de acurácia
+(7) Comparar sistematicamente os padrões nativos de busca, leitura de arquivos e consumo de conhecimento entre Codex e Claude Code no VS Code para estabelecer o alinhamento de instruções (A41–A46):
+   (a) levantamento das semelhanças e divergências operacionais entre os dois agentes na interpretação de instruções, escolha de ferramentas de busca/leitura e uso de memória e comandos customizados
+   (b) definição de padrões de redação e arquitetura de instruções interoperáveis (como alinhar AGENTS.md, CLAUDE.md, ponteiros progressivos e fluxos de aprovação manual) que mantenham conformidade simultânea com ambos os agentes sem duplicação de contexto
+Analisar os resultados
+Criar relatório

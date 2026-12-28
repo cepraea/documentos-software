@@ -1,0 +1,19 @@
+flowchart TD
+    O["Objetivo"] --> D["Decisão autorizada"]
+    D --> R["Requisito"]
+    R --> C["Critério de aceite"]
+    R --> T["Tarefa"]
+    C --> V["Teste previsto"]
+    T --> I["Implementação"]
+    I --> P["Pull Request e revisão"]
+    P --> X["Execução dos testes"]
+    V --> X
+    X --> E["Evidência"]
+    E --> H["Decisão humana"]
+    H --> L["Entrega"]
+
+    T -.-> S["Seletor de contexto"]
+    R -.-> S
+    C -.-> S
+    D -.-> S
+    V -.-> S

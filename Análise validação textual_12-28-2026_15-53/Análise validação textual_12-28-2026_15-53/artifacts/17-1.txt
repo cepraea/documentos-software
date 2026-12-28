@@ -1,0 +1,157 @@
+flowchart TB
+    %% =================================================================
+    %% 1. CONTRATO DE RECIPROCIDADE (ETAPA 7)
+    %% =================================================================
+    subgraph SG_ETAPA7 ["1. Regra de Reciprocidade Obrigatória — Verificação na Etapa 7"]
+        direction LR
+        ORIG_A["Registro A<br/>(Origem)"]
+        DEST_B["Registro B<br/>(Destino)"]
+        E7_GATE{"Etapa 7<br/>Auditoria de Reciprocidade"}
+        E7_OK["Aprovado:<br/>par A → B e B ← A exatos"]
+        E7_ERR["Reprovado:<br/>vínculo órfão ou inverso divergente"]
+
+        ORIG_A -->|"Declara vínculo direto (A → B)"| DEST_B
+        DEST_B -.->|"Exige par inverso exato (B ← A)"| ORIG_A
+        DEST_B --> E7_GATE
+        E7_GATE -->|"Par correspondente existe"| E7_OK
+        E7_GATE -->|"Ausente ou incompatível"| E7_ERR
+    end
+
+    %% =================================================================
+    %% 2. CADEIA LÓGICA PRINCIPAL (10 PARES RECÍPROCOS)
+    %% =================================================================
+    subgraph SG_CADEIA ["2. Cadeia Lógica Principal (10 Pares Direto → / Inverso ←)"]
+        direction LR
+
+        %% Entidades da cadeia
+        NEC["NEC"]
+        PRB["PRB"]
+        MOT["MOT"]
+        EVI["EVI"]
+        JUS["JUS"]
+        REQ["REQ"]
+        DEC["DEC"]
+        ARQ["ARQ"]
+        CON["CON"]
+        INT["INT"]
+        CAC["CAC"]
+        ACA["ACA"]
+        IMP["IMP"]
+        VER["VER"]
+        VAL["VAL"]
+
+        %% 1. origina / originado_por (arestas exatas sem cruzar PRB -> ACA)
+        NEC -->|"→ origina<br/>← originado_por"| REQ
+        NEC -->|"→ origina<br/>← originado_por"| ACA
+        PRB -->|"→ origina<br/>← originado_por"| REQ
+
+        %% 2. expoe / exposto_por
+        R_EXP(["→ expoe<br/>← exposto_por"])
+        EVI --> R_EXP
+        ACA --> R_EXP
+        VER --> R_EXP
+        R_EXP --> PRB
+
+        %% 3. motiva / motivado_por
+        R_MOT(["→ motiva<br/>← motivado_por"])
+        MOT --> R_MOT
+        PRB --> R_MOT
+        NEC --> R_MOT
+        R_MOT --> DEC
+        R_MOT --> ACA
+
+        %% 4. fundamenta / fundamentado_por
+        R_FUN(["→ fundamenta<br/>← fundamentado_por"])
+        EVI --> R_FUN
+        JUS --> R_FUN
+        ARQ --> R_FUN
+        R_FUN --> DEC
+        R_FUN --> CON
+        R_FUN --> INT
+
+        %% 5. especifica / especificado_por
+        R_ESP(["→ especifica<br/>← especificado_por"])
+        REQ --> R_ESP
+        ARQ --> R_ESP
+        R_ESP --> CAC
+        R_ESP --> IMP
+
+        %% 6. determina / determinado_por
+        R_DET(["→ determina<br/>← determinado_por"])
+        DEC --> R_DET
+        ARQ --> R_DET
+        R_DET --> IMP
+        R_DET --> ACA
+        R_DET --> REQ
+
+        %% 7. implementa / implementado_por
+        R_IMP(["→ implementa<br/>← implementado_por"])
+        IMP --> R_IMP
+        R_IMP --> REQ
+        R_IMP --> ARQ
+        R_IMP --> DEC
+
+        %% 8. verifica / verificado_por
+        R_VER(["→ verifica<br/>← verificado_por"])
+        VER --> R_VER
+        R_VER --> IMP
+        R_VER --> REQ
+        R_VER --> CAC
+
+        %% 9. valida / validado_por
+        R_VAL(["→ valida<br/>← validado_por"])
+        VAL --> R_VAL
+        R_VAL --> NEC
+        R_VAL --> CAC
+        R_VAL --> DEC
+
+        %% 10. produz / produzido_por
+        R_PRO(["→ produz<br/>← produzido_por"])
+        ACA --> R_PRO
+        R_PRO --> IMP
+        R_PRO --> EVI
+        R_PRO --> CON
+        R_PRO --> ARQ
+    end
+
+    %% =================================================================
+    %% 3. VÍNCULOS TRANSVERSAIS E GOVERNANÇA (4 PARES RECÍPROCOS)
+    %% =================================================================
+    subgraph SG_TRANS ["3. Vínculos Transversais e Governança (4 Pares Direto → / Inverso ←)"]
+        direction LR
+
+        %% 11. substitui / substituido_por
+        NOVO["DEC / IMP / ARQ<br/>(versão nova)"]
+        HIST["Versão histórica<br/>anterior"]
+        NOVO -->|"→ substitui<br/>← substituido_por"| HIST
+
+        %% 12. depende_de / condiciona
+        DEP_A["Registro A"]
+        DEP_B["Registro B<br/>(dependência técnica/lógica não linear)"]
+        DEP_A -->|"→ depende_de<br/>← condiciona"| DEP_B
+
+        %% 13. contradiz / contradito_por
+        CONF_A["Fonte A<br/>(ex.: NB-AUTODEV)"]
+        CONF_B["Fonte B<br/>(ex.: NB-ARQ)"]
+        CONF_A -->|"→ contradiz<br/>← contradito_por"| CONF_B
+
+        %% 14. registra_lacuna / lacuna_em
+        ANY_REG["Qualquer registro"]
+        LAC["LAC-NNN"]
+        ANY_REG -->|"→ registra_lacuna<br/>← lacuna_em"| LAC
+    end
+
+    %% =================================================================
+    %% ESTILOS VISUAIS
+    %% =================================================================
+    classDef entidade fill:#e8f1fb,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
+    classDef vinculo fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#451a03
+    classDef governanca fill:#f3e8ff,stroke:#7c3aed,stroke-width:1.5px,color:#2e1065
+    classDef gate fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#064e3b
+    classDef erro fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px,color:#7f1d1d
+
+    class NEC,PRB,MOT,EVI,JUS,REQ,DEC,ARQ,CON,INT,CAC,ACA,IMP,VER,VAL,ORIG_A,DEST_B entidade
+    class R_EXP,R_MOT,R_FUN,R_ESP,R_DET,R_IMP,R_VER,R_VAL,R_PRO vinculo
+    class NOVO,HIST,DEP_A,DEP_B,CONF_A,CONF_B,ANY_REG,LAC governanca
+    class E7_GATE,E7_OK gate
+    class E7_ERR erro
