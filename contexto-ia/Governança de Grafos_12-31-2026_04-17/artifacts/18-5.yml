@@ -1,0 +1,14 @@
+---
+schema_version: "1.0"
+system: "CMS"
+id: "LAC-004"
+type: "LAC"
+title: "Falta ratificação formal da emenda T45/T46 no diagrama"
+status: "VIGENTE"
+updated_at: "2026-12-29T16:15:00-03:00"
+blocking: true
+requires: []
+relations:
+  lacuna_em:
+    - "CMS:ARQ-000"
+---

@@ -1,0 +1,8 @@
+ator_id: "ver:ci-runner-01"
+veredito: "APROVADO"
+depende_de:
+  - "CMS:EVI-022"
+verifica:
+  - "CMS:IMP-022"
+  - "CMS:REQ-022"
+  - "CMS:CAC-022-01"

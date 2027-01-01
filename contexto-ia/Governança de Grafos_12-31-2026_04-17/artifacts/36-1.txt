@@ -1,0 +1,35 @@
+/home/davis/davis/
+├── .obsidian/
+│   └── types.json                  # Registro global de tipos de propriedade do cofre
+├── _modelos/
+│   └── arq-cms/                    # 16 arquivos TPL-*.md (fora do escopo do Indexador)
+│       ├── TPL-NEC.md
+│       ├── ...
+│       └── TPL-LAC.md
+└── projetos/
+    └── {sistema}/                  # Raiz varrida pelo Indexador SQLite (ex.: CMS)
+        ├── 01-origem/
+        │   ├── necessidades/       # NEC
+        │   ├── problemas/          # PRB
+        │   └── motivacoes/         # MOT
+        ├── 02-fundamentacao/
+        │   ├── evidencias/         # EVI (notas .md; arquivos brutos ficam em /controle)
+        │   ├── justificativas/     # JUS
+        │   ├── conclusoes/         # CON
+        │   └── interpretacoes/     # INT
+        ├── 03-especificacao/
+        │   ├── requisitos/         # REQ
+        │   ├── decisoes/           # DEC
+        │   ├── arquitetura/        # ARQ
+        │   └── criterios-aceite/   # CAC
+        ├── 04-execucao/
+        │   ├── acoes/              # ACA
+        │   ├── implementacoes/     # IMP
+        │   ├── verificacoes/       # VER
+        │   └── validacoes/         # VAL
+        ├── 05-governanca/
+        │   └── lacunas/            # LAC
+        └── _arquivo/               # Notas com status: "SUBSTITUIDO" (histórico R11)
+            ├── decisoes/
+            ├── arquitetura/
+            └── implementacoes/

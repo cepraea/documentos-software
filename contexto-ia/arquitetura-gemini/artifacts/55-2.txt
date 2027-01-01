@@ -1,0 +1,49 @@
+# language: pt
+@REQ-VID-001 @primeira-passagem
+Funcionalidade: Marcação temporal de lances e 4 fases do jogo na primeira passagem
+  Como treinador de Handebol de Praia
+  Quero abrir um vídeo local, marcar início e fim de cada lance automaticamente e selecionar entre as 4 fases do jogo na tela
+  Para construir o acervo de lances sem digitar tempos nem alterar o vídeo original
+
+  Regra: A tela deve exibir os 4 botões oficiais de fase para marcação rápida
+    @CA-001D @RF-012
+    Cenário: Exibir e acionar os 4 botões de fase do jogo na tela de marcação
+      Dado que o treinador abriu a tela de marcação com um vídeo local carregado
+      Então a tela deve exibir os botões de fase "Ataque Posicionado", "Defesa Posicionada", "Transição Ofensiva" e "Transição Defensiva"
+      Quando o treinador marca um lance de "00:10" até "00:22" selecionando o botão "Ataque Posicionado" para "CEPRAEA"
+      Então o lance é salvo com o segmento de fase "Ataque Posicionado" sem exigir digitação manual do nome da fase
+
+  Regra: Um lance deve ser marcado com captura automática de tempo e preservado como clipe virtual
+    @CA-001 @RF-008 @RF-009 @RF-024 @RF-030
+    Cenário: Marcar e salvar um lance a partir de um vídeo local sem digitar timestamps
+      Dado que existe um jogo cadastrado com um vídeo local carregado no reprodutor
+      Quando o treinador aciona "Marcar início" no instante "00:12" do vídeo
+      E aciona "Marcar fim" no instante "00:24" do vídeo
+      E informa a posse de bola como "CEPRAEA" e salva o lance
+      Então o lance é salvo com identificador único e intervalo de "00:12" até "00:24"
+      E o treinador consegue reproduzir esse lance como clipe virtual a partir de "00:12" até "00:24"
+      E o arquivo de vídeo original permanece inalterado
+
+    @CA-001 @RF-008 @RF-009 @erro
+    Cenário: Impedir salvamento quando o instante final não é posterior ao inicial
+      Dado que existe um jogo cadastrado com um vídeo local carregado no reprodutor
+      Quando o treinador marca início em "00:30" e tenta marcar fim em "00:25"
+      Então o sistema rejeita o salvamento exibindo aviso de intervalo temporal inválido
+      E nenhum lance inválido é gravado no acervo
+
+  Regra: Um mesmo lance suporta múltiplos segmentos de fase e sobreposição entre equipes (TAX-003)
+    @CA-001B @TAX-003 @RF-010 @RF-011 @RF-012
+    Cenário: Registrar transição seguida de ataque posicionado no mesmo lance sem duplicar o lance
+      Dado que o treinador marcou um lance único de "01:05" até "01:28" com posse "CEPRAEA"
+      Quando aciona "Transição Ofensiva" para "CEPRAEA" de "01:05" até "01:13"
+      E aciona "Ataque Posicionado" para "CEPRAEA" de "01:13" até "01:28"
+      E aciona "Transição Defensiva" para "Adversário" de "01:05" até "01:16"
+      Então o acervo mantém exatamente 1 lance canônico com 3 segmentos de fase associados
+
+  Regra: Ajustar limites temporais preserva a identidade canônica do lance
+    @CA-001C @RF-013
+    Cenário: Corrigir início e fim de um lance já salvo sem perder seu identificador
+      Dado que existe um lance salvo com identificador estável e intervalo de "02:10" até "02:22"
+      Quando o treinador ajusta o início para "02:08" e o fim para "02:25" e salva
+      Então o lance mantém o mesmo identificador original
+      E o clipe virtual passa a reproduzir o intervalo de "02:08" até "02:25"

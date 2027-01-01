@@ -16,7 +16,7 @@ __pycache__
 .taskplane/
 .venv/
 .vscode/
-contexto-ia/
+
 copilot/
 cucumber-artifacts/
 doc-as-code/

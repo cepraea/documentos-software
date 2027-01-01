@@ -1,0 +1,6 @@
+TAR-007 • catalogo • corrigir
+Alvo editável   src/catalogo/busca.py
+Apoio           tests/test_busca.py
+Obrigatórios    REQ-022#RN-01, REQ-022#CA-01, ADR-014#REG-01
+Restrição       preservar a assinatura de buscar
+Aceite          CA-01 e verificação da assinatura

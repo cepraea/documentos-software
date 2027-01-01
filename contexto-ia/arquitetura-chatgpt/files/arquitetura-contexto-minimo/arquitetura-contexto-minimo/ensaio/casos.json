@@ -1,0 +1,27 @@
+{
+  "nota": "Catálogo previamente filtrado por sistema. Todas as identidades e aprovações são simuladas. A coleção não contém material do cofre real.",
+  "sistema": "catalogo",
+  "tarefa": "TAR-007",
+  "alvo": "src/catalogo/busca.py",
+  "escrita_permitida": ["src/catalogo/busca.py"],
+  "raiz": "REQ-022",
+  "limite_bytes": 4096,
+  "documentos": [
+    {"id":"REQ-022","status":"aprovado","versao":"1.0.0","aliases":[],"paths":["src/catalogo/busca.py"],"requires":["ADR-014#REG-01"],"secoes":{"RN-01":"A consulta deve comparar o identificador inteiro.","CA-01":"Buscar A1 em uma coleção que contém somente A10 deve retornar vazio."}},
+    {"id":"ADR-014","status":"aprovado","versao":"1.0.0","aliases":[],"paths":[],"requires":[],"secoes":{"REG-01":"Representar ausência de resultado por lista vazia.","REG-02":"Observação independente do caso de busca."}},
+    {"id":"REQ-099","status":"aprovado","versao":"1.0.0","aliases":[],"paths":["src/relatorios/ordem.py"],"requires":[],"secoes":{"RN-11":"Assunto fora da tarefa."}},
+    {"id":"ADR-015","status":"em-revisao","versao":"0.1.0","aliases":[],"paths":["src/catalogo/busca.py"],"requires":[],"secoes":{"REG-11":"Proposta ainda sem aprovação."}}
+  ],
+  "esperado_quando_liberado": ["ADR-014#REG-01","REQ-022#CA-01","REQ-022#RN-01"],
+  "casos": [
+    ["T01","normal","LIBERAR",false],
+    ["T02","duplicar_requisito","ID_DUPLICADO",false],
+    ["T03","retirar_secao","REFERENCIA_AUSENTE",false],
+    ["T04","suspender_decisao","SEM_APROVACAO",false],
+    ["T05","alterar_depois_do_aceite","VERSAO_DIVERGENTE",false],
+    ["T06","criar_ciclo","LIBERAR",true],
+    ["T07","escrever_em_teste","FORA_DO_ESCOPO",false],
+    ["T08","reduzir_orcamento","ORCAMENTO_INSUFICIENTE",false],
+    ["T09","remover_alias_antes_da_aprovacao","LIBERAR",false]
+  ]
+}

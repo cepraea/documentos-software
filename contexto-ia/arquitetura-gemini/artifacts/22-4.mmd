@@ -1,0 +1,17 @@
+flowchart TD
+    P0["<b>Fase 0: setup</b><br/>Validar user-order.md · Propor CLAUDE.md<br/>Escolher ANMS/ANPS/ANGS · Avaliar processos condicionais"]
+    H1(("Humano:<br/>Aprovar setup"))
+    P1["<b>Fase 1: planning</b><br/>Entrevista estruturada + fronteira de domínio<br/>Criar Spec Ch1–2 (EARS) · Revisão <b>R1</b>"]
+    P2["<b>Fase 2: dependency-selection (Condicional)</b><br/>Avaliar HW / IA-LLM / Frameworks · Custos e licenças"]
+    H2(("Humano:<br/>Decisões-chave"))
+    P3["<b>Fase 3: design</b><br/>Classificar camadas CA · Detalhar Spec Ch3–6 (Mermaid + Gherkin)<br/>OpenAPI · Segurança · Observabilidade · WBS · Riscos · Revisão <b>R2/R4/R5</b>"]
+    P4["<b>Fase 4: implementation</b><br/>Código paralelo via git worktree (src/) + Unitários (tests/)<br/>Revisão <b>R2–R5</b> · SCA e varredura de segredos"]
+    P5["<b>Fase 5: testing</b><br/>Testes de integração, sistema e desempenho (k6)<br/>Monitorar defect curve · Revisão <b>R6</b>"]
+    P6["<b>Fase 6: delivery</b><br/>Revisão final <b>R1–R6</b> · Build, deploy e smoke tests<br/>Relatório final"]
+    H3(("Humano:<br/>Aceite UAT"))
+    P7["<b>Fase 7: operation (Condicional)</b><br/>Runbook · Monitoramento · Incidentes · Patches · EOL"]
+    End(["Projeto Concluído"])
+
+    P0 --> H1 --> P1 --> P2 --> H2 --> P3 --> P4 --> P5 --> P6 --> H3
+    H3 -->|"Operação ativa"| P7 --> End
+    H3 -. "Entrega fechada" .-> End

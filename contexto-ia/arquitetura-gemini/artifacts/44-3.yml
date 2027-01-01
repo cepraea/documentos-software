@@ -1,0 +1,9 @@
+tarefa: TAR-007
+sistema: catalogo
+acao: corrigir
+objetivo: "Evitar que a busca de A1 retorne A10"
+requisitos: ["REQ-022"]
+aceite: ["REQ-022#CA-01"]
+leitura: ["src/catalogo/busca.py", "tests/test_busca.py"]
+escrita: ["src/catalogo/busca.py"]
+restricoes: ["Preservar a assinatura da função"]

@@ -1,0 +1,33 @@
+Repositório A — cepraea-beach-pro (GitHub Codespaces · Actions DESATIVADO)
+├── AGENTS.md                        # N0 (<= 150 linhas, :ro no container) — Fonte única p/ Codex e Claude
+├── CLAUDE.md                        # Opcional (<= 25 linhas, :ro, sem @import) ou omitido
+├── .devcontainer/
+│   └── devcontainer.json            # :ro em governança/gates/scripts + shadow mount em legado + postCreateCommand
+├── .claude/                         # (:ro no container)
+│   ├── settings.json                # permissions.allow/deny + sandbox + hooks PreToolUse e Stop
+│   ├── rules/<dominio>.md           # N1 (<= 100 linhas cada, com frontmatter paths:)
+│   └── skills/<fluxo>/SKILL.md      # N2 (<= 250 linhas, sob demanda)
+├── .codex/                          # (:ro no container)
+│   ├── config.toml                  # sandbox_mode="workspace-write", approval_policy="on-request"
+│   └── rules/default.rules          # Toda prefix_rule com decision = "prompt" explícito
+├── gates/
+│   └── stop-verify.sh               # (:ro) Pré-gate anti-fraude local (diff 100% em src/, lint, microtests)
+├── scripts/docs/                    # (:ro) check-token-budget.py, check-traceability.py, check-duplication.py
+├── docs/
+│   ├── regras-canonicas/            # (.gitignore + :ro/chmod 444) Cópia somente leitura vinda do Cofre B
+│   └── specs/<modulo>.md            # N2 (<= 250 linhas): EARS + Mermaid mínimo + IDs (CTX/DIR/REQ)
+├── .github/workflows/
+│   └── audit-dispatch.yml           # (:ro) Canário negativo HTTP 422 (Actions desativado em A)
+└── src/                             # ÚNICA área com permissão de escrita pelo Claude Code / Codex
+
+Repositório B — cepraea-governance (Cofre Privado · Acesso Exclusivo Humano)
+├── REGRAS_DOMINIO.md                # Versão mestre canônica das regras + EARS
+├── behave.ini & requirements.txt    # Configuração do motor BDD (behave + behave-html-pretty-formatter)
+├── features/
+│   ├── *.feature                    # Oráculos BDD declarativos com tags @REQ-* / @CA-*
+│   └── steps/*_steps.py             # Step Definitions oficiais (imutáveis pela IA)
+├── scripts/
+│   ├── publish-check.py             # Emissor do Check Run eud-gate/verified (App ID 5476799)
+│   └── validate-rat.py              # Validador determinístico RAT (V-01 a V-10)
+└── .github/workflows/
+    └── validador-cepraea.yml        # Gatilho manual workflow_dispatch (Job 1 sem PEM + Artifact | Job 2 com PEM)

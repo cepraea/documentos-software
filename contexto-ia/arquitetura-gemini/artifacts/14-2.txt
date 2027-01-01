@@ -1,0 +1,8 @@
+
+---
+
+### Ajustes opcionais antes de colar
+
+* **Usar um domínio seu no lugar do carrinho:** troque o trecho do item 3 (`src/carrinho.py` e `cupom_desconto.feature`) pela regra de negócio real que você quer testar.
+* **Repositório privado confidencial (sem URL pública):** substitua a parte do GitHub Pages no item 3 por *"publique o relatório apenas como Artifact privado do GitHub Actions, sem job de GitHub Pages"*.
+* **Se quiser testar interface web já nesse esqueleto:** adicione no item 1 *"instale também `playwright` e rode `playwright install chromium`"* e peça para o workflow incluir `playwright install --with-deps chromium`.

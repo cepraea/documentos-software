@@ -1,0 +1,33 @@
+flowchart TD
+    Story(["História de Usuário / Necessidade de Negócio"]) --> Disc
+
+    subgraph Disc["1. DESCOBERTA (O que poderia fazer)"]
+        D1["Três Amigos / IA Facilitadora<br/>(Example Mapping · Feature Mapping · OOPSI)"]
+        D2["Levantar Regras, Exemplos Concretos e Contraexemplos"]
+        D3["3 Perguntas Conversacionais:<br/>Contexto · Resultado · Interação Humana"]
+        D4{"Dúvidas / Cartões<br/>Vermelhos abertos?"}
+        D1 --> D2 --> D3 --> D4
+        D4 -- "Sim (decisão humana)" --> D2
+    end
+
+    D4 -- "Não (Mapa pronto)" --> Form
+
+    subgraph Form["2. FORMULAÇÃO (O que deve fazer)"]
+        F1["Redigir cenários Gherkin declarativos<br/>('Imagine que é 1922' — sem detalhes de UI)"]
+        F2["Estruturar Feature / Rule / Background /<br/>Scenario Outline / Given-When-Then + Tags"]
+        F3["Revisão colaborativa para entendimento compartilhado"]
+        F1 --> F2 --> F3
+    end
+
+    F3 --> Auto
+
+    subgraph Auto["3. AUTOMAÇÃO E TESTABILIDADE (O que realmente faz)"]
+        A1["Ligar cenário a Step Definitions (passos atômicos)"]
+        A2["Rodar teste inicial (Falha / Vermelho)"]
+        A3["Implementar código guiado por Microtests (<10ms)<br/>sobre Arquitetura Hexagonal (Ports & Adapters)"]
+        A4["Testes de Domínio/API (Stubs / VCR / MockServer)<br/>+ poucos testes E2E (Playwright)"]
+        A5["Gerar Documentação Viva verificada no CI<br/>(HTML / Allure / Cukedoctor)"]
+        A1 --> A2 --> A3 --> A4 --> A5
+    end
+
+    A5 -->|"Feedback rápido / Regressão segura"| Story

@@ -1,0 +1,775 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arq-cms.local/schemas/frontmatter-ptbr-plano-v1.0.schema.json",
+  "title": "Frontmatter YAML PT-BR Plano — Cofre ARQ-CMS-000 (R01-R15)",
+  "description": "Valida o cabeçalho YAML plano em português BR (apenas tags, aliases e cssclasses em inglês), cobrindo os 15 tipos normativos, LAC, R01-R15 (incluindo comprovado_por/comprova), bloqueio estrutural de aninhamento e checagens locais de AUD-01, AUD-04, AUD-06, AUD-12 e AUD-13.",
+  "type": "object",
+  "required": [
+    "esquema_versao",
+    "sistema",
+    "id",
+    "tipo",
+    "titulo",
+    "status",
+    "responsavel",
+    "criado_em",
+    "atualizado_em",
+    "escopo_universal",
+    "caminhos",
+    "tags"
+  ],
+  "properties": {
+    "esquema_versao": {
+      "const": "1.0"
+    },
+    "sistema": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]+-[0-9A-Z-]+$"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "NEC",
+        "PRB",
+        "MOT",
+        "EVI",
+        "JUS",
+        "REQ",
+        "DEC",
+        "ARQ",
+        "CON",
+        "INT",
+        "CAC",
+        "ACA",
+        "IMP",
+        "VER",
+        "VAL",
+        "LAC"
+      ]
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "RASCUNHO",
+        "VIGENTE",
+        "PRONTO",
+        "CONCLUIDO",
+        "SUBSTITUIDO",
+        "BLOQUEADA",
+        "PENDENTE",
+        "EM_REVISAO",
+        "ACEITA",
+        "DEVOLVIDA"
+      ]
+    },
+    "versao": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+([.-][0-9A-Za-z.-]+)?$"
+    },
+    "responsavel": {
+      "type": "string",
+      "pattern": "^hum:[a-z0-9._-]+$"
+    },
+    "criado_em": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "atualizado_em": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"
+    },
+    "escopo_universal": {
+      "type": "boolean"
+    },
+    "caminhos": {
+      "$ref": "#/$defs/lista_strings_plana"
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9/_-]+$"
+      }
+    },
+    "aliases": {
+      "$ref": "#/$defs/lista_strings_plana"
+    },
+    "cssclasses": {
+      "$ref": "#/$defs/lista_strings_plana"
+    }
+  },
+  "oneOf": [
+    {
+      "title": "NEC — Necessidade",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        {
+          "properties": {
+            "tipo": { "const": "NEC" },
+            "origina": { "$ref": "#/$defs/lista_refs" },
+            "motiva": { "$ref": "#/$defs/lista_refs" },
+            "validado_por": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["CONCLUIDO", "ACEITA"] } }
+          },
+          "then": {
+            "required": ["validado_por"],
+            "properties": {
+              "validado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "PRB — Problema",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        {
+          "properties": {
+            "tipo": { "const": "PRB" },
+            "exposto_por": { "$ref": "#/$defs/lista_refs" },
+            "origina": { "$ref": "#/$defs/lista_refs" },
+            "motiva": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["VIGENTE", "CONCLUIDO", "ACEITA"] } }
+          },
+          "then": {
+            "required": ["exposto_por"],
+            "properties": {
+              "exposto_por": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "MOT — Motivação",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        {
+          "properties": {
+            "tipo": { "const": "MOT" },
+            "motiva": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "const": "VIGENTE" } }
+          },
+          "then": {
+            "required": ["motiva"],
+            "properties": {
+              "motiva": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "EVI — Evidência",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        {
+          "properties": {
+            "tipo": { "const": "EVI" },
+            "artefato_caminho": { "$ref": "#/$defs/artefato_caminho" },
+            "artefato_sha256": { "$ref": "#/$defs/artefato_sha256" },
+            "produzido_por": { "$ref": "#/$defs/lista_ref_max_um" },
+            "expoe": { "$ref": "#/$defs/lista_refs" },
+            "fundamenta": { "$ref": "#/$defs/lista_refs" },
+            "comprova": { "$ref": "#/$defs/lista_refs" }
+          },
+          "dependentRequired": {
+            "artefato_caminho": ["artefato_sha256"],
+            "artefato_sha256": ["artefato_caminho"]
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["VIGENTE", "CONCLUIDO", "ACEITA"] } }
+          },
+          "then": {
+            "required": ["artefato_caminho", "artefato_sha256", "produzido_por"],
+            "properties": {
+              "produzido_por": { "$ref": "#/$defs/lista_ref_unica" }
+            },
+            "anyOf": [
+              {
+                "required": ["expoe"],
+                "properties": { "expoe": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              },
+              {
+                "required": ["fundamenta"],
+                "properties": { "fundamenta": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              },
+              {
+                "required": ["comprova"],
+                "properties": { "comprova": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "JUS — Justificativa",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        {
+          "properties": {
+            "tipo": { "const": "JUS" },
+            "fundamenta": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "const": "VIGENTE" } }
+          },
+          "then": {
+            "required": ["fundamenta"],
+            "properties": {
+              "fundamenta": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "CON — Conclusão",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        {
+          "properties": {
+            "tipo": { "const": "CON" },
+            "fundamentado_por": { "$ref": "#/$defs/lista_refs" },
+            "produzido_por": { "$ref": "#/$defs/lista_ref_max_um" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["VIGENTE", "CONCLUIDO", "ACEITA"] } }
+          },
+          "then": {
+            "required": ["fundamentado_por"],
+            "properties": {
+              "fundamentado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "INT — Interpretação",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        {
+          "properties": {
+            "tipo": { "const": "INT" },
+            "fundamentado_por": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "const": "VIGENTE" } }
+          },
+          "then": {
+            "required": ["fundamentado_por"],
+            "properties": {
+              "fundamentado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "REQ — Requisito",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        {
+          "properties": {
+            "tipo": { "const": "REQ" },
+            "originado_por": { "$ref": "#/$defs/lista_refs" },
+            "determinado_por": { "$ref": "#/$defs/lista_refs" },
+            "especifica": { "$ref": "#/$defs/lista_refs" },
+            "implementado_por": { "$ref": "#/$defs/lista_refs" },
+            "verificado_por": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["VIGENTE", "PRONTO", "CONCLUIDO", "ACEITA"] } }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": ["originado_por"],
+                "properties": { "originado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              },
+              {
+                "required": ["determinado_por"],
+                "properties": { "determinado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["PRONTO", "CONCLUIDO", "ACEITA"] } }
+          },
+          "then": {
+            "required": ["especifica"],
+            "properties": {
+              "especifica": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["CONCLUIDO", "ACEITA"] } }
+          },
+          "then": {
+            "required": ["implementado_por", "verificado_por"],
+            "properties": {
+              "implementado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" },
+              "verificado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "DEC — Decisão",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        { "$ref": "#/$defs/rel_sucessao" },
+        {
+          "required": ["versao"],
+          "properties": {
+            "tipo": { "const": "DEC" },
+            "motivado_por": { "$ref": "#/$defs/lista_refs" },
+            "fundamentado_por": { "$ref": "#/$defs/lista_refs" },
+            "determina": { "$ref": "#/$defs/lista_refs" },
+            "implementado_por": { "$ref": "#/$defs/lista_refs" },
+            "validado_por": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["VIGENTE", "ACEITA"] } }
+          },
+          "then": {
+            "required": ["motivado_por", "fundamentado_por"],
+            "properties": {
+              "motivado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" },
+              "fundamentado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "ARQ — Arquitetura",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        { "$ref": "#/$defs/rel_sucessao" },
+        {
+          "required": ["versao"],
+          "properties": {
+            "tipo": { "const": "ARQ" },
+            "produzido_por": { "$ref": "#/$defs/lista_refs" },
+            "fundamenta": { "$ref": "#/$defs/lista_refs" },
+            "especifica": { "$ref": "#/$defs/lista_refs" },
+            "determina": { "$ref": "#/$defs/lista_refs" },
+            "implementado_por": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "const": "VIGENTE" } }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": ["fundamenta"],
+                "properties": { "fundamenta": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              },
+              {
+                "required": ["especifica"],
+                "properties": { "especifica": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              },
+              {
+                "required": ["determina"],
+                "properties": { "determina": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "CAC — Critério de Aceitação",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        {
+          "properties": {
+            "tipo": { "const": "CAC" },
+            "especificado_por": { "$ref": "#/$defs/lista_refs" },
+            "verificado_por": { "$ref": "#/$defs/lista_refs" },
+            "validado_por": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["VIGENTE", "PRONTO", "ACEITA"] } }
+          },
+          "then": {
+            "required": ["especificado_por"],
+            "properties": {
+              "especificado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "const": "ACEITA" } }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": ["verificado_por"],
+                "properties": { "verificado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              },
+              {
+                "required": ["validado_por"],
+                "properties": { "validado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "ACA — Ação",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        {
+          "properties": {
+            "tipo": { "const": "ACA" },
+            "ator_id": { "$ref": "#/$defs/ator_id_geral" },
+            "originado_por": { "$ref": "#/$defs/lista_refs" },
+            "motivado_por": { "$ref": "#/$defs/lista_refs" },
+            "determinado_por": { "$ref": "#/$defs/lista_refs" },
+            "expoe": { "$ref": "#/$defs/lista_refs" },
+            "produz": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["VIGENTE", "PRONTO", "CONCLUIDO", "EM_REVISAO", "ACEITA"] } }
+          },
+          "then": {
+            "required": ["ator_id"],
+            "anyOf": [
+              {
+                "required": ["originado_por"],
+                "properties": { "originado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              },
+              {
+                "required": ["motivado_por"],
+                "properties": { "motivado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              },
+              {
+                "required": ["determinado_por"],
+                "properties": { "determinado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["CONCLUIDO", "ACEITA"] } }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": ["produz"],
+                "properties": { "produz": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              },
+              {
+                "required": ["expoe"],
+                "properties": { "expoe": { "$ref": "#/$defs/lista_refs_obrigatoria" } }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "IMP — Implementação",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        { "$ref": "#/$defs/rel_sucessao" },
+        {
+          "required": ["versao"],
+          "properties": {
+            "tipo": { "const": "IMP" },
+            "ator_id": { "$ref": "#/$defs/ator_id_geral" },
+            "produzido_por": { "$ref": "#/$defs/lista_ref_max_um" },
+            "especificado_por": { "$ref": "#/$defs/lista_refs" },
+            "determinado_por": { "$ref": "#/$defs/lista_refs" },
+            "implementa": { "$ref": "#/$defs/lista_refs" },
+            "verificado_por": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["VIGENTE", "CONCLUIDO", "EM_REVISAO", "ACEITA"] } }
+          },
+          "then": {
+            "required": ["ator_id", "produzido_por", "implementa"],
+            "properties": {
+              "produzido_por": { "$ref": "#/$defs/lista_ref_unica" },
+              "implementa": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "const": "ACEITA" } }
+          },
+          "then": {
+            "required": ["verificado_por"],
+            "properties": {
+              "verificado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "VER — Verificação",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        {
+          "properties": {
+            "tipo": { "const": "VER" },
+            "ator_id": { "$ref": "#/$defs/ator_id_verificador" },
+            "veredito": {
+              "type": "string",
+              "enum": ["APROVADO", "REPROVADO"]
+            },
+            "verifica": { "$ref": "#/$defs/lista_refs" },
+            "expoe": { "$ref": "#/$defs/lista_refs" },
+            "comprovado_por": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["CONCLUIDO", "EM_REVISAO", "ACEITA", "DEVOLVIDA"] } }
+          },
+          "then": {
+            "required": ["ator_id", "veredito", "verifica", "comprovado_por"],
+            "properties": {
+              "verifica": { "$ref": "#/$defs/lista_refs_obrigatoria" },
+              "comprovado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["veredito"],
+            "properties": { "veredito": { "const": "REPROVADO" } }
+          },
+          "then": {
+            "required": ["expoe"],
+            "properties": {
+              "expoe": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "VAL — Validação",
+      "allOf": [
+        { "$ref": "#/$defs/rel_transversais_padrao" },
+        {
+          "properties": {
+            "tipo": { "const": "VAL" },
+            "ator_id": { "$ref": "#/$defs/ator_id_humano" },
+            "veredito": {
+              "type": "string",
+              "enum": ["ACEITA", "DEVOLVIDA"]
+            },
+            "valida": { "$ref": "#/$defs/lista_refs" },
+            "comprovado_por": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "enum": ["CONCLUIDO", "ACEITA", "DEVOLVIDA"] } }
+          },
+          "then": {
+            "required": ["ator_id", "veredito", "valida", "comprovado_por"],
+            "properties": {
+              "valida": { "$ref": "#/$defs/lista_refs_obrigatoria" },
+              "comprovado_por": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "LAC — Lacuna",
+      "allOf": [
+        {
+          "required": ["bloqueante"],
+          "properties": {
+            "tipo": { "const": "LAC" },
+            "bloqueante": { "type": "boolean" },
+            "lacuna_em": { "$ref": "#/$defs/lista_refs" }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": { "status": { "const": "VIGENTE" } }
+          },
+          "then": {
+            "required": ["lacuna_em"],
+            "properties": {
+              "lacuna_em": { "$ref": "#/$defs/lista_refs_obrigatoria" }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "lista_strings_plana": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "ref_canonica": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+:[A-Z]+-[0-9A-Z-]+(#[A-Za-z0-9._-]+)?$"
+    },
+    "lista_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/ref_canonica" }
+    },
+    "lista_refs_obrigatoria": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/ref_canonica" }
+    },
+    "lista_ref_unica": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/ref_canonica" }
+    },
+    "lista_ref_max_um": {
+      "type": "array",
+      "maxItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/ref_canonica" }
+    },
+    "lista_contradicao_resolvida": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9_-]+:[A-Z]+-[0-9A-Z-]+(#[A-Za-z0-9._-]+)?\\|[A-Z0-9_-]+:(DEC|ARQ)-[0-9A-Z-]+(#[A-Za-z0-9._-]+)?$"
+      }
+    },
+    "ator_id_geral": {
+      "type": "string",
+      "pattern": "^(hum|agt|ver):[a-z0-9._-]+$"
+    },
+    "ator_id_verificador": {
+      "type": "string",
+      "pattern": "^(ver|hum):[a-z0-9._-]+$"
+    },
+    "ator_id_humano": {
+      "type": "string",
+      "pattern": "^hum:[a-z0-9._-]+$"
+    },
+    "artefato_caminho": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$",
+      "not": {
+        "pattern": "(^|/)\\.\\.?(/|$)"
+      }
+    },
+    "artefato_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "not": {
+        "const": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "rel_transversais_padrao": {
+      "properties": {
+        "depende_de": { "$ref": "#/$defs/lista_refs" },
+        "condiciona": { "$ref": "#/$defs/lista_refs" },
+        "contradiz": { "$ref": "#/$defs/lista_refs" },
+        "contradito_por": { "$ref": "#/$defs/lista_refs" },
+        "contradicao_resolvida": { "$ref": "#/$defs/lista_contradicao_resolvida" },
+        "registra_lacuna": { "$ref": "#/$defs/lista_refs" }
+      }
+    },
+    "rel_sucessao": {
+      "properties": {
+        "substitui": { "$ref": "#/$defs/lista_refs" },
+        "substituido_por": { "$ref": "#/$defs/lista_ref_max_um" }
+      }
+    }
+  }
+}

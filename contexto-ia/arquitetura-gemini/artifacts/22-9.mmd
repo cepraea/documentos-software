@@ -1,0 +1,8 @@
+flowchart LR
+    FF[".feature<br/>(Texto Gherkin + #language)"] -->|"Scanner"| TK["Tokens<br/>(gherkin-languages.json)"]
+    TK -->|"Parser (Berp)"| AST["AST<br/>(GherkinDocument · Feature · Rule · Scenario · Steps)"]
+    AST -->|"Compiler"| PK["Pickles<br/>(Cenários expandidos com Background + Examples + Tags)"]
+    PK -->|"TestCase Builder"| TC["TestCases<br/>(Vinculados a Step Definitions + Hooks + World/Context)"]
+    TC -->|"Executa contra SUT"| SUT["Sistema sob Teste<br/>(Domínio / API / UI)"]
+    SUT -->|"Asserções"| MSG["Cucumber Messages<br/>(NDJSON / JSON desacoplado)"]
+    MSG -->|"Formatadores / Plugins"| REP["Documentação Viva<br/>(HTML · Allure · Cukedoctor · Serenity)"]

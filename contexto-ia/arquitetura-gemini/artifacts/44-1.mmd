@@ -1,0 +1,10 @@
+flowchart TD
+  H["Responsável pela tarefa"] -->|"objetivo e limites"| S["Seletor local no WSL"]
+  O["Obsidian • notas aprovadas"] -->|"regras e critérios"| S
+  G["Git • versão do código"] -->|"arquivos permitidos"| S
+  S -->|"seleção registrada"| P["Pasta da tarefa"]
+  P -->|"sessão A"| C["Codex no VS Code"]
+  P -->|"sessão B"| K["Claude Code no VS Code"]
+  C -->|"alterações"| V["Verificação independente"]
+  K -->|"alterações"| V
+  V -->|"evidências"| D["Decisão humana"]

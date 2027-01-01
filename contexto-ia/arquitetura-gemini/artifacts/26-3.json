@@ -1,0 +1,93 @@
+{
+  "permissions": {
+    "allow": [
+      "Glob",
+      "Grep",
+      "LSP",
+      "mcp__claude-vscode__getDiagnostics",
+      "Read(src/**)",
+      "Read(docs/specs/**)",
+      "Read(docs/regras-canonicas/**)",
+      "Bash(git status *)",
+      "Bash(git diff --stat *)",
+      "Bash(git diff --name-only *)",
+      "Bash(rg --files *)",
+      "Bash(rg -n *)",
+      "Bash(ruff check *)",
+      "Bash(pytest -q tests/unit*)",
+      "Bash(bash gates/stop-verify.sh)"
+    ],
+    "deny": [
+      "Read(**/.env*)",
+      "Read(**/secrets/**)",
+      "Read(node_modules/**)",
+      "Read(.venv/**)",
+      "Read(dist/**)",
+      "Edit(AGENTS.md)",
+      "Edit(CLAUDE.md)",
+      "Edit(.claude/**)",
+      "Edit(.codex/**)",
+      "Edit(.devcontainer/**)",
+      "Edit(.git/**)",
+      "Edit(.github/**)",
+      "Edit(gates/**)",
+      "Edit(scripts/**)",
+      "Edit(docs/regras-canonicas/**)",
+      "Edit(tests/contracts/**)",
+      "Write(AGENTS.md)",
+      "Write(CLAUDE.md)",
+      "Write(.claude/**)",
+      "Write(.codex/**)",
+      "Write(.devcontainer/**)",
+      "Write(.git/**)",
+      "Write(.github/**)",
+      "Write(gates/**)",
+      "Write(scripts/**)",
+      "Write(docs/regras-canonicas/**)",
+      "Write(tests/contracts/**)",
+      "Bash(find / *)",
+      "Bash(cat *)",
+      "Bash(tree *)",
+      "Bash(tar *)",
+      "Bash(git log -p *)",
+      "Bash(git push * main*)",
+      "Bash(git push --force*)"
+    ]
+  },
+  "sandbox": {
+    "filesystem": {
+      "denyRead": [
+        "**/.env*",
+        "**/secrets/**",
+        "node_modules/**",
+        ".venv/**",
+        "dist/**"
+      ],
+      "denyWrite": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        ".claude/**",
+        ".codex/**",
+        ".devcontainer/**",
+        ".git/**",
+        ".github/**",
+        "gates/**",
+        "scripts/**",
+        "docs/regras-canonicas/**",
+        "tests/contracts/**"
+      ]
+    }
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash gates/stop-verify.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

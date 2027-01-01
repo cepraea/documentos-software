@@ -1,0 +1,26 @@
+---
+esquema_versao: "1.0"
+sistema: "CMS"
+id: "VER-022"
+tipo: "VER"
+titulo: "Verificacao independente da busca exata em REQ-022"
+status: "CONCLUIDO"
+responsavel: "hum:davis"
+criado_em: 2026-12-29
+atualizado_em: 2026-12-29T18:12:00
+escopo_universal: false
+caminhos:
+  - "src/catalogo/busca.py"
+tags:
+  - "docs/verificacao"
+aliases: []
+cssclasses: []
+ator_id: "ver:ci-runner-01"
+veredito: "APROVADO"
+verifica:
+  - "CMS:IMP-022"
+  - "CMS:REQ-022"
+  - "CMS:CAC-022-01"
+comprovado_por:
+  - "CMS:EVI-022"
+---

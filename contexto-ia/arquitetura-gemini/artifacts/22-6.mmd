@@ -1,0 +1,22 @@
+flowchart TB
+    subgraph ANMS["Ciclo de Vida ANMS / ANPS (Pequeno e Médio Porte)"]
+        U1["Intenção do Usuário"] -->|"1. Requisitos"| AG["Agente de IA"]
+        AG -->|"2. Entrevista"| U1
+        U1 -->|"3. Decisões"| AG
+        AG -->|"4. Gera Spec STFB (Ch1→Ch6)"| SP["Spec Unificada<br/>Ch1 Foundation · Ch2 EARS<br/>Ch3 Mermaid CA · Ch4 Gherkin<br/>Ch5 Test Strategy · Ch6 Design"]
+        SP -->|"5. Revisão Humana"| U1
+        U1 -->|"6. Aprovação"| AG
+        AG -->|"7. Código e Testes"| CD["src/ + tests/"]
+        CD -->|"8. UAT"| U1
+    end
+
+    subgraph ANGS["Escalonamento ANGS (Grande Porte — GraphDB × Git × MD View)"]
+        S1["Especificação em Grande Escala"] --> S2["1. Divisão e Nomeação<br/>IDs: FR / CMP / SC / ADR / DGM / GLO"]
+        S2 --> S3["2. Grafo no GraphDB (via MCP)<br/>Arestas forward / trace / meta (STFB × CA)"]
+        S3 ---|"Versionamento CQRS"| GIT["Git (Event Store / Backup)"]
+        S3 --> S4["3. Organizer Agent<br/>Extrai subgrafo por tarefa"]
+        S4 --> S5["4. Funtor Esquecido<br/>Contexto mínimo por subagente"]
+        S5 --> S6["5. Renderização Markdown<br/>Apenas como View para revisão humana"]
+    end
+
+    SP -. "Quando excede janela de contexto" .-> S1

@@ -1,0 +1,27 @@
+---
+esquema_versao: "1.0"
+sistema: "CMS"
+id: "VAL-022"
+tipo: "VAL"
+titulo: "Validacao humana de atendimento a NEC-001 e CAC-022-01"
+status: "CONCLUIDO"
+responsavel: "hum:davis"
+criado_em: 2026-12-29
+atualizado_em: 2026-12-29T18:18:00
+escopo_universal: false
+caminhos:
+  - "src/catalogo/busca.py"
+tags:
+  - "docs/validacao"
+aliases: []
+cssclasses: []
+ator_id: "hum:davis"
+veredito: "ACEITA"
+valida:
+  - "CMS:NEC-001"
+  - "CMS:CAC-022-01"
+  - "CMS:DEC-014"
+comprovado_por:
+  - "CMS:EVI-022"
+  - "CMS:EVI-023"
+---

@@ -1,0 +1,41 @@
+---
+# --- Identidade, Versão e Autoridade (obrigatórios) ---
+esquema_versao: "1.0"
+sistema: "CMS"
+id: "REQ-022"
+tipo: "REQ"
+titulo: "Comparacao exata de identificador na busca"
+status: "PRONTO"
+versao: "1.0.0"
+responsavel: "hum:davis"
+criado_em: 2026-12-26
+atualizado_em: 2026-12-29T16:35:00
+
+# --- Aplicabilidade (ARQ-CMS-000 / D02 / ADR-DEV-007) ---
+escopo_universal: false
+caminhos:
+  - "src/catalogo/busca.py"
+
+# --- Propriedades nativas do Obsidian (únicas em inglês, plural e lista) ---
+tags:
+  - "docs/requisito"
+aliases:
+  - "Busca por identificador exato"
+cssclasses: []
+
+# --- Relações recíprocas planas (incluir apenas os predicados usados na nota) ---
+depende_de:
+  - "CMS:ARQ-000#secao-03"
+  - "CMS:DEC-014#REG-01"
+condiciona:
+  - "CMS:IMP-022"
+originado_por:
+  - "CMS:NEC-001"
+especifica:
+  - "CMS:CAC-022-01"
+contradiz:
+  - "CMS:REQ-019"
+contradicao_resolvida: []
+registra_lacuna:
+  - "CMS:LAC-004"
+---

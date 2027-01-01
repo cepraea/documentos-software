@@ -1,0 +1,42 @@
+# Artefactos desta conversa
+
+- [convencao-registro-historico-mensagens.md](convencao-registro-historico-mensagens.md) · Convenção para identificar, relacionar e auditar mensagens e anotações.
+- [diretrizes-registro-assuntos.md](diretrizes-registro-assuntos.md) · Regras para identificar cada unidade temática no Markdown e registrá-la no índice YAML.
+- [registro-historico-mensagens.yml](../files/registro-historico-mensagens.yml) · IDs, vínculos e anotações analíticas do histórico.
+- [03-1.txt](03-1.txt) · #3
+- [03-2.txt](03-2.txt) · #3
+- [04-1.mmd](04-1.mmd) · #4
+- [06-1.mmd](06-1.mmd) · #6
+- [07-1.sh](07-1.sh) · #7
+- [07-2.txt](07-2.txt) · #7
+- [07-3.sh](07-3.sh) · #7
+- [07-4.sh](07-4.sh) · #7
+- [07-5.sh](07-5.sh) · #7
+- [07-6.sh](07-6.sh) · #7
+- [07-7.sh](07-7.sh) · #7
+- [07-8.sh](07-8.sh) · #7
+- [07-9.ps1](07-9.ps1) · #7
+- [07-10.sh](07-10.sh) · #7
+- [07-11.txt](07-11.txt) · #7
+- [07-12.yml](07-12.yml) · #7
+- [07-13.md](07-13.md) · #7
+- [07-14.md](07-14.md) · #7
+- [07-15.md](07-15.md) · #7
+- [07-16.sh](07-16.sh) · #7
+- [implementar-doc.md](implementar-doc.md) · #7
+- [documentar-codigo.md](documentar-codigo.md) · #7
+- [07-19.sh](07-19.sh) · #7
+- [07-20.md](07-20.md) · #7
+- [07-21.sh](07-21.sh) · #7
+- [07-22.sh](07-22.sh) · #7
+- [07-23.sh](07-23.sh) · #7
+- [07-24.sh](07-24.sh) · #7
+- [10-1.mmd](10-1.mmd) · #10
+- [12-1.mmd](12-1.mmd) · #12
+- [12-2.mmd](12-2.mmd) · #12
+- [12-3.mmd](12-3.mmd) · #12
+- [17-1.txt](17-1.txt) · #17
+- [18-1.mmd](18-1.mmd) · #18
+- [18-2.mmd](18-2.mmd) · #18
+- [18-3.mmd](18-3.mmd) · #18
+- [18-4.mmd](18-4.mmd) · #18

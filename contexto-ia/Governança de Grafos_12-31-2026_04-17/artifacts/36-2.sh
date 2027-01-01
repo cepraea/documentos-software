@@ -1,0 +1,1 @@
+cat /home/davis/davis/.obsidian/types.json

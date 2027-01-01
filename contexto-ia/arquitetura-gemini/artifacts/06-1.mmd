@@ -1,0 +1,42 @@
+flowchart TD
+    Start(["Item prioritário no Backlog"]) --> D1
+
+    subgraph S1["1. Descoberta (Illustrate)"]
+        D1["Reunir os Três Amigos<br/>(Negócio, Dev, QA)"] --> D2["Levantar regras de negócio<br/>(Example Mapping)"]
+        D2 --> D3["Definir exemplos concretos<br/>e casos de borda"]
+        D3 --> D4{"Há dúvidas ou<br/>ambiguidades?"}
+        D4 -- Sim --> D2
+    end
+
+    D4 -- Não --> F1
+
+    subgraph S2["2. Formulação (Formulate)"]
+        F1["Escrever cenários em Gherkin<br/>(Dado / Quando / Então)"] --> F2["Salvar arquivo .feature<br/>no repositório Git"]
+        F2 --> F3["Validar linguagem com<br/>a área de negócio"]
+    end
+
+    F3 --> A1
+
+    subgraph S3["3. Automação (Automate)"]
+        A1["Executar runner BDD para<br/>gerar snippets pendentes"] --> A2["Codificar Step Definitions<br/>(código-cola / Regex / Expressões)"]
+        A2 --> A3["Rodar teste e confirmar<br/>falha inicial (Vermelho)"]
+        A3 --> A4["Implementar código de produção<br/>(com apoio de TDD)"]
+    end
+
+    A4 --> V1
+
+    subgraph S4["4. Validação (Validate - CI/CD)"]
+        V1["Parser lê o .feature e faz<br/>matching com Step Definitions"] --> V2["Driver executa ações na<br/>API, Domínio ou Interface (SUT)"]
+        V2 --> V3["Biblioteca de asserção verifica<br/>o bloco Então"]
+        V3 --> V4{"Todos os cenários<br/>passaram?"}
+        V4 -- Não --> A4
+    end
+
+    V4 -- Sim --> L1
+
+    subgraph S5["5. Documentação Viva e Demonstração (Demonstrate)"]
+        L1["Exportar resultados estruturados<br/>(JSON / Cucumber Messages)"] --> L2["Gerar relatório de Documentação Viva<br/>(HTML / Portal)"]
+        L2 --> L3["Demonstrar entrega aos stakeholders<br/>e incorporar à suíte de regressão"]
+    end
+
+    L3 --> Start

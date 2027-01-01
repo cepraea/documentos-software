@@ -1,0 +1,195 @@
+flowchart TB
+    %% =================================================================
+    %% 1. CONTRATO DE AUDITORIA (ETAPA 7) E PORTÕES ARQ-CMS-000
+    %% =================================================================
+    subgraph SG_ETAPA7 ["1. Contrato de Auditoria (Etapa 7) e Portões ARQ-CMS-000 (D02, D04, D06, D08, E1/E2)"]
+        direction LR
+        ORIG_A["Registro A (Origem)<br/>Chave: system + id | SHA-256"]
+        DEST_B["Registro B (Destino)<br/>Regime: Rascunho vs. Vigente/Concluído"]
+
+        E7_REC{"Etapa 7A — Reciprocidade Formal<br/>(A, r, B) ⇔ (B, r⁻¹, A)<br/>Par de predicados exato"}
+        E7_MAT{"Etapa 7B — Matriz & Cardinalidade<br/>Default-Deny (T01–T44, R11–R14)<br/>Mínimos globais, sem órfãos nem (X,r,X)"}
+        E7_GOV{"Etapa 7C — Portões E1/E2 & D06<br/>Sem ciclo em R11/R12<br/>Sem R13 aberta / LAC bloqueante<br/>VER/VAL com lastro em EVI"}
+
+        E7_OK["APROVADO / EM_REVISAO<br/>Índice reconstruível (D08)<br/>Decisão humana: ACEITA / DEVOLVIDA"]
+        E7_ERR["REPROVADO / BLOQUEADA<br/>Tripla proibida, inverso divergente,<br/>ciclo em R11/R12, conflito R13,<br/>LAC bloqueante ou falta de EVI"]
+
+        ORIG_A -->|"Declara (A, r, B)"| DEST_B
+        DEST_B -.->|"Exige inverso exato (B, r⁻¹, A)"| ORIG_A
+        DEST_B --> E7_REC
+        E7_REC -->|"Sim"| E7_MAT
+        E7_REC -->|"Não"| E7_ERR
+        E7_MAT -->|"Sim"| E7_GOV
+        E7_MAT -->|"Não"| E7_ERR
+        E7_GOV -->|"Sim"| E7_OK
+        E7_GOV -->|"Não"| E7_ERR
+    end
+
+    %% =================================================================
+    %% 2. CADEIA LÓGICA PRINCIPAL (15 TIPOS | 10 PARES | 44 TRIPLAS DIRETAS)
+    %% =================================================================
+    subgraph SG_CADEIA ["2. Cadeia Lógica Principal — 15 Tipos, Cardinalidades (Vigente/Concluído) e 44 Triplas (T01–T44)"]
+        direction LR
+
+        %% Bloco A — Origem, Demanda e Contexto
+        NEC["NEC — Necessidade (Raiz)<br/>Saída vig.: rec. 1..N orig/mot<br/>Fechada: 1..N VAL"]
+        PRB["PRB — Problema<br/>Entrada vig.: 1..N exposto_por<br/>Tratado: 1..N orig REQ / mot"]
+        MOT["MOT — Motivação (Raiz)<br/>Entrada: 0..0<br/>Saída vig.: 1..N motiva"]
+
+        %% Bloco B — Fundamentação e Conhecimento Derivado
+        EVI["EVI — Evidência<br/>Entrada vig.: 1..1 prod. ACA<br/>Saída vig.: 1..N exp/fund/VER-VAL"]
+        JUS["JUS — Justificativa (Raiz)<br/>Entrada: 0..0<br/>Saída vig.: 1..N fundamenta"]
+        CON["CON — Conclusão (Folha)<br/>Entrada vig.: 1..N fund. | 0..1 ACA<br/>Saída cadeia: 0..0"]
+        INT["INT — Interpretação (Folha)<br/>Entrada vig.: 1..N fundamentado_por<br/>Saída cadeia: 0..0"]
+
+        %% Bloco C — Especificação, Decisão e Estrutura
+        REQ["REQ — Requisito<br/>Entrada vig.: 1..N orig/det<br/>Pronto: 1..N CAC | Atend.: 1..N IMP+VER"]
+        DEC["DEC — Decisão<br/>Entrada vig.: 1..N mot E 1..N fund<br/>Saída op.: 1..N det | Val.: 1..N VAL"]
+        ARQ["ARQ — Arquitetura<br/>Entrada: 0..N ACA / IMP<br/>Saída vig.: 1..N fund/esp/det"]
+        CAC["CAC — Critério de Aceitação (Folha)<br/>Entrada vig.: 1..N espec. REQ/ARQ<br/>Aprov.: 1..N VER/VAL | Saída: 0..0"]
+
+        %% Bloco D — Execução, Entrega e Garantia
+        ACA["ACA — Ação<br/>Entrada vig.: 1..N orig/mot/det<br/>Concluída: 1..N prod/expoe PRB"]
+        IMP["IMP — Implementação<br/>Entrada: 1..1 ACA | Adm.: 1..N VER<br/>Saída vig.: 1..N implementa (obrig.)"]
+        VER["VER — Verificação<br/>Entrada cadeia: 0..0<br/>Concl.: 1..N verif | Repr.: 1..N PRB"]
+        VAL["VAL — Validação<br/>Entrada cadeia: 0..0<br/>Concluída: 1..N valida"]
+
+        %% R01. origina / originado_por (3 triplas: T01–T03 | PROIBIDO PRB -> origina -> ACA)
+        NEC -->|"R01 [T01] → origina<br/>← originado_por (0..N / 0..N)"| REQ
+        NEC -->|"R01 [T02] → origina<br/>← originado_por (excl. T12)"| ACA
+        PRB -->|"R01 [T03] → origina<br/>← originado_por (0..N / 0..N)"| REQ
+
+        %% R02. expoe / exposto_por (3 triplas: T04–T06)
+        R_EXP(["R02 [T04–T06]<br/>→ expoe<br/>← exposto_por"])
+        EVI --> R_EXP
+        ACA --> R_EXP
+        VER --> R_EXP
+        R_EXP -->|"0..N / 0..N"| PRB
+
+        %% R03. motiva / motivado_por (6 triplas: T07–T12)
+        R_MOT(["R03 [T07–T12]<br/>→ motiva<br/>← motivado_por"])
+        MOT --> R_MOT
+        PRB --> R_MOT
+        NEC --> R_MOT
+        R_MOT -->|"0..N / 0..N"| DEC
+        R_MOT -->|"0..N / 0..N (T12 excl. T02)"| ACA
+
+        %% R04. fundamenta / fundamentado_por (9 triplas: T13–T21)
+        R_FUN(["R04 [T13–T21]<br/>→ fundamenta<br/>← fundamentado_por"])
+        EVI --> R_FUN
+        JUS --> R_FUN
+        ARQ --> R_FUN
+        R_FUN -->|"0..N / 0..N"| DEC
+        R_FUN -->|"0..N / 0..N"| CON
+        R_FUN -->|"0..N / 0..N"| INT
+
+        %% R05. especifica / especificado_por (4 triplas: T22–T25)
+        R_ESP(["R05 [T22–T25]<br/>→ especifica<br/>← especificado_por"])
+        REQ --> R_ESP
+        ARQ --> R_ESP
+        R_ESP -->|"0..N / 0..N"| CAC
+        R_ESP -->|"0..N / 0..N (T25: #secao)"| IMP
+
+        %% R06. determina / determinado_por (6 triplas: T26–T31)
+        R_DET(["R06 [T26–T31]<br/>→ determina<br/>← determinado_por"])
+        DEC --> R_DET
+        ARQ --> R_DET
+        R_DET -->|"0..N / 0..N (T29: #secao)"| IMP
+        R_DET -->|"0..N / 0..N"| ACA
+        R_DET -->|"0..N / 0..N"| REQ
+
+        %% R07. implementa / implementado_por (3 triplas: T32–T34)
+        R_IMP(["R07 [T32–T34]<br/>→ implementa (obrig. p/ IMP)<br/>← implementado_por"])
+        IMP --> R_IMP
+        R_IMP -->|"0..N / 0..N"| REQ
+        R_IMP -->|"0..N / 0..N"| ARQ
+        R_IMP -->|"0..N / 0..N"| DEC
+
+        %% R08. verifica / verificado_por (3 triplas: T35–T37)
+        R_VER(["R08 [T35–T37]<br/>→ verifica<br/>← verificado_por"])
+        VER --> R_VER
+        R_VER -->|"0..N / 0..N"| IMP
+        R_VER -->|"0..N / 0..N"| REQ
+        R_VER -->|"0..N / 0..N"| CAC
+
+        %% R09. valida / validado_por (3 triplas: T38–T40)
+        R_VAL(["R09 [T38–T40]<br/>→ valida<br/>← validado_por"])
+        VAL --> R_VAL
+        R_VAL -->|"0..N / 0..N"| NEC
+        R_VAL -->|"0..N / 0..N"| CAC
+        R_VAL -->|"0..N / 0..N"| DEC
+
+        %% R10. produz / produzido_por (4 triplas: T41–T44)
+        R_PRO(["R10 [T41–T44]<br/>→ produz<br/>← produzido_por"])
+        ACA --> R_PRO
+        R_PRO -->|"T41: 0..N / 1..1 (vig.)"| IMP
+        R_PRO -->|"T42: 0..N / 1..1 (vig.)"| EVI
+        R_PRO -->|"T43: 0..N / 0..1"| CON
+        R_PRO -->|"T44: 0..N / 0..N"| ARQ
+
+        %% Emenda pendente / regra transitória (T45–T46 — D06 e A31.13)
+        R_COM(["Emenda [T45–T46] (D06 / A31.13)<br/>Provisório: R12 depende_de<br/>Proposto: → comprovado_por / ← comprova"])
+        VER -.-> R_COM
+        VAL -.-> R_COM
+        R_COM -.->|"1..N (obrig. p/ Aprov./Aceita)"| EVI
+    end
+
+    %% =================================================================
+    %% 3. VÍNCULOS TRANSVERSAIS E GOVERNANÇA (4 PARES RECÍPROCOS: R11–R14)
+    %% =================================================================
+    subgraph SG_TRANS ["3. Vínculos Transversais e Governança (R11–R14 | Alinhados ao ARQ-CMS-000)"]
+        direction LR
+
+        %% R11. substitui / substituido_por
+        NOVO["DEC / ARQ / IMP<br/>(versão nova — mesmo tipo)"]
+        HIST["Versão histórica anterior<br/>(sem novos vínculos ativos)"]
+        NOVO -->|"R11: → substitui / ← substituido_por<br/>0..N / 0..1 | ACÍCLICO (AUD-09)"| HIST
+
+        %% R12. depende_de / condiciona
+        DEP_A["Registro A<br/>(qualquer dos 15 tipos)"]
+        DEP_B["Registro B<br/>(equiv. requires no ARQ-CMS-000)"]
+        DEP_A -->|"R12: → depende_de / ← condiciona<br/>0..N / 0..N | ACÍCLICO (AUD-08)"| DEP_B
+
+        %% R13. contradiz / contradito_por
+        CONF_A["Fonte / Registro A<br/>(ex.: NB-AUTODEV)"]
+        CONF_B["Fonte / Registro B<br/>(ex.: NB-ARQ)"]
+        CONF_A -->|"R13: → contradiz / ← contradito_por<br/>0..N / 0..N | Aberta BLOQUEIA E1/E2 (AUD-10)"| CONF_B
+
+        %% R14. registra_lacuna / lacuna_em
+        ANY_REG["Qualquer dos 15 registros<br/>(proibido LAC → LAC)"]
+        LAC["LAC-NNN — Lacuna<br/>Entrada: 1..N | Saída cadeia: 0..0<br/>Bloqueante impede Vigente/ACEITA"]
+        ANY_REG -->|"R14: → registra_lacuna / ← lacuna_em<br/>0..N / 1..N (sem LAC órfã)"| LAC
+    end
+
+    %% =================================================================
+    %% 4. REGRAS DE EXCEÇÃO E CONTROLES DE FRONTEIRA
+    %% =================================================================
+    subgraph SG_EXC ["4. Regras de Exceção e Controles de Fronteira (Normativas)"]
+        direction LR
+        EX1[["EX-01 | Proibição explícita<br/>PRB → origina → ACA é PROIBIDO.<br/>Rotas válidas: PRB→origina→REQ,<br/>PRB→motiva→DEC ou PRB→motiva→ACA."]]
+        EX2[["EX-02 | Lista Fechada (Default-Deny)<br/>Qualquer tripla fora de T01–T44 e<br/>R11–R14 é rejeitada na Etapa 7,<br/>mesmo quando recíproca."]]
+        EX3[["EX-03 | Pares Multipredicados<br/>NEC→ACA: T02 (origina) e T12 (motiva)<br/>são mutuamente exclusivos.<br/>ARQ→IMP: T25 e T29 coexistem só em<br/>escopos/#secao distintos."]]
+        EX4[["EX-04 | Rastreabilidade de IMP<br/>R07 (IMP→implementa→REQ/ARQ/DEC)<br/>é obrigatório. T23, T25, T26 e T29<br/>são vínculos complementares."]]
+        EX5[["EX-05 | Separação de Ciclos<br/>Ciclos semânticos são permitidos na<br/>cadeia principal (marcar visitados).<br/>PROIBIDOS: ciclos em R11/R12 e<br/>auto-laços (X, r, X)."]]
+        EX6[["EX-06 | Governança de Estado<br/>R11 substitui bloqueia novos vínculos<br/>ativos na versão antiga. R13 aberta e<br/>LAC bloqueante travam E1/E2 e aceite."]]
+        EX7[["EX-07 | Lastro de VER/VAL (D06)<br/>Proibido encerrar VER/VAL sem EVI.<br/>Regra transitória: usar R12 depende_de<br/>até aprovação formal de T45/T46."]]
+    end
+
+    %% =================================================================
+    %% ESTILOS VISUAIS
+    %% =================================================================
+    classDef entidade fill:#e8f1fb,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
+    classDef vinculo fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#451a03
+    classDef governanca fill:#f3e8ff,stroke:#7c3aed,stroke-width:1.5px,color:#2e1065
+    classDef gate fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#064e3b
+    classDef erro fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px,color:#7f1d1d
+    classDef emenda fill:#fff7ed,stroke:#ea580c,stroke-width:2px,stroke-dasharray: 5 5,color:#7c2d12
+    classDef excecao fill:#f8fafc,stroke:#475569,stroke-width:1.5px,color:#0f172a
+
+    class NEC,PRB,MOT,EVI,JUS,REQ,DEC,ARQ,CON,INT,CAC,ACA,IMP,VER,VAL,ORIG_A,DEST_B entidade
+    class R_EXP,R_MOT,R_FUN,R_ESP,R_DET,R_IMP,R_VER,R_VAL,R_PRO vinculo
+    class NOVO,HIST,DEP_A,DEP_B,CONF_A,CONF_B,ANY_REG,LAC governanca
+    class E7_REC,E7_MAT,E7_GOV,E7_OK gate
+    class E7_ERR erro
+    class R_COM emenda
+    class EX1,EX2,EX3,EX4,EX5,EX6,EX7 excecao

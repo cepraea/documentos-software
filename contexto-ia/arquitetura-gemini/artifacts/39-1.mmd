@@ -1,0 +1,43 @@
+flowchart LR
+    subgraph Fase1["Fase Exploratória Inicial (Lote 1 — T01 a T08)"]
+        N4["NEC-004 / NEC-005"] --> D1["DEC-001 (Node + Pages)"]
+        D1 --> A1["ARQ-001 (Repo único Node)"] --> I3["IMP-003 (Workflow v1)"]
+        N4 --> D3["DEC-003 (Python behave)"]
+        N4 --> D4["DEC-004 (WSL ~/projetos)"]
+        D3 & D4 --> A2["ARQ-002 (Repo único WSL)"]
+        A2 --> I4["IMP-004 (WIDGET-CHK-01)"]
+        A2 --> I6["IMP-006 (Workflow v2)"]
+        A2 --> I8["IMP-008 (Prompt WSL)"]
+        D3 --> I5["IMP-005 (behave.ini v1)"] -->|"substituído"| I7["IMP-007 (behave.ini v2)"]
+        D3 -. "substitui" .-> D1
+        A2 -. "substitui" .-> A1
+        I6 -. "substitui" .-> I3
+    end
+
+    subgraph Fase2["Inflexão Canônica (Lote 2 — T09 a T10)"]
+        E8["EVI-008 / EVI-009 (NB-ARQ)"] --> D8["DEC-008 (Codespaces)"]
+        E8 --> D9["DEC-009 (2 Repos + App 5476799)"]
+        E8 --> D10["DEC-010 (Actions off A / manual B)"]
+        E8 --> D13["DEC-013 (Artifact privado B)"]
+        D8 & D9 & D10 --> A3["ARQ-003 (2 Fronteiras / 5 Camadas)"]
+        A3 --> I12["IMP-012 (validador-cepraea.yml)"]
+        A3 --> I14["IMP-014 (behave.ini Cofre B)"]
+        A3 --> I16["IMP-016 (Prompt Codespaces)"]
+        A3 --> I17["IMP-017 (Checklist Cofre B)"]
+
+        D8 -. "substitui" .-> D4
+        D10 & D13 -. "substitui" .-> D1
+        A3 -. "substitui" .-> A2
+        I12 -. "substitui" .-> I6
+        I14 -. "substitui" .-> I7
+        I16 -. "substitui" .-> I8
+        I17 -. "substitui" .-> I4
+    end
+
+    subgraph Fase3["Reconciliação e Contexto Frugal (Lotes 3 e 4 — T11 a T14)"]
+        E14["EVI-012 / EVI-014..017<br/>(NB-AUTODEV + NB-CUCUMBER)"] --> D15["DEC-015..DEC-019<br/>(Reconciliação + 4 camadas)"]
+        D15 --> A4["ARQ-004 (2 Fronteiras + N0/N1/N2 + :ro + Stop)"]
+        A4 -. "depende_de" .-> A3
+        A4 --> I21["IMP-021 (Matriz Reconciliação)"]
+        A4 --> I22["IMP-022..IMP-031<br/>(Arquivos Repo A)"]
+    end

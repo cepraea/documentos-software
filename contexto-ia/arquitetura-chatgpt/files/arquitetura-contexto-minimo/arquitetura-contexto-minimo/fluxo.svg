@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 435" role="img" aria-label="Fluxo da tarefa em um ambiente com seleção de documentos e verificação independente">
+<defs>
+ <marker id="v" refX="7.5" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#587186"/></marker>
+ <style>
+ .lbl{font-family:'IBM Plex Sans',sans-serif;font-weight:bold;font-size:17px;fill:#102f46}
+ .sub{font:14px 'IBM Plex Sans',sans-serif;fill:#3b5566}
+ .reversed{fill:white}
+ .lite{fill:#dbf4f1}
+ .route{fill:none;stroke:#587186;stroke-width:1.65px;marker-end:url(#v)}
+ </style>
+</defs>
+<g text-anchor="middle">
+ <rect x="2" y="4" width="211" height="61" rx="7" fill="#f4f7fb" stroke="#b1c5d2"/>
+ <text class="lbl" x="107" y="29">Obsidian</text>
+ <text class="sub" x="107" y="49">Notas aprovadas</text>
+ <rect x="233" y="4" width="214" height="61" rx="7" fill="#fff5de" stroke="#dcad4a"/>
+ <text class="lbl" x="340" y="29">Responsável</text>
+ <text class="sub" x="340" y="49">Objetivo e limites</text>
+ <rect x="467" y="4" width="211" height="61" rx="7" fill="#f4f7fb" stroke="#b1c5d2"/>
+ <text class="lbl" x="572" y="29">Git</text>
+ <text class="sub" x="572" y="49">Código de referência</text>
+ <path class="route" d="M107 65 V79 H205 V94"/>
+ <path class="route" d="M340 65 V94"/>
+ <path class="route" d="M572 65 V79 H475 V94"/>
+ <rect x="109" y="96" width="462" height="57" rx="7" fill="#0c665e"/>
+ <text class="lbl reversed" x="340" y="119">Seletor local no WSL</text>
+ <text class="sub lite" x="340" y="140">Confere aprovações, resolve vínculos e registra a seleção</text>
+ <path class="route" d="M340 153 V178"/>
+ <rect x="84" y="180" width="512" height="73" rx="7" fill="#eef8f5" stroke="#80bbad"/>
+ <text class="lbl" x="340" y="204">Pasta exclusiva da tarefa</text>
+ <path d="M92 214 H589 M252 221 V244 M422 221 V244" stroke="#b3d5cc"/>
+ <text class="sub" x="168" y="236">N0 · Orientação</text>
+ <text class="sub" x="337" y="236">N1 · Tarefa</text>
+ <text class="sub" x="507" y="236">N2 · Evidência</text>
+ <path class="route" d="M181 253 V281"/>
+ <path class="route" d="M499 253 V281"/>
+ <rect x="45" y="283" width="272" height="55" rx="7" fill="#eef3fb" stroke="#94b3d8"/>
+ <rect x="363" y="283" width="272" height="55" rx="7" fill="#eef3fb" stroke="#94b3d8"/>
+ <text class="lbl" x="181" y="306">Codex</text>
+ <text class="sub" x="181" y="325">Sessão A no VS Code</text>
+ <text class="sub" x="340" y="314" font-style="italic">ou</text>
+ <text class="lbl" x="499" y="306">Claude Code</text>
+ <text class="sub" x="499" y="325">Sessão B no VS Code</text>
+ <path class="route" d="M181 338 V369"/>
+ <path class="route" d="M499 338 V353 H300 V369"/>
+ <rect x="15" y="371" width="333" height="61" rx="7" fill="#16364d"/>
+ <text class="lbl reversed" x="181" y="396">Verificação independente</text>
+ <text class="sub lite" x="181" y="416">Alterações e testes de aceite</text>
+ <path class="route" d="M348 402 H432"/>
+ <rect x="434" y="371" width="231" height="61" rx="7" fill="#fff5de" stroke="#dcad4a"/>
+ <text class="lbl" x="550" y="396">Decisão humana</text>
+ <text class="sub" x="550" y="416">Incorporar ou devolver</text>
+</g>
+</svg>

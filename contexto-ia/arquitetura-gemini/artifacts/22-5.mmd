@@ -1,0 +1,34 @@
+flowchart TB
+    subgraph Agents["Orquestração Multiagente (Agent Teams — 12 Papéis)"]
+        Lead["<b>lead</b> (Opus)<br/>Orquestrador de fases e decisões"]
+        SRS["<b>srs-writer</b> (Opus)<br/>Spec Ch1–2"]
+        Arch["<b>architect</b> (Opus)<br/>Spec Ch3–6 + OpenAPI"]
+        Sec["<b>security-reviewer</b> (Opus)<br/>Ameaças + SAST/SCA"]
+        Impl["<b>implementer</b> (Opus)<br/>src/ + unitários"]
+        Test["<b>test-engineer</b> (Sonnet)<br/>tests/ + cobertura + k6"]
+        PM["<b>progress-monitor</b> (Sonnet)<br/>WBS + custos"]
+        CM["<b>change-manager</b> (Sonnet)<br/>CR + impacto"]
+        RM["<b>risk-manager</b> (Sonnet)<br/>Riscos"]
+        LC["<b>license-checker</b> (Haiku)<br/>Licenças OSS"]
+        Koto["<b>kotodama-kun</b> (Haiku)<br/>Auditoria terminológica"]
+        Rev["<b>review-agent</b> (Opus)<br/>Quality Gates R1–R6"]
+
+        Lead --> SRS & Arch & Sec & Impl & Test & PM & CM & RM & LC
+        SRS & Arch & Impl & Test -->|"Out antes do gate"| Koto
+        Koto -->|"Resolve High"| Rev
+        Rev -->|"Bloqueia se Critical/High > 0"| Lead
+    end
+
+    subgraph GitFlow["Estratégia de Branches Paralelas (git worktree)"]
+        M["<b>main</b> (Produção — commit direto proibido)"]
+        D["<b>develop</b> (Integração)"]
+        FA["feature/mod-A (Worktree Agente A)"]
+        FB["feature/mod-B (Worktree Agente B)"]
+        FX["fix/DEF-xxx (Correção de defeito)"]
+        REL["release/vX.Y.Z"]
+
+        M --> D
+        D --> FA & FB & FX
+        FA & FB & FX -->|"PR após PASS do review-agent"| D
+        D --> REL -->|"Merge após UAT"| M
+    end

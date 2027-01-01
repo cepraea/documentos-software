@@ -1,0 +1,102 @@
+flowchart TB
+    %% =================================================================
+    %% ZONA 1: COFRE E AUTORIA HUMANA (FONTE ÚNICA DE VERDADE - D08)
+    %% =================================================================
+    subgraph Z1 ["1. Cofre e Autoria Humana — Obsidian (/home/davis/davis)"]
+        direction TB
+        OBS["Obsidian (ADR-DEV-011)<br/>Edição humana de notas .md<br/>Frontmatter YAML PT-BR plano<br/>(únicas em inglês: tags, aliases, cssclasses)"]
+        TAR["Ficha de Tarefa (ACA)<br/>Escopo, IDs-alvo e caminhos<br/>Dispara ciclo de execução"]
+        OBS --> TAR
+    end
+
+    %% =================================================================
+    %% ZONA 2: ÁREA DE CONTROLE — INDEXAÇÃO, PORTÃO E1 E SELEÇÃO
+    %% =================================================================
+    subgraph Z2 ["2. Área de Controle — Fora do alcance dos agentes (/home/davis/controle/{sistema})"]
+        direction TB
+        IDX["Indexador SQLite (D08)<br/>Lê .md/YAML (SafeLoader, sem aninhamento,<br/>sem symlinks), calcula SHA-256 e reconstrói<br/>tabelas: nodes, edges, node_paths"]
+
+        E1{"Etapa 7 — Portão E1 (Pré-execução)<br/>AUD-01..05, 08..11 e 14<br/>Sincronismo, reciprocidade, Default-Deny,<br/>DAG em depende_de, sem R13/LAC bloqueante"}
+
+        BLK_E1["BLOQUEADA / PENDENTE<br/>Não gera pacote de contexto<br/>Exige ajuste de YAML, DEC ou LAC"]
+
+        SEL["Seletor de Contexto (D02 / D03)<br/>Consulta determinística no SQLite:<br/>IDs + caminhos (glob) + escopo_universal<br/>+ fecho de depende_de (marca visitados)"]
+
+        PAC["Pacote Mínimo e Suficiente<br/>Camadas N0 / N1 / N2 + Manifesto SHA-256<br/>(somente o necessário para a tarefa)"]
+
+        IDX --> E1
+        E1 -->|"Falha S0/S1"| BLK_E1
+        E1 -->|"Aprovado"| SEL
+        SEL --> PAC
+    end
+
+    %% =================================================================
+    %% ZONA 3: ÁREA DE EXECUÇÃO ISOLADA — AGENTE E VERIFICAÇÃO (D05 / D06)
+    %% =================================================================
+    subgraph Z3 ["3. Área de Execução Isolada — Sem acesso ao Cofre completo (D05 / D06)"]
+        direction TB
+        AGT["Agente Executor (Codex / Claude Code)<br/>ator_id: agt:...<br/>Recebe apenas Pacote N0/N1/N2 + código-alvo<br/>Produz alteração (IMP) e registro da ACA"]
+
+        VER["Verificador Independente (D06 / A31.13)<br/>ator_id: ver:... (distinto do agente)<br/>Executa testes protegidos, confere escopo/hash<br/>Gera EVI (artefato_sha256) e VER (APROVADO/REPROVADO)"]
+
+        PRB_AUTO["Registra PRB (T06: VER → expoe → PRB)<br/>Devolve diagnóstico com evidência"]
+
+        AGT -->|"Entrega candidata (IMP + ACA)"| VER
+        VER -->|"Reprovado"| PRB_AUTO
+    end
+
+    %% =================================================================
+    %% ZONA 4: ADMISSÃO (PORTÃO E2) E DECISÃO HUMANA (VAL)
+    %% =================================================================
+    subgraph Z4 ["4. Admissão Pós-Execução (Portão E2) e Decisão Humana (VAL)"]
+        direction TB
+        REIDX["Reindexação SQLite + Auditoria Completa<br/>Incorpora IMP, ACA, EVI e VER candidatos"]
+
+        E2{"Etapa 7 — Portão E2 (Pós-execução)<br/>Todos os controles: AUD-01 a AUD-14<br/>Cardinalidades, sem órfãos/ilhas,<br/>lastro VER→EVI (SHA-256) e ver != agt"}
+
+        BLK_E2["BLOQUEADA / DEVOLVIDA<br/>Rejeita admissão automática<br/>(impede falsa conclusão — A31.13)"]
+
+        REV["Status: EM_REVISAO<br/>Pacote de entrega + EVI + relatório Etapa 7"]
+
+        HUM{"Decisão Humana (VAL)<br/>ator_id: hum:...<br/>Valida atendimento a NEC, CAC e DEC"}
+
+        ACE["Status: ACEITA<br/>Consolida IMP, VER, EVI e VAL no Cofre<br/>Atualiza vigência/sucessão (R11 substitui)"]
+
+        DEV["Status: DEVOLVIDA<br/>Registra PRB ou LAC no Cofre<br/>Reabre ciclo com feedback rastreável"]
+
+        REIDX --> E2
+        E2 -->|"Falha S0/S1"| BLK_E2
+        E2 -->|"Zero S0/S1"| REV
+        REV --> HUM
+        HUM -->|"Aprova mérito"| ACE
+        HUM -->|"Rejeita / ajusta"| DEV
+    end
+
+    %% =================================================================
+    %% CONEXÕES ENTRE ZONAS
+    %% =================================================================
+    TAR --> IDX
+    BLK_E1 -.->|"Corrige notas no Cofre"| OBS
+    PAC -->|"Entrega isolada (D05)"| AGT
+    VER -->|"Aprovado com EVI + SHA-256"| REIDX
+    PRB_AUTO -.->|"Nova tentativa ou triagem"| REIDX
+    BLK_E2 -.->|"Correção / resolução de bloqueio"| OBS
+    ACE -.->|"Grava versão oficial (.md)"| OBS
+    DEV -.->|"Registra PRB/LAC (.md)"| OBS
+
+    %% =================================================================
+    %% ESTILOS VISUAIS
+    %% =================================================================
+    classDef cofre fill:#e8f1fb,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
+    classDef controle fill:#f3e8ff,stroke:#7c3aed,stroke-width:1.5px,color:#2e1065
+    classDef gate fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#064e3b
+    classDef execucao fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#451a03
+    classDef erro fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px,color:#7f1d1d
+    classDef humano fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0c4a6e
+
+    class OBS,TAR,ACE cofre
+    class IDX,SEL,PAC,REIDX,REV controle
+    class E1,E2 gate
+    class AGT,VER execucao
+    class BLK_E1,BLK_E2,PRB_AUTO,DEV erro
+    class HUM humano

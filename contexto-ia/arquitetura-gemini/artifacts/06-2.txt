@@ -1,0 +1,7 @@
+# language: pt
+Funcionalidade: Aplicação de cupom de desconto no carrinho
+
+  Cenário: Aplicar cupom percentual válido
+    Dado que o carrinho possui itens totalizando 200 reais
+    Quando o cliente aplica o cupom "PROMO10"
+    Então o valor final da compra deve ser 180 reais

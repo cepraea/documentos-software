@@ -1,0 +1,38 @@
+---
+schema_version: "1.0"
+system: "CMS"
+id: "REQ-022"
+type: "REQ"          # 15 tipos normativos ou LAC
+title: "Comparação exata de identificador na busca"
+status: "PRONTO"     # Enum fechado do SQLite
+version: "1.0.0"     # Obrigatório em DEC, ARQ, IMP
+updated_at: "2026-12-29T16:00:00-03:00"
+
+# Campos condicionais por tipo (omitir quando não aplicáveis)
+blocking: false      # Obrigatório apenas em LAC
+actor_id: "usr:ana"  # Obrigatório em ACA, IMP, VER, VAL (Vigente/Concl.)
+verdict: "APROVADO"  # Obrigatório em VER e VAL concluídos
+artifact:            # Obrigatório em EVI vigente
+  path: "evidencias/TAR-007/pytest.log"
+  sha256: "e3b0c44298fc1c149afbf4c8996fb924..."
+
+# Fonte canônica da direção direta de R12 (depende_de)
+requires:
+  - "CMS:ARQ-000#secao-03"
+  - "CMS:DEC-014"
+
+# Demais relações recíprocas (R01-R11, R12 inverso, R13, R14)
+relations:
+  originado_por:
+    - "CMS:NEC-001"
+  especifica:
+    - "CMS:CAC-022-01"
+  condiciona:
+    - "CMS:IMP-022"
+  contradiz:
+    - target: "CMS:REQ-019"
+      resolved: false
+      resolved_by: null
+  registra_lacuna:
+    - "CMS:LAC-004"
+---

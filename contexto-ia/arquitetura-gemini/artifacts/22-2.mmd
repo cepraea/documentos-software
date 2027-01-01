@@ -1,0 +1,18 @@
+flowchart TD
+    P0["<b>P0. Contrato de Trabalho</b><br/>Necessidade esportiva, escopo, critérios e pendências"]
+    P1["<b>P1. Especificação de Comportamento</b><br/>Exemplos, protótipo e oráculos BDD trancados no Cofre B"]
+    P2["<b>P2. Planejamento da Intervenção</b><br/>Análise de impacto (RAT-024) e aprovação de decisões materiais"]
+    P3["<b>P3. Implementação Isolada (Fronteira 1)</b><br/>Codespaces + AGENTS.md · Escrita restrita a src/<br/>Injeção read-only (chmod 444) · Microtests locais"]
+    HS{"Lacuna de regra<br/>de domínio?"}
+    Draft["Abrir <b>Draft PR</b> no Repositório A<br/>com HEAD SHA e mapa de rastreabilidade"]
+    Trigger["Autoridade Humana dispara manualmente<br/><b>workflow_dispatch</b> no Repositório B (PR + SHA)"]
+    J1["<b>P4a. Job 1 — Validação Independente (sem PEM)</b><br/>Confere SHA · Roda oráculos BDD + Validador RAT<br/>Exporta Documentação Viva (Artifact privado)"]
+    Pass{"Todos os oráculos<br/>e checks RAT = PASS?"}
+    J2["<b>P4b. Job 2 — Publicador Confiável</b><br/>Reconfere SHA · Usa CEPRAEA_GATE_PEM<br/>App 5476799 emite <b>eud-gate/verified</b>"]
+    P5["<b>P5. Aceite Humano (UAT) e Merge</b><br/>Inspeção de evidências + prévia visual<br/>Merge na main protegida (enforce_admins: true)"]
+
+    P0 --> P1 --> P2 --> P3 --> HS
+    HS -- "Sim (Hard Stop)" --> P1
+    HS -- "Não" --> Draft --> Trigger --> J1 --> Pass
+    Pass -- "Não (Fail-Closed)" --> P3
+    Pass -- "Sim" --> J2 --> P5

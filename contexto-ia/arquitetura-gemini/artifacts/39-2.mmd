@@ -1,0 +1,20 @@
+flowchart TD
+    E8["EVI-008 (Serrmenho 8GB / WSL FAIL)"] --> P5["PRB-005 (Risco local)"] --> D8["DEC-008 (Codespaces)"] --> R1["REQ-001"] --> C1["CAC-001"]
+    E9["EVI-009 (Spoofing / Loops CI / App 5476799)"] --> P6["PRB-006 (Adulteração oráculos)"] --> D9["DEC-009 (Cofre B + App 5476799)"] --> R2["REQ-002"] --> C2["CAC-002"]
+    E9 --> P7["PRB-007 (Queima CI em A)"] --> D10["DEC-010 (Actions off A / manual B)"] --> R3["REQ-003"] --> C3["CAC-003"]
+    P4["PRB-004 (Pages público no Pro)"] --> CO1["CON-001"] --> D13["DEC-013 (Artifact privado)"]
+    E6["EVI-006 (ANMS/Gherkin)"] & E10["EVI-010 (Contenção escopo)"] --> D12["DEC-012 (Tags @REQ-*)"] --> R4["REQ-004"]
+
+    V1["VAL-001 (Aprovação T10)"] --> N11["NEC-011"] --> D14["DEC-014 (2 Jobs + SHA duplo)"]
+    D9 & D10 & D13 & D14 --> I12["IMP-012 (validador-cepraea.yml)"]
+    D9 & D14 --> I13["IMP-013 (publish-check.py)"]
+    D13 & R4 --> I14["IMP-014 (behave.ini B)"]
+    D3B["DEC-003"] & R2 --> I15["IMP-015 (requirements.txt B)"]
+    D8 & D12 & R1 & R4 --> I16["IMP-016 (Prompt Codespaces)"]
+
+    I12 -->|"depende_de"| I13 & I14 & I15
+    VR3["VER-003 (Histórico NB-ARQ)"] -->|"verifica fundação"| C2
+    VR4["VER-004 (Pendente)"] -->|"verifica"| C1 & C2 & C3 & I12 & I13 & I14 & I15 & I16
+    VR4 -. "lacuna" .-> L8["LAC-008 (Sem implantação/execução real)"]
+    R4 & I12 & I16 -. "lacuna" .-> L9["LAC-009 (Sem REGRAS_DOMINIO.md/.feature)"]
+    P8["PRB-008 (Python vs PWA TS)"] -. "lacuna" .-> L7["LAC-007 (Stack src/ indefinido)"]

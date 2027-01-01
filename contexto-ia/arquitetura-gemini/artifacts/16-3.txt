@@ -1,0 +1,24 @@
+# language: pt
+@desconto
+Funcionalidade: Aplicação de cupom de desconto no carrinho
+  Como cliente da loja
+  Quero aplicar cupons promocionais no meu carrinho
+  Para obter desconto sobre o valor total da compra
+
+  @feliz
+  Esquema do Cenário: Aplicar cupom percentual válido
+    Dado que o carrinho possui itens totalizando <subtotal> reais
+    Quando o cliente aplica o cupom "<cupom>"
+    Então o valor final da compra deve ser <total> reais
+
+    Exemplos:
+      | subtotal | cupom      | total  |
+      | 200,00   | PROMO10    | 180,00 |
+      | 150,00   | BEMVINDO20 | 120,00 |
+
+  @erro
+  Cenário: Rejeitar cupom inválido preservando o valor original
+    Dado que o carrinho possui itens totalizando 150,00 reais
+    Quando o cliente aplica o cupom "CUPOM_INVALIDO"
+    Então deve ocorrer o erro "Cupom inválido: CUPOM_INVALIDO"
+    E o valor final da compra deve ser 150,00 reais

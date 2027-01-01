@@ -1,0 +1,21 @@
+---
+schema_version: "1.0"
+system: "CMS"
+id: "ARQ-000"
+type: "ARQ"
+title: "Arquitetura de Contexto Mínimo e Suficiente"
+status: "VIGENTE"
+version: "0.1.0"
+updated_at: "2026-12-29T16:00:00-03:00"
+requires: []
+relations:
+  especifica:
+    - "CMS:IMP-010#manifesto-n0-n2"
+  determina:
+    - "CMS:IMP-010#isolamento-cofre"
+    - "CMS:REQ-022"
+  contradiz:
+    - target: "NB-AUTODEV:ARQ-003"
+      resolved: false
+      resolved_by: null
+---

@@ -1,0 +1,15 @@
+flowchart TB
+    subgraph SpecKit["Workflow GitHub Spec Kit (Python / uv)"]
+        SK1["/speckit.constitution<br/>Princípios"] --> SK2["/speckit.specify<br/>Especificação"]
+        SK2 --> SK3["/speckit.plan<br/>Plano técnico"]
+        SK3 --> SK4["/speckit.tasks<br/>Decomposição"]
+        SK4 --> SK5["/speckit.implement<br/>Implementação"]
+        SK2 -. "Ambiguidades" .-> SKC["/speckit.clarify"] -. "Complemento" .-> SK2
+    end
+
+    subgraph CCSDD["Workflow cc-sdd / Kiro (TypeScript / EARS + spec.json)"]
+        K1["/kiro:spec-init<br/>spec.json"] --> K2["/kiro:spec-requirements<br/>requirements.md (EARS)"]
+        K2 -->|"Gate humano"| K3["/kiro:spec-design<br/>design.md"]
+        K3 -->|"Gate humano"| K4["/kiro:spec-tasks<br/>tasks.md"]
+        K4 -->|"Gate humano"| K5["/kiro:spec-impl<br/>Implementação"]
+    end

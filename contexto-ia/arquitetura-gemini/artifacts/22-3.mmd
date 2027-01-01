@@ -1,0 +1,12 @@
+flowchart TD
+    In(["Entrada bruta: ideia, áudio transcrito,<br/>nota de treino ou erro"]) --> Dedup["Barreira Antiduplicação:<br/>Consultar backlog existente"]
+    Dedup --> Dup{"Issue equivalente<br/>já existe?"}
+    Dup -- "Sim" --> PropComment["Propor comentário complementar<br/>na issue existente"]
+    Dup -- "Não" --> F1["<b>Fase 1 — Análise e Triagem</b><br/>Confrontar entrada com fontes canônicas<br/>Checar veto a 13 Story Points"]
+    F1 --> F2["<b>Fase 2 — Rascunho no Chat (Draft)</b><br/>Exibir proposta Markdown no chat<br/><i>Proibido chamar API POST de criação</i>"]
+    F2 --> F3["<b>Fase 3 — Pausa e Aguardo Mandatório</b><br/>Aguardar aprovação humana explícita"]
+    F3 --> Timeout{"Timeout > 30 min ou<br/>sessão encerrada?"}
+    Timeout -- "Sim" --> Discard["Descartar rascunho da memória<br/>(exige nova confirmação se retomar)"]
+    Timeout -- "Não" --> Approve{"Aprovação humana<br/>inequívoca?"}
+    Approve -- "Ajustes" --> F2
+    Approve -- "Sim" --> F4["<b>Fase 4 — Commit Operacional</b><br/>Criar ticket via API (issues: write)<br/>com selo de autoria assistida por IA"]

@@ -1,0 +1,44 @@
+
+---
+
+### 8. `TPL-VER.md` — Verificação Independente (`VER`)
+
+```markdown
+---
+esquema_versao: "1.0"
+sistema: "CMS"
+id: "{{title}}"
+tipo: "VER"
+titulo: "Preencher escopo da verificacao independente"
+status: "RASCUNHO"
+responsavel: "hum:davis"
+criado_em: {{date:YYYY-MM-DD}}
+atualizado_em: {{date:YYYY-MM-DDTHH:mm:ss}}
+escopo_universal: false
+caminhos: []
+tags:
+  - "docs/verificacao"
+aliases: []
+cssclasses: []
+ator_id: "ver:ci-runner-01"
+verifica: []
+comprovado_por: []
+expoe: []
+depende_de: []
+registra_lacuna: []
+---
+
+## Itens Conferidos
+
+* **Conformidade técnica:** listar `IMP`, `REQ` e `CAC` avaliados.
+* **Independência (`D06`):** confirmar que `ator_id` (`ver:...` ou `hum:...`) difere do `ator_id` da `IMP` e da `ACA` executora.
+
+## Síntese do Resultado
+
+Aponte desvios encontrados ou confirmação objetiva de aderência apoiada nas `EVI` listadas em `comprovado_por`.
+
+> [!note]- Checklist de fechamento (`AUD-12` e `AUD-13`)
+> - Antes de mudar `status` para `CONCLUIDO` / `EM_REVISAO`:
+>   - Adicionar `veredito: "APROVADO"` ou `veredito: "REPROVADO"`.
+>   - Preencher `verifica` (`1..N`) e `comprovado_por` (`1..N` de `EVI` vigente com `artefato_sha256` validado — `R15` / `T45`).
+>   - Se `veredito: "REPROVADO"`, é obrigatório preencher `expoe` (`1..N` de `PRB`).

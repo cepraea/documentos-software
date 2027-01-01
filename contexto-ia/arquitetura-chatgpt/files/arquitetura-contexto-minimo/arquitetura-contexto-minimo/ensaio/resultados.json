@@ -1,0 +1,106 @@
+[
+  {
+    "caso": "T01",
+    "esperado": "LIBERAR",
+    "confere": true,
+    "decisao": "LIBERAR",
+    "secoes": [
+      "ADR-014#REG-01",
+      "REQ-022#CA-01",
+      "REQ-022#RN-01"
+    ],
+    "bytes_texto": 171,
+    "ciclos": []
+  },
+  {
+    "caso": "T02",
+    "esperado": "ID_DUPLICADO",
+    "confere": true,
+    "decisao": "ID_DUPLICADO",
+    "motivo": "REQ-022",
+    "secoes": [],
+    "ciclos": []
+  },
+  {
+    "caso": "T03",
+    "esperado": "REFERENCIA_AUSENTE",
+    "confere": true,
+    "decisao": "REFERENCIA_AUSENTE",
+    "motivo": "ADR-014#REG-01",
+    "secoes": [],
+    "ciclos": []
+  },
+  {
+    "caso": "T04",
+    "esperado": "SEM_APROVACAO",
+    "confere": true,
+    "decisao": "SEM_APROVACAO",
+    "motivo": "ADR-014#REG-01",
+    "secoes": [],
+    "ciclos": []
+  },
+  {
+    "caso": "T05",
+    "esperado": "VERSAO_DIVERGENTE",
+    "confere": true,
+    "decisao": "VERSAO_DIVERGENTE",
+    "motivo": "ADR-014#REG-01",
+    "secoes": [],
+    "ciclos": []
+  },
+  {
+    "caso": "T06",
+    "esperado": "LIBERAR",
+    "confere": true,
+    "decisao": "LIBERAR",
+    "secoes": [
+      "ADR-014#REG-01",
+      "REQ-022#CA-01",
+      "REQ-022#RN-01"
+    ],
+    "bytes_texto": 171,
+    "ciclos": [
+      [
+        "ADR-014#REG-01",
+        "REQ-022#RN-01",
+        "ADR-014#REG-01"
+      ]
+    ]
+  },
+  {
+    "caso": "T07",
+    "esperado": "FORA_DO_ESCOPO",
+    "confere": true,
+    "decisao": "FORA_DO_ESCOPO",
+    "motivo": [
+      "tests/test_busca.py"
+    ],
+    "secoes": [],
+    "ciclos": []
+  },
+  {
+    "caso": "T08",
+    "esperado": "ORCAMENTO_INSUFICIENTE",
+    "confere": true,
+    "decisao": "ORCAMENTO_INSUFICIENTE",
+    "motivo": {
+      "bytes_texto": 171,
+      "limite": 1
+    },
+    "secoes": [],
+    "ciclos": []
+  },
+  {
+    "caso": "T09",
+    "esperado": "LIBERAR",
+    "confere": true,
+    "decisao": "LIBERAR",
+    "secoes": [
+      "ADR-014#REG-01",
+      "REQ-022#CA-01",
+      "REQ-022#RN-01"
+    ],
+    "bytes_texto": 171,
+    "ciclos": []
+  }
+]

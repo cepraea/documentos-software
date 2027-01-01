@@ -1,0 +1,113 @@
+{
+  "categories": [
+    "1. Ambiente no WSL",
+    "2. Extensões no VS Code",
+    "3. Projeto e Dependências (.venv)",
+    "4. Configurações e GitHub Pro"
+  ],
+  "items": [
+    {
+      "id": "1",
+      "label": "Git verificado (v2.43.0)",
+      "sublines": ["Já instalado e validado no WSL"],
+      "category": "1. Ambiente no WSL",
+      "checked": true
+    },
+    {
+      "id": "2",
+      "label": "Node.js verificado (v24.14.1)",
+      "sublines": ["Já instalado — útil caso use Codex/Claude Code ou queira BDD em JS no futuro"],
+      "category": "1. Ambiente no WSL",
+      "checked": true
+    },
+    {
+      "id": "3",
+      "label": "Confirmar Python 3 e suporte a venv no WSL",
+      "sublines": ["Rodar python3 --version e python3 -m venv --help (se faltar, instalar python3-venv via apt)"],
+      "category": "1. Ambiente no WSL",
+      "checked": false
+    },
+    {
+      "id": "4",
+      "label": "Instalar extensão 'WSL' no VS Code (se ainda não tiver)",
+      "sublines": ["ID: ms-vscode-remote.remote-wsl — permite abrir projetos em ~/projetos com code ."],
+      "category": "2. Extensões no VS Code",
+      "checked": false
+    },
+    {
+      "id": "5",
+      "label": "Instalar extensão 'Python' no VS Code",
+      "sublines": ["ID: ms-python.python"],
+      "category": "2. Extensões no VS Code",
+      "checked": false
+    },
+    {
+      "id": "6",
+      "label": "Instalar extensão oficial 'Cucumber' no VS Code",
+      "sublines": ["ID: CucumberOpen.cucumber-official — suporte a Gherkin e navegação para steps em behave"],
+      "category": "2. Extensões no VS Code",
+      "checked": false
+    },
+    {
+      "id": "7",
+      "label": "Instalar extensão 'GitHub Actions' no VS Code (opcional)",
+      "sublines": ["ID: GitHub.vscode-github-actions"],
+      "category": "2. Extensões no VS Code",
+      "checked": false
+    },
+    {
+      "id": "8",
+      "label": "Criar pasta do projeto no filesystem Linux do WSL (ex.: ~/projetos/meu-projeto-bdd)",
+      "sublines": ["Evite /mnt/c/... para garantir performance e evitar erros de permissão no .venv"],
+      "category": "3. Projeto e Dependências (.venv)",
+      "checked": false
+    },
+    {
+      "id": "9",
+      "label": "Inicializar Git, criar e ativar o .venv",
+      "sublines": ["git init && python3 -m venv .venv && source .venv/bin/activate"],
+      "category": "3. Projeto e Dependências (.venv)",
+      "checked": false
+    },
+    {
+      "id": "10",
+      "label": "Instalar behave e behave-html-pretty-formatter e gerar requirements.txt",
+      "sublines": ["pip install behave behave-html-pretty-formatter && pip freeze > requirements.txt"],
+      "category": "3. Projeto e Dependências (.venv)",
+      "checked": false
+    },
+    {
+      "id": "11",
+      "label": "Instalar cliente HTTP ou Playwright (somente se testar API ou interface web)",
+      "sublines": ["API: pip install httpx | Web: pip install playwright && playwright install chromium"],
+      "category": "3. Projeto e Dependências (.venv)",
+      "checked": false
+    },
+    {
+      "id": "12",
+      "label": "Criar behave.ini, .gitignore, pastas features/ e steps/ e workflow .yml",
+      "sublines": ["Você pode delegar a criação dessa estrutura ao Claude Code ou Codex no VS Code"],
+      "category": "4. Configurações e GitHub Pro",
+      "checked": false
+    },
+    {
+      "id": "13",
+      "label": "Rodar behave localmente e conferir o relatório em reports/index.html",
+      "category": "4. Configurações e GitHub Pro",
+      "checked": false
+    },
+    {
+      "id": "14",
+      "label": "Configurar repositório no GitHub Pro e definir modo de publicação",
+      "sublines": ["Pages via GitHub Actions (URL pública mesmo em repo privado) ou somente Artifacts (100% privado)"],
+      "category": "4. Configurações e GitHub Pro",
+      "checked": false
+    },
+    {
+      "id": "15",
+      "label": "Fazer push para main e validar a execução do pipeline na aba Actions",
+      "category": "4. Configurações e GitHub Pro",
+      "checked": false
+    }
+  ]
+}

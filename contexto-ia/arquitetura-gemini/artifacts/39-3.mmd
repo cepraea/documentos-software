@@ -1,0 +1,28 @@
+flowchart TD
+    E12["EVI-012 (full-auto-dev 12 agentes)"] --> P11["PRB-011 (Conflito Fronteira 2)"] & P12["PRB-012 (Sobrecarga)"]
+    E14["EVI-014..EVI-015 (Codex/Claude 66,3% tokens)"] --> P14["PRB-014 (Inflação contexto)"]
+    E17["EVI-017 (MD probabilístico / prefix_rule)"] --> P15["PRB-015 (Brechas contenção)"]
+
+    P11 & P12 --> D15["DEC-015..DEC-017 (Enxugamento)"]
+    P14 --> R5["REQ-005 (E0–E3)"] & R6["REQ-006 (N0/N1/N2)"] & D18["DEC-018 (AGENTS.md único)"]
+    P15 --> R7["REQ-007 (A31.01–A31.13)"] & D19["DEC-019 (4 camadas travas)"]
+
+    D15 & D18 & D19 --> A4["ARQ-004"] --> I21["IMP-021 (Matriz Reconciliação)"]
+    V2["VAL-002 (T13)"] --> N14["NEC-014"] --> D20["DEC-020..DEC-022"]
+    V3["VAL-003 (T14)"] --> N15["NEC-015"] --> D23["DEC-023..DEC-024"]
+
+    D20 --> I22["IMP-022 (AGENTS.md)"]
+    D21["DEC-021"] --> I23["IMP-023 (devcontainer.json)"] & I28["IMP-028 (.gitignore)"] & I29["IMP-029 (Checklist CS)"]
+    D19 --> I24["IMP-024 (settings.json)"] & I25["IMP-025 (config.toml)"] & I26["IMP-026 (default.rules)"]
+    D22["DEC-022"] --> I27["IMP-027 (stop-verify.sh)"]
+    D24["DEC-024"] --> I30["IMP-030 (testing-boundary.md)"]
+    D23["DEC-023"] --> I31["IMP-031 (check-traceability.py)"]
+
+    I27 -. "contradiz (PRB-018)" .- I30
+    I27 & I30 -. "lacuna" .-> L15["LAC-015 (^src/ vs tests/unit/**)"]
+    VR6["VER-006 (Pendente)"] -->|"verifica"| C6["CAC-006"] & I22 & I23 & I24 & I25 & I26 & I27 & I28 & I29
+    VR7["VER-007 (Pendente)"] -->|"verifica"| C5["CAC-005"] & I30 & I31
+    VR5["VER-005 (A18–A19 / A39–A40)"] -->|"verifica"| C4["CAC-004"]
+    VR6 & VR7 -. "lacuna" .-> L13["LAC-013 (Sem PR/execução real)"]
+    I22 & I23 -. "lacuna" .-> L14["LAC-014 (Refs N1/N2 + scripts/secret ausentes)"]
+    E19["EVI-019 (bwrap/Codex Container)"] -. "lacuna" .-> L16["LAC-016 (Compatibilidade bwrap não testada)"]

@@ -1,0 +1,9 @@
+meu-projeto-bdd/
+├── behave.ini
+├── src/
+│   ├── __init__.py
+│   └── carrinho.py
+└── features/
+    ├── cupom_desconto.feature
+    └── steps/
+        └── cupom_desconto_steps.py

@@ -1,0 +1,23 @@
+flowchart TD
+    H["<b>Camada 1 — Autoridade Humana Soberana (EUD/EUSE)</b><br/>Você: regras de negócio, oráculos BDD, prioridades e aceite final<br/><i>Apoio cognitivo: Gemini / NotebookLM / ChatGPT Web</i>"]
+
+    H --> C2A["<b>Camada 2A — Coordenação</b><br/>Jira / GitHub Projects (HITL)"]
+    H --> C2B["<b>Camada 2B — Oráculos BDD</b><br/>REGRAS_DOMINIO.md em Gherkin"]
+
+    C2A --> C3["<b>Camada 3 — Rastreabilidade e Completude</b><br/>Norma RAT (RAT-001 a RAT-028) + 13 dimensões"]
+    C2B --> C3
+
+    C3 --> F1
+
+    subgraph F1["Fronteira 1 — Execução Remota Isolada (DEC-005)"]
+        TC["<b>Serrmenho (Windows 11, 8 GB RAM)</b><br/>Apenas Thin Client (GUI do VS Code)"] -. "Túnel remoto" .-> CS["<b>GitHub Codespaces (VM 2 vCPUs / 8 GB RAM)</b><br/>Agentes: Claude Code e Codex<br/>Escopo restrito a src/ (AGENTS.md)<br/>Idle timeout: 5 min | Teto: US$ 0,00"]
+    end
+
+    F1 -- "Draft PR (sem escrita em oráculos)" --> F2
+
+    subgraph F2["Fronteira 2 — Governança e Verificação Independente (DEC-002 / DEC-003 / DEC-006)"]
+        RA["<b>Repositório A — Produto (cepraea-beach-pro)</b><br/>Actions DESATIVADO (canário HTTP 422)<br/>Branch Protection na main (enforce_admins: true)"]
+        RB["<b>Repositório B — Cofre (cepraea-governance)</b><br/>Acesso exclusivo humano | Oráculos BDD + Testes oficiais<br/>CI disparado manualmente (workflow_dispatch)"]
+        APP["<b>GitHub App: cepraea-trusted-gate (ID 5476799)</b><br/>Job publicador separado emite check eud-gate/verified<br/>Lógica estritamente fail-closed no HEAD SHA"]
+        RB --> APP --> RA
+    end

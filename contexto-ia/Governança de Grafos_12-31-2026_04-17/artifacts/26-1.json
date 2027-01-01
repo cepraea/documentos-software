@@ -1,0 +1,37 @@
+{
+  "manifesto_versao": "1.0",
+  "tarefa_id": "CMS:ACA-007",
+  "natureza_tarefa": "implementacao",
+  "gate_e1_run_id": "RUN-20261229-174500",
+  "limites": {
+    "saltos_cadeia": 1,
+    "saltos_depende_de": 2,
+    "rodadas_expansao_restantes": 2
+  },
+  "itens": [
+    {
+      "node_key": "CMS:REQ-022",
+      "nivel": "N2",
+      "origem_selecao": "semente_aca",
+      "salto": 0,
+      "secoes": ["*"],
+      "sha256": "3a7bd3e2360a3d29eea436fcfb7e44c7..."
+    },
+    {
+      "node_key": "CMS:ARQ-000",
+      "nivel": "N1",
+      "origem_selecao": "depende_de",
+      "salto": 1,
+      "secoes": ["#secao-03"],
+      "sha256": "b1946ac92492d2347c6235b4d2611184..."
+    },
+    {
+      "node_key": "CMS:NEC-001",
+      "nivel": "N0",
+      "origem_selecao": "originado_por",
+      "salto": 1,
+      "secoes": [],
+      "sha256": "8d969eef6ecad3c29a3a629280e686cf..."
+    }
+  ]
+}

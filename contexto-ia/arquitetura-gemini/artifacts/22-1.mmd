@@ -1,0 +1,57 @@
+flowchart TB
+    subgraph L1["CAMADA 1 — AUTORIDADE HUMANA SOBERANA (EUD/EUSE)"]
+        Human["<b>Especialista de Domínio (Humano)</b><br/>Regras, prioridades, decisões materiais e aceite (UAT)"]
+        Cog["<b>Apoio Cognitivo (Sem Autoridade Executiva)</b><br/>Gemini Web · NotebookLM · ChatGPT Web"]
+        Human <-->|"Descoberta, pesquisa e rascunhos"| Cog
+    end
+
+    subgraph L2["CAMADA 2 — COORDENAÇÃO E AUTORIDADE NORMATIVA"]
+        L2A["<b>2A. Coordenação Operacional</b><br/>Jira Cloud / GitHub Projects<br/>Protocolo HITL 4 Fases · Veto 13 SP<br/><i>(Indicativo — não libera merge)</i>"]
+        L2B["<b>2B. Especificação e Oráculos</b><br/>STFB (ANMS/ANPS/ANGS)<br/>EARS + Mermaid CA + Gherkin BDD<br/>REGRAS_DOMINIO.md"]
+    end
+
+    subgraph L3["CAMADA 3 — RASTREABILIDADE E QUALIDADE"]
+        RAT["<b>Norma RAT (RAT-001 a RAT-028)</b><br/>Registro Canônico Bidirecional<br/>13 Dimensões ISO/IEC 29148<br/>Portões de Qualidade R1–R6"]
+    end
+
+    subgraph F1["CAMADA 4 — FRONTEIRA 1: ISOLAMENTO DE EXECUÇÃO"]
+        Host["<b>Serrmenho (Windows 11 / 8 GB RAM)</b><br/>Estritamente Thin Client (GUI VS Code)<br/><i>Zero processos de agente / Zero montagens drvfs</i>"]
+        subgraph CS["GitHub Codespaces (VM Linux 2 vCPUs / 8 GB RAM / Idle 5 min / Teto US$ 0,00)"]
+            Guard["<b>Contenção Operacional</b><br/>AGENTS.md · CLAUDE.md · Hooks/Sandbox<br/>Injeção Read-Only: docs/regras-canonicas/ (chmod 444)"]
+            Exec["<b>Execução Técnica Assistida por IA</b><br/>Claude Code / Codex (subagentes sob demanda)<br/>Escopo estrito: src/ · Microtests locais<br/>Hard Stop em lacuna · Saída: Draft PR"]
+            Guard --> Exec
+        end
+        Host -. "Túnel seguro VS Code Remote" .-> CS
+    end
+
+    subgraph F2["CAMADA 5 — FRONTEIRA 2: IMPOSIÇÃO TÉCNICA E GATE CRIPTOGRÁFICO"]
+        subgraph RepoA["Repositório A — Produto (cepraea-beach-pro)"]
+            MainA["Branch main protegida<br/>enforce_admins: true · CODEOWNERS<br/>Exige check eud-gate/verified (App 5476799)"]
+            ActionsOff["GitHub Actions DESATIVADO<br/>Canário audit-dispatch.yml (HTTP 422)"]
+            PR["Branch feature/* → Draft PR (HEAD SHA)"]
+            PR --> MainA
+        end
+
+        subgraph RepoB["Repositório B — Cofre (cepraea-governance · Acesso Exclusivo Humano)"]
+            Vault["Oráculos BDD (.feature + steps)<br/>Validador RAT + Políticas Canônicas"]
+            Job1["<b>Job 1 — Validação Isolada (sem PEM)</b><br/>Gatilho manual workflow_dispatch (PR + SHA)<br/>Checkout A (CEPRAEA_A_READ_TOKEN)<br/>Roda Oráculos BDD + Gera Documentação Viva (Artifact)"]
+            Job2["<b>Job 2 — Publicador Confiável</b><br/>Executa apenas se Job 1 = PASS<br/>Reconferência byte a byte do HEAD SHA<br/>Usa CEPRAEA_GATE_PEM"]
+            Vault --> Job1
+            Job1 -->|"Apenas se PASS (fail-closed)"| Job2
+        end
+
+        App["<b>GitHub App: cepraea-trusted-gate</b><br/>App ID 5476799 · Checks API<br/>Emite eud-gate/verified no HEAD SHA"]
+        Job2 --> App
+        App -->|"Carimbo obrigatório"| MainA
+    end
+
+    Human --> L2A
+    Human --> L2B
+    L2A --> RAT
+    L2B --> RAT
+    RAT --> CS
+    Vault -. "postCreateCommand (read-only)" .-> Guard
+    Exec -->|"Submete alteração em src/"| PR
+    Human -->|"Disparo manual autorizado (PR + SHA)"| Job1
+    Job1 -. "Evidências + Artifact privado" .-> Human
+    Human -->|"Aceite final (UAT) e Merge"| MainA
