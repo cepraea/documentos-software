@@ -3,7 +3,7 @@ id: DOC-002
 title: Convenção para Registro de Históricos de Mensagens
 type: guia
 status: rascunho
-version: 1.3.0
+version: 1.4.0
 system: validacao-textual
 owner: "@ia-gerado"
 paths:
@@ -22,7 +22,7 @@ aliases:
 
 ## 1. Objetivo e escopo
 
-Esta convenção define como registrar mensagens humanas e respostas de IA como evidência histórica identificável, navegável, auditável e rastreável entre múltiplos arquivos, datas e horários. A convenção separa o conteúdo de origem das classificações e conclusões produzidas durante a análise, fecha a arquitetura documental em exatamente três arquivos físicos com schemas fechados e estabelece o vínculo obrigatório entre mensagens, assuntos semânticos (`ASS-NNNN`), chaves canônicas (`subject_key`) e anotações analíticas (`ANN-NNNN`).
+Esta convenção define como registrar mensagens humanas e respostas de IA como evidência histórica identificável, navegável, auditável e rastreável entre múltiplos arquivos, datas e horários. A convenção separa o conteúdo de origem das classificações e conclusões produzidas durante a análise, fecha a arquitetura documental em exatamente três arquivos físicos com schemas fechados, estabelece o vínculo obrigatório entre mensagens, assuntos semânticos (`ASS-NNNN`), chaves canônicas (`subject_key`) e anotações analíticas (`ANN-NNNN`), e define o protocolo fechado de execução, interpretação e autocorreção controlada do validador automatizado.
 O registro abrange assunto, escopo, objetivo, necessidades, problemas, regras, ações, critérios de aceitação, verificações, validações e decisões explícitas.
 
 ## 2. Necessidades e problemas tratados
@@ -62,6 +62,7 @@ O registro abrange assunto, escopo, objetivo, necessidades, problemas, regras, a
     - o arquivo Markdown de origem marcado (preservando o nome da fonte);
     - o índice YAML do histórico (`registro-historico-mensagens.yml`, ou nome equivalente vinculado em `> Navegação analítica:`), contendo exclusivamente as chaves raiz `conversation`, `messages`, `topics`, `annotations` e `verification`;
     - o catálogo compartilhado `<raiz-sistema>/catalogo-assuntos-canonicos.yml`, contendo exclusivamente as chaves raiz `system`, `updated` e `subjects`. É PROIBIDO replicar `claim` ou `content_ref` dentro do catálogo.
+20. **REG-20 — Protocolo fechado de validação, autocorreção controlada e parada obrigatória:** SEMPRE que O responsável (humano ou agente de IA) criar ou alterar qualquer índice YAML ou marcação de histórico, O responsável DEVE executar `validar_registros.py` sobre o(s) arquivo(s) do escopo da tarefa. QUANDO o script retornar `RESULTADO: REPROVADO` (código de saída `1`), O responsável DEVE seguir o ciclo fechado da Seção 9.1 (interpretar códigos de erro → aplicar correções estritamente permitidas no escopo da tarefa → reexecutar o script até obter `RESULTADO: APROVADO (0 erros)` ou atingir o limite de 3 ciclos). É PROIBIDO encerrar a tarefa com `REPROVADO` sem relatório de parada, alterar `validar_registros.py`/`GUIA-001`/`GUIA-002` para forçar aprovação, ou modificar históricos fora do escopo autorizado sem consentimento humano explícito.
 
 ## 4. IDs e campos mínimos (schema fechado)
 
@@ -256,6 +257,35 @@ O registro atende à convenção somente quando:
 | Consulta transversal de regressão | Validação operacional | Uma consulta por `subject_key` retorna todas as ocorrências do tema em arquivos, datas e horários diferentes, ordenadas cronologicamente com seu `epistemic_role` e `claim`. |
 
 O validador DEVE falhar com erro explícito quando encontrar ID duplicado, chave fora do schema, `timestamp` sem aspas, âncora empilhada, relação `mesmo_assunto`, `sustains[].target` copiando definição do catálogo, referência inexistente, dessincronismo com o catálogo, mensagem sem fonte, decisão sem decisor ou espelhamento 1:1. O revisor DEVE registrar resultado, data, responsável e evidência para cada critério na seção `verification`.
+
+### 9.1. Protocolo fechado de validação e autocorreção controlada (`REG-20`)
+
+Ao executar `python3 ./contexto-ia/validar_registros.py "<caminho/registro-historico-mensagens.yml>"`, o responsável DEVE cumprir rigorosamente o fluxo abaixo:
+
+1. **Execução obrigatória:** rodar o validador sobre o(s) índice(s) do escopo da tarefa. Quando a tarefa atualizar `catalogo-assuntos-canonicos.yml`, recomenda-se rodar a checagem de leitura nos demais índices do sistema para detectar regressões transversais.
+2. **Interpretação da saída:**
+   - **Código `0` (`RESULTADO: APROVADO (0 erros)`):** registrar a execução em `verification` (`validated_at`, `validator: validar_registros.py`, `checks`), mantendo `status: pendente` até a revisão semântica humana, e concluir a entrega.
+   - **Código `1` (`RESULTADO: REPROVADO`):** ler todos os códigos `[REG-*]` e `[ASS-*]` retornados e classificá-los conforme a tabela abaixo.
+3. **Ciclo de autocorreção (máximo de 3 ciclos):** para todos os erros classificados como **autocorrigíveis** dentro do histórico da tarefa atual, o agente DEVE aplicar as correções diretamente nos arquivos YAML (ou marcações de âncora permitidas) e reexecutar `validar_registros.py` sem precisar aguardar novo comando do utilizador.
+4. **Proibições invioláveis durante a autocorreção:**
+   - NUNCA editar `validar_registros.py`, `GUIA-001` ou `GUIA-002` para forçar aprovação.
+   - NUNCA alterar o conteúdo original das mensagens no Markdown.
+   - NUNCA renumerar, excluir ou reutilizar IDs já publicados (`history_id`, `MSG-*`, `ASS-*`, `ANN-*`).
+   - NUNCA alterar `verification.status` para `aprovado` sem revisão humana.
+5. **Parada obrigatória (*hard stop*):** o agente DEVE interromper a correção e apresentar relatório estruturado ao utilizador sempre que ocorrer qualquer uma das condições:
+   - erro encontrado em **outro histórico fora do escopo da tarefa atual** (reportar os arquivos reprovados e aguardar autorização explícita, salvo se a tarefa inicial já autorizou migração/adequação global);
+   - erro que exija juízo humano ou evidência ausente (ex.: `REG-10` sem evidência de decisor na fonte, colisão de `source_url` em `REG-15`, ou ambiguidade semântica em `ASS-012`);
+   - persistência de erro após **3 ciclos** consecutivos de autocorreção.
+
+#### Tabela de decisão para códigos de erro `[REG-*]`
+
+| Código de erro | Ação obrigatória no histórico da tarefa |
+| --- | --- |
+| `YAML`, `REG-03`, `REG-04`, `REG-05`, `REG-07`, `REG-08`, `REG-16`, `REG-17`, `REG-18`, `REG-19` | **Autocorrigir:** corrigir sintaxe YAML, colocar aspas em `timestamp`, ajustar `reply_to`/`source_ref`, eliminar espelhamento 1:1, vincular `topic_ids`/`subject_keys`/`supported_by`, sincronizar `occurrences` no catálogo e remover chaves fora do schema fechado. |
+| `REG-14` (alvo local quebrado em `relations`) | **Autocorrigir** se o alvo correto for inequívoco no mesmo histórico; caso contrário, **parada obrigatória**. |
+| `REG-02` (ID duplicado já publicado), `REG-10` (decisão sem evidência de decisor/condição na fonte), `REG-14` (arquivo-fonte ausente no disco), `REG-15` (colisão de `source_url`) | **Parada obrigatória (*hard stop*):** não inventar dados nem renumerar IDs publicados; reportar evidência ao utilizador. |
+
+*(Para códigos `[ASS-*]`, aplicar a tabela da Seção 4.1 de `GUIA-001`.)*
 
 ## 10. Aplicação ao histórico de referência
 

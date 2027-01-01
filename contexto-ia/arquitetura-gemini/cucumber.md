@@ -1,7 +1,16 @@
 ---
+id: DOC-007
+type: guia
+status: em-revisao
+version: 1.0.0
+system: validacao-textual
+owner: "[DEFINIR: responsável pela manutenção]"
+tags: [historico-conversacional, bdd, arquitetura]
+aliases: []
 title: "O que é Cucumber"
 created: 2026-12-26T07:01:55.000Z
-updated: 2026-12-28T07:02:51.000Z
+updated: '2027-01-01'
+source_updated: 2026-12-28T07:02:51.000Z
 exported: 2026-12-29T14:24:00.488Z
 models: ["gemini-4-neon"]
 source: "https://gemini.google.com/app/9b7d458442563f87"
@@ -9,6 +18,8 @@ platform: "Gemini"
 ---
 
 # O que é Cucumber
+
+> Navegação analítica: [Registro de mensagens](./registro-historico-mensagens.yml) · [Catálogo de assuntos](../catalogo-assuntos-canonicos.yml)
 
 ---
 
@@ -18,15 +29,30 @@ platform: "Gemini"
 
 ---
 
+<a id="msg-u-0001"></a>
+## MSG-U-0001 — Utilizador — source #1 — 2026-12-26T04:01
+
 ## #1 · Utilizador · 12/26/2026, 04:01
+
+<a id="assunto-ass-0001"></a>
+**Assunto [bdd/cucumber]: Natureza do Cucumber**
 
 O cocumber é um programa de computador?
 
 ---
 
+<a id="msg-ia-0001"></a>
+## MSG-IA-0001 — IA (Gemini) — source #2 — responde a MSG-U-0001 — 2026-12-26T04:01
+
 ## #2 · Gemini · 12/26/2026, 04:01 · gemini-4-neon
 
+<a id="assunto-ass-0002"></a>
+**Assunto [bdd/cucumber]: Cucumber como ferramenta de testes**
+
 Sim — na área de tecnologia, o **Cucumber** (escrito com "u") é uma ferramenta de software de código aberto usada para **testes automatizados**. Mais tecnicamente, ele é um **framework** (uma estrutura integrada a projetos de programação), e não um programa tradicional com janelas e botões como o Word ou o navegador.
+
+<a id="assunto-ass-0003"></a>
+**Assunto [bdd/gherkin]: Ligação de exemplos ao programa**
 
 Ele é a principal ferramenta de **BDD** (*Behavior-Driven Development*, ou Desenvolvimento Orientado a Comportamento) e serve para conectar o que o cliente espera do sistema ao código que testa esse comportamento:
 
@@ -38,7 +64,13 @@ Ele é a principal ferramenta de **BDD** (*Behavior-Driven Development*, ou Dese
 
 ---
 
+<a id="msg-u-0002"></a>
+## MSG-U-0002 — Utilizador — source #3 — 2026-12-26T04:40
+
 ## #3 · Utilizador · 12/26/2026, 04:40
+
+<a id="assunto-ass-0004"></a>
+**Assunto [bdd/fundamentos]: Enquadramento do desenvolvimento orientado a comportamento**
 
 Explique o que é BDD (Behavior-Driven Development, ou Desenvolvimento Orientado a Comportamento), fornecendo: 
 - Descrição
@@ -51,8 +83,12 @@ Explique o que é BDD (Behavior-Driven Development, ou Desenvolvimento Orientado
 
 ---
 
+<a id="msg-ia-0002"></a>
+## MSG-IA-0002 — IA (Gemini) — source #4 — responde a MSG-U-0002 — 2026-12-26T04:40
+
 ## #4 · Gemini · 12/26/2026, 04:40 · gemini-4-neon
 
+<a id="assunto-ass-0005"></a>
 ##### Descrição
 
 O **BDD** (*Behavior-Driven Development*, ou Desenvolvimento Orientado a Comportamento) é uma prática ágil de engenharia de software criada por Dan North em 2006 como evolução do TDD (*Test-Driven Development*) combinada a conceitos de DDD (*Domain-Driven Design*). Seu objetivo central é eliminar a falha de comunicação entre áreas de negócio e equipes técnicas, usando **exemplos concretos** de como o sistema deve se comportar para alinhar expectativas antes de escrever código.
@@ -67,17 +103,20 @@ O diagrama ilustra o fluxo cíclico do BDD a partir do item mais valioso do *bac
 
 ---
 
+<a id="assunto-ass-0006"></a>
 ##### Classificação
 
 * **Natureza:** Prática colaborativa de engenharia ágil e abordagem de **Especificação por Exemplo** (*Specification by Example*).
 * **Categoria operacional:** Metodologia de especificação, desenvolvimento orientado de fora para dentro (*outside-in*) e teste de aceitação automatizado.
 * **Papel no ciclo de vida:** Ponte entre **Engenharia de Requisitos**, **Desenvolvimento** e **Garantia da Qualidade (QA)** — embora frequentemente confundido apenas com ferramenta de teste, o BDD é primariamente uma prática de descoberta e alinhamento, não apenas de automação.
 
+<a id="assunto-ass-0007"></a>
 ##### Domínio de conhecimento
 
 * **Domínio principal:** Engenharia de Software (*Software Engineering*).
 * **Área de inserção direta:** Desenvolvimento Ágil de Software (*Agile Software Development*) e Garantia da Qualidade de Software (*Software Quality Assurance*).
 
+<a id="assunto-ass-0008"></a>
 ##### Subdomínios
 
 * **Engenharia de Requisitos e Análise de Negócios:** elicitação de regras de negócio, definição de critérios de aceitação e redução de ambiguidades.
@@ -86,6 +125,7 @@ O diagrama ilustra o fluxo cíclico do BDD a partir do item mais valioso do *bac
 * **Desenvolvimento Orientado a Testes (TDD):** uso complementar de ciclos curtos (*Red-Green-Refactor*) na camada de unidade para implementar o comportamento especificado.
 * **DevOps e Integração/Entrega Contínua (CI/CD):** execução contínua das especificações executáveis em *pipelines* para validar cada alteração no código.
 
+<a id="assunto-ass-0009"></a>
 ##### Taxonomia
 
 | Nível taxonômico | Enquadramento do BDD |
@@ -98,6 +138,7 @@ O diagrama ilustra o fluxo cíclico do BDD a partir do item mais valioso do *bac
 | **6. Técnicas e artefatos** | *Três Amigos*, *Example Mapping*, arquivos `.feature` (Gherkin), *Step Definitions*, Documentação Viva |
 | **7. Ecossistema de ferramentas** | Cucumber, Reqnroll (sucessor do SpecFlow), Behave, JBehave, Behat, Serenity BDD |
 
+<a id="assunto-ass-0010"></a>
 ##### Temas principais
 
 * **Três Amigos (*Three Amigos*):** Conversas estruturadas antes da implementação reunindo três perspectivas complementares — **Negócio** (o que gera valor), **Desenvolvimento** (como construir) e **Qualidade** (o que pode falhar e quais são os casos de borda).
@@ -106,6 +147,7 @@ O diagrama ilustra o fluxo cíclico do BDD a partir do item mais valioso do *bac
 * **Documentação Viva (*Living Documentation*):** Relatórios gerados a partir das especificações automatizadas que permanecem sempre sincronizados com o comportamento real do sistema, substituindo documentos estáticos que ficam obsoletos.
 * **Desenvolvimento *Outside-In*:** Construção guiada primeiro pelo comportamento externo esperado pelo usuário, descendo em seguida para os componentes internos e testes unitários.
 
+<a id="assunto-ass-0011"></a>
 ##### Possíveis Escopos
 
 O BDD pode ser adotado em diferentes recortes, dependendo da complexidade do produto e da maturidade da equipe:
@@ -124,17 +166,30 @@ O BDD pode ser adotado em diferentes recortes, dependendo da complexidade do pro
 
 ---
 
+<a id="msg-u-0003"></a>
+## MSG-U-0003 — Utilizador — source #5 — responde a MSG-IA-0002 — 2026-12-26T04:46
+
 ## #5 · Utilizador · 12/26/2026, 04:46
 
+<a id="assunto-ass-0012"></a>
+**Assunto [bdd/fluxo]: Decomposição do fluxo de BDD**
+
 Descreva o fluxo, fornecendo o passo a passo com as ações atômicas e o diagrama mermaid. 
+<a id="assunto-ass-0013"></a>
+**Assunto [bdd/gherkin]: Conversão de requisitos em testes**
+
 Como o Gherkin, no padrão Dado / Quando / Então é conectado a testes automatizados? Como os requisitos são convertidos em especificações executáveis e documentação viva? Algum programa (plugin, software, ferramenta, IA) é utilizado?
 
 ---
+
+<a id="msg-ia-0003"></a>
+## MSG-IA-0003 — IA (Gemini) — source #6 — responde a MSG-U-0003 — 2026-12-26T04:46
 
 ## #6 · Gemini · 12/26/2026, 04:46 · gemini-4-neon
 
 O fluxo do **BDD** transforma uma necessidade de negócio em código testado e documentação atualizada por meio de um encadeamento contínuo de cinco etapas, onde cada fase entrega um artefato concreto para a próxima.
 
+<a id="assunto-ass-0014"></a>
 ##### Passo a passo do fluxo (ações atômicas)
 
 <Sequence>
@@ -169,6 +224,7 @@ O fluxo do **BDD** transforma uma necessidade de negócio em código testado e d
 
 ---
 
+<a id="assunto-ass-0019"></a>
 ##### Diagrama Mermaid do fluxo completo
 
 *(Observação: a skill personalizada `desenhar-fluxos-mermaid` utiliza scripts executáveis que não podem ser rodados neste ambiente, portanto o diagrama Mermaid segue diretamente abaixo pronto para renderização.)*
@@ -220,6 +276,7 @@ flowchart TD
 
 ---
 
+<a id="assunto-ass-0020"></a>
 ##### Como o Gherkin (`Dado / Quando / Então`) é conectado aos testes automatizados
 
 O Gherkin por si só é apenas texto estruturado — ele não executa nada sozinho. A ponte entre o texto e o código é feita por um mecanismo de **casamento de padrões (*pattern matching*)** em quatro etapas internas:
@@ -228,6 +285,9 @@ O Gherkin por si só é apenas texto estruturado — ele não executa nada sozin
 2. **Casamento com as *Step Definitions*:** O motor procura no projeto funções anotadas com frases idênticas ao texto do Gherkin, usando **Cucumber Expressions** (como `{string}`, `{int}`, `{float}`) ou **Expressões Regulares (Regex)**.
 3. **Extração automática de parâmetros:** Valores dinâmicos escritos na frase são capturados e injetados como variáveis na função de teste.
 4. **Execução e asserção:** O código da função prepara o cenário (`Dado`), executa a ação real contra a aplicação (`Quando`) — seja via chamada direta ao domínio, requisição HTTP/API ou automação de navegador — e valida o resultado com uma biblioteca de asserções (`Então`).
+
+<a id="assunto-ass-0021"></a>
+**Assunto [bdd/gherkin]: Exemplo de ligação em TypeScript**
 
 **Exemplo prático da conexão entre texto e código:**
 
@@ -269,6 +329,7 @@ Then('o valor final da compra deve ser {int} reais', (valorEsperado: number) => 
 
 ---
 
+<a id="assunto-ass-0022"></a>
 ##### Como os requisitos viram especificações executáveis e documentação viva
 
 A transformação acontece porque o requisito deixa de morar em um documento estático (como Word, PDF ou Wiki) e passa a fazer parte da própria base de código:
@@ -278,6 +339,7 @@ A transformação acontece porque o requisito deixa de morar em um documento est
 
 ---
 
+<a id="assunto-ass-0023"></a>
 ##### Programas, plugins, ferramentas e IAs utilizados
 
 Nenhuma ferramenta isolada executa o BDD inteiro; o ecossistema combina ferramentas específicas por etapa:
@@ -291,17 +353,32 @@ Nenhuma ferramenta isolada executa o BDD inteiro; o ecossistema combina ferramen
 | **CI/CD e Documentação Viva** | Rodar as especificações automaticamente e publicar relatórios legíveis pelo negócio | **GitHub Actions**, **GitLab CI**, **Jenkins** + **Serenity BDD**, **Cucumber Reports**, **Allure Report**, **Pickles**, **LivingDoc** |
 | **Inteligência Artificial (IA)** | Acelerar rascunhos de cenários, sugerir casos de borda e gerar esqueleto de *Step Definitions* | **GitHub Copilot**, **Cursor**, **Gemini**, **Claude Code**, extensões de QA assistido por IA |
 
+<a id="assunto-ass-0024"></a>
+**Assunto [bdd/ferramentas]: Apoio de assistentes ao ciclo de exemplos**
+
 **Sobre o papel da IA no BDD:** modelos de linguagem são muito eficientes para sugerir casos de borda a partir de uma história de usuário, traduzir notas de reunião em rascunhos de Gherkin, gerar o código repetitivo das *Step Definitions* e identificar passos duplicados. Porém, a IA **não substitui a fase de Descoberta (Três Amigos)**: gerar arquivos `.feature` automaticamente sem validação humana do negócio cria testes sintaticamente corretos que podem automatizar o comportamento errado.
 
 ---
 
+<a id="msg-u-0004"></a>
+## MSG-U-0004 — Utilizador — source #7 — responde a MSG-IA-0003 — 2026-12-26T04:53
+
 ## #7 · Utilizador · 12/26/2026, 04:53
+
+<a id="assunto-ass-0025"></a>
+**Assunto [integracao/testes-automatizados]: Integração de Cucumber com GitHub Actions**
 
 Explique como configurar um pipeline no GitHub Actions para rodar testes Cucumber e publicar automaticamente um relatório de Documentação Viva.
 
 ---
 
+<a id="msg-ia-0004"></a>
+## MSG-IA-0004 — IA (Gemini) — source #8 — responde a MSG-U-0004 — 2026-12-26T04:53
+
 ## #8 · Gemini · 12/26/2026, 04:53 · gemini-4-neon
+
+<a id="assunto-ass-0026"></a>
+**Assunto [integracao/testes-automatizados]: Integração inicial com Node.js**
 
 A forma mais direta de publicar **Documentação Viva** no GitHub Actions é usar o **formatador HTML nativo do Cucumber** (que gera uma página interativa autossuficiente com busca, filtros por tags e detalhes de erro) combinado ao **GitHub Pages** em um pipeline de dois *jobs*: um executa os cenários e empacota o relatório, e o outro publica o portal automaticamente a cada atualização na branch `main`.
 
@@ -309,6 +386,7 @@ Abaixo está o passo a passo completo usando **Node.js / TypeScript** (`@cucumbe
 
 ---
 
+<a id="assunto-ass-0027"></a>
 ##### 1. Configurar o Cucumber para gerar o relatório HTML
 
 Configure o Cucumber para exportar o resultado diretamente como `reports/index.html`. Nomear o arquivo como `index.html` faz o GitHub Pages exibi-lo automaticamente na URL raiz, sem precisar digitar o nome do arquivo no navegador.
@@ -342,10 +420,14 @@ No `package.json`, adicione o script de execução e lembre-se de incluir `repor
 }
 ```
 
+<a id="assunto-ass-0028"></a>
+**Assunto [bdd/documentacao-viva]: Conferência local do relatório**
+
 **Verificação local:** rode `npm run test:bdd` no terminal e confirme que o arquivo `reports/index.html` foi criado e abre corretamente no navegador.
 
 ---
 
+<a id="assunto-ass-0029"></a>
 ##### 2. Ativar o GitHub Pages via GitHub Actions
 
 Antes de rodar o workflow, habilite a publicação por Actions no repositório do GitHub:
@@ -357,6 +439,7 @@ Antes de rodar o workflow, habilite a publicação por Actions no repositório d
 
 ---
 
+<a id="assunto-ass-0030"></a>
 ##### 3. Criar o arquivo de workflow do pipeline
 
 Crie o arquivo `.github/workflows/bdd-living-docs.yml` no repositório.
@@ -451,6 +534,7 @@ jobs:
 
 ---
 
+<a id="assunto-ass-0031"></a>
 ##### 4. Validar a publicação
 
 1. Faça commit e push do arquivo `.github/workflows/bdd-living-docs.yml` para a branch `main`.
@@ -459,6 +543,7 @@ jobs:
 
 ---
 
+<a id="assunto-ass-0032"></a>
 ##### Alternativas e evoluções comuns
 
 Se o projeto crescer ou usar outra linguagem, o mesmo esqueleto de workflow continua válido — basta trocar o comando de teste e o gerador de relatório:
@@ -469,6 +554,9 @@ Se o projeto crescer ou usar outra linguagem, o mesmo esqueleto de workflow cont
 | **Cucumber Reports (`--publish`)** | Quando você não quer configurar GitHub Pages e precisa só de um link rápido no log do CI | Adicione `--publish` ao comando do Cucumber e salve o `CUCUMBER_PUBLISH_TOKEN` nos *Secrets* do GitHub (sem token, os relatórios expiram em 24h) |
 | **Allure Report / Serenity BDD** | Quando o time precisa de **histórico de execuções**, gráficos de tendência e rastreamento de testes intermitentes (*flaky*) | Adicione o adaptador Allure ao Cucumber e gere a pasta estática do relatório antes do `actions/upload-pages-artifact@v5` |
 | **Java/Maven ou Python/Behave** | Projetos fora do ecossistema Node.js | Substitua `setup-node` + `npm run test:bdd` por `actions/setup-java@v4` + `mvn test` (com plugin `html:reports/index.html` ou Cukedoctor) ou `actions/setup-python@v5` + `behave` |
+
+<a id="assunto-ass-0033"></a>
+**Assunto [bdd/ferramentas]: Preparação de testes de interface**
 
 **Dica para testes de interface (Playwright / Selenium):** inclua um passo de instalação dos navegadores antes de rodar os testes (por exemplo, `npx playwright install --with-deps chromium`) e use um *hook* `After` do Cucumber para anexar uma captura de tela (`this.attach(screenshot, 'image/png')`) sempre que um cenário falhar — o formatador HTML nativo embute a imagem diretamente no passo que quebrou.
 
@@ -482,11 +570,23 @@ Se o projeto crescer ou usar outra linguagem, o mesmo esqueleto de workflow cont
 
 ---
 
+<a id="msg-u-0005"></a>
+## MSG-U-0005 — Utilizador — source #9 — responde a MSG-IA-0004 — 2026-12-26T04:59
+
 ## #9 · Utilizador · 12/26/2026, 04:59
+
+<a id="assunto-ass-0034"></a>
+**Assunto [ambiente/inventario]: Ambiente habitual de desenvolvimento**
 
 As ferramentas que eu tenho hoje são, Vs Code (Codex e Claude Code), GhatGPT Web, Gemini Web, GitHub Pro. 
 O Stack que uso geralmente é o python (.venv).
+<a id="assunto-ass-0035"></a>
+**Assunto [ambiente/inventario]: Dependências do fluxo de testes**
+
 O que eu tenho que baixar, instalar, configurar, para implementar esse fluxo?
+<a id="assunto-ass-0036"></a>
+**Assunto [ambiente/inventario]: Versões no terminal do Serrmenho**
+
 davis@Serrmenho:/mnt/c/Users/davis$ node -v
 v24.14.1
 davis@Serrmenho:/mnt/c/Users/davis$ git --version
@@ -495,10 +595,14 @@ davis@Serrmenho:/mnt/c/Users/davis$
 
 ---
 
+<a id="msg-ia-0005"></a>
+## MSG-IA-0005 — IA (Gemini) — source #10 — responde a MSG-U-0005 — 2026-12-26T04:59
+
 ## #10 · Gemini · 12/26/2026, 04:59 · gemini-4-neon
 
 Você já tem praticamente toda a base pronta — **não precisa baixar Git, Node.js nem nenhum programa externo do Cucumber**. Como seu stack principal é **Python (`.venv`)**, o caminho mais limpo é rodar o fluxo todo em Python sem precisar manter um projeto paralelo em Node.js.
 
+<a id="assunto-ass-0037"></a>
 ##### 1. O que você já tem resolvido (e 1 ajuste importante no WSL)
 
 * **Git (`2.43.0`) e Node (`v24.14.1`):** já estão instalados e atualizados.
@@ -508,6 +612,7 @@ Você já tem praticamente toda a base pronta — **não precisa baixar Git, Nod
 
 ---
 
+<a id="assunto-ass-0038"></a>
 ##### 2. Qual motor BDD usar no Python?
 
 O projeto Cucumber não mantém um pacote oficial em Python, então o ecossistema Python usa o mesmo formato Gherkin (`.feature` com *Dado / Quando / Então*) através de duas opções principais:
@@ -521,6 +626,7 @@ O projeto Cucumber não mantém um pacote oficial em Python, então o ecossistem
 
 ##### 3. O que baixar, instalar e configurar
 
+<a id="assunto-ass-0039"></a>
 ###### A. No sistema (WSL / Linux)
 Verifique se o Python 3 e o módulo `venv` já funcionam no WSL:
 ```bash
@@ -532,6 +638,7 @@ Se o segundo comando acusar que o pacote `ensurepip`/`venv` está ausente (muito
 sudo apt update && sudo apt install -y python3-venv
 ```
 
+<a id="assunto-ass-0040"></a>
 ###### B. Extensões no VS Code
 Instale no Marketplace do VS Code (sem baixar nada fora dele):
 * **WSL** (`ms-vscode-remote.remote-wsl`): permite rodar `code.` a partir do terminal Linux para o VS Code usar o `.venv` e o Git do WSL nativamente.
@@ -539,6 +646,7 @@ Instale no Marketplace do VS Code (sem baixar nada fora dele):
 * **Cucumber** (`CucumberOpen.cucumber-official`): realce de sintaxe Gherkin, formatação, autocompletar e navegação direta da frase para a função Python (`Ctrl+Clique`).
 * **GitHub Actions** (`GitHub.vscode-github-actions`) *(opcional)*: valida a sintaxe do arquivo `.yml` do pipeline dentro do editor.
 
+<a id="assunto-ass-0041"></a>
 ###### C. Dentro do projeto Python (`.venv`)
 Crie a pasta no Linux, ative o `.venv` e instale as dependências de BDD e Documentação Viva:
 
@@ -554,6 +662,7 @@ pip freeze > requirements.txt
 
 *(Adicionais opcionais conforme o que você for testar: `httpx` ou `requests` para APIs; `playwright` seguido de `playwright install chromium` se for automatizar navegador.)*
 
+<a id="assunto-ass-0042"></a>
 ###### D. Arquivos de configuração do projeto
 Você precisará de apenas 4 itens básicos na raiz do repositório (e pode pedir direto ao **Claude Code** ou **Codex** no VS Code para criá-los):
 
@@ -568,6 +677,7 @@ Você precisará de apenas 4 itens básicos na raiz do repositório (e pode pedi
 3. **Pastas `features/` e `features/steps/`** — onde ficam os arquivos `.feature` (Gherkin) e os arquivos `*_steps.py` (código Python).
 4. **`.github/workflows/bdd-living-docs.yml`** — o pipeline do GitHub Actions adaptado para `actions/setup-python@v5`, `pip install -r requirements.txt` e execução do `behave`.
 
+<a id="assunto-ass-0043"></a>
 ###### E. Configuração no GitHub Pro (com aviso de privacidade)
 1. Confira sua identidade local do Git (`git config --global user.name` e `user.email`) e a autenticação com o GitHub (SSH ou login pelo VS Code).
 2. Crie o repositório no GitHub e vá em **Settings → Pages → Build and deployment → Source: GitHub Actions**.
@@ -576,6 +686,9 @@ Você precisará de apenas 4 itens básicos na raiz do repositório (e pode pedi
 ---
 
 Atualizei seu checklist para refletir exatamente o seu ambiente (**WSL + Python `.venv` + Git/Node já validados + GitHub Pro**):
+
+<a id="assunto-ass-0044"></a>
+**Assunto [ambiente/inventario]: Estado do checklist de preparação**
 
 <TemplateWidget component_placeholder_id="im_c9177680c0fd8bc6" header_title="Setup Completo: BDD em Python (.venv) + Documentação Viva" templateName="checklist">
 ```json
@@ -705,13 +818,25 @@ Atualizei seu checklist para refletir exatamente o seu ambiente (**WSL + Python 
 
 ---
 
+<a id="msg-u-0006"></a>
+## MSG-U-0006 — Utilizador — source #11 — responde a MSG-IA-0005 — 2026-12-26T11:16
+
 ## #11 · Utilizador · 12/26/2026, 11:16
+
+<a id="assunto-ass-0045"></a>
+**Assunto [integracao/testes-automatizados]: Adaptação do fluxo para Behave**
 
 Escreva o arquivo.github/workflows/bdd-living-docs.yml completo adaptado para Python com behave e behave-html-pretty-formatter, publicando no GitHub Pages e como Artifact.
 
 ---
 
+<a id="msg-ia-0006"></a>
+## MSG-IA-0006 — IA (Gemini) — source #12 — responde a MSG-U-0006 — 2026-12-26T11:16
+
 ## #12 · Gemini · 12/26/2026, 11:16 · gemini-4-neon
+
+<a id="assunto-ass-0046"></a>
+**Assunto [integracao/testes-automatizados]: Fluxo de documentação viva com Python**
 
 Salve o conteúdo abaixo em `.github/workflows/bdd-living-docs.yml` na raiz do seu repositório. Ele executa o **Behave** no ambiente Python, salva o relatório em `reports/index.html` como **Artifact** em qualquer execução (inclusive em Pull Requests) e publica automaticamente a **Documentação Viva** no **GitHub Pages** a cada atualização na branch `main` — mesmo quando algum cenário falha.
 
@@ -802,6 +927,7 @@ jobs:
 
 ---
 
+<a id="assunto-ass-0047"></a>
 ##### Arquivo `behave.ini` correspondente (na raiz do projeto)
 
 Para o comando `behave` do workflow gerar o relatório HTML exatamente onde o pipeline espera (`reports/index.html`), registre o formatador na seção `[behave.formatters]` do `behave.ini`:
@@ -822,6 +948,7 @@ outfiles = reports/index.html
 
 ---
 
+<a id="assunto-ass-0048"></a>
 ##### Ajustes pontuais conforme o seu projeto
 
 * **Versão do Python:** altere `python-version: "3.12"` para coincidir com o retorno de `python3 --version` no seu WSL (ex.: `"3.11"` ou `"3.13"`).
@@ -835,15 +962,30 @@ outfiles = reports/index.html
 
 ---
 
+<a id="msg-u-0007"></a>
+## MSG-U-0007 — Utilizador — source #13 — responde a MSG-IA-0006 — 2026-12-26T12:22
+
 ## #13 · Utilizador · 12/26/2026, 12:22
+
+<a id="assunto-ass-0049"></a>
+**Assunto [bdd/geracao-projeto]: Geração assistida da demonstração**
 
 Escreva um prompt pronto para eu colar no Claude Code ou Codex no VS Code para criar automaticamente um projeto mínimo funcional de BDD em Python (.venv) com behave, um cenário de exemplo em português, behave.ini,.gitignore e o workflow do GitHub Actions.
 
 ---
 
+<a id="msg-ia-0007"></a>
+## MSG-IA-0007 — IA (Gemini) — source #14 — responde a MSG-U-0007 — 2026-12-26T12:22
+
 ## #14 · Gemini · 12/26/2026, 12:22 · gemini-4-neon
 
+<a id="assunto-ass-0050"></a>
+**Assunto [bdd/geracao-projeto]: Instruções de criação do projeto didático**
+
 Abra uma pasta vazia no filesystem Linux do WSL no VS Code (por exemplo, rodando `mkdir -p ~/projetos/bdd-python-demo && cd ~/projetos/bdd-python-demo && code.` no terminal do WSL) e cole o prompt abaixo diretamente no **Claude Code** ou no **Codex**:
+
+<a id="assunto-ass-0051"></a>
+**Assunto [bdd/geracao-projeto]: Contrato do projeto mínimo em Python**
 
 ```markdown
 Crie neste diretório um projeto mínimo funcional de BDD em Python usando `.venv`, `behave` e Documentação Viva em HTML publicada via GitHub Actions (GitHub Pages + Artifact). Execute os comandos no terminal para configurar o ambiente e valide tudo antes de finalizar.
@@ -855,6 +997,11 @@ Crie neste diretório um projeto mínimo funcional de BDD em Python usando `.ven
 - Gere `requirements.txt` fixando apenas as dependências necessárias (usando `pip freeze` do `.venv` limpo).
 
 ### 2. Estrutura de arquivos a criar
+```
+
+<a id="assunto-ass-0053"></a>
+**Assunto [bdd/exemplo-carrinho]: Organização dos módulos de demonstração**
+
 ```text
 .
 ├── .github/
@@ -873,6 +1020,7 @@ Crie neste diretório um projeto mínimo funcional de BDD em Python usando `.ven
         └── cupom_desconto_steps.py
 ```
 
+<a id="assunto-ass-0054"></a>
 ##### 3. Requisitos técnicos de cada arquivo
 - **`.gitignore`**: ignorar `.venv/`, `__pycache__/`, `*.pyc`, `reports/`, `.pytest_cache/`, `.vscode/` (exceto configurações compartilháveis, se houver).
 - **`src/carrinho.py`**: crie uma classe simples `Carrinho` em Python puro (com type hints) que permita definir subtotal, aplicar cupom de desconto (`PROMO10` = 10% de desconto; cupom inválido ou expirado levanta `ValueError` com mensagem clara) e calcular o valor final.
@@ -897,12 +1045,16 @@ Crie neste diretório um projeto mínimo funcional de BDD em Python usando `.ven
   - No final do job de testes, falhe o job (`exit 1`) se o passo do `behave` tiver falhado, sem impedir a execução do job seguinte (`deploy-living-docs` usando `actions/deploy-pages@v4`).
 - **`README.md`**: instruções curtas em português de como ativar o `.venv`, rodar os testes localmente, abrir `reports/index.html` e habilitar o GitHub Pages via GitHub Actions no repositório.
 
+<a id="assunto-ass-0057"></a>
 ##### 4. Validação obrigatória antes de concluir
 Execute e confirme os resultados reais no terminal:
 1. Rode `mkdir -p reports &&.venv/bin/behave` e confirme código de saída `0` com todos os cenários passando.
 2. Verifique que `reports/index.html` foi criado e não está vazio.
 3. Rode `git status` para confirmar que `.venv/` e `reports/` não aparecem como arquivos rastreáveis.
 4. Ao final, apresente um resumo objetivo dos arquivos criados, o resultado real da execução do `behave` e os comandos exatos para eu conectar o repositório remoto no GitHub e fazer o primeiro push.
+<a id="assunto-ass-0058"></a>
+**Assunto [bdd/geracao-projeto]: Opções de personalização do projeto**
+
 ```
 
 ---
@@ -916,16 +1068,26 @@ Execute e confirme os resultados reais no terminal:
 
 ---
 
+<a id="msg-u-0008"></a>
+## MSG-U-0008 — Utilizador — source #15 — responde a MSG-IA-0007 — 2026-12-26T12:23
+
 ## #15 · Utilizador · 12/26/2026, 12:23
+
+<a id="assunto-ass-0059"></a>
+**Assunto [bdd/exemplo-carrinho]: Exemplo completo de Behave em português**
 
 Mostre um exemplo prático completo em Python com behave contendo um arquivo.feature em português, o arquivo steps correspondente e um módulo simples em src/ sendo testado.
 
 ---
 
+<a id="msg-ia-0008"></a>
+## MSG-IA-0008 — IA (Gemini) — source #16 — responde a MSG-U-0008 — 2026-12-26T12:23
+
 ## #16 · Gemini · 12/26/2026, 12:23 · gemini-4-neon
 
 Abaixo está um exemplo completo e executável de BDD em Python com `behave`, estruturado para separar a regra de negócio (`src/`), a especificação em português (`features/`) e o código de ligação (`features/steps/`).
 
+<a id="assunto-ass-0060"></a>
 ##### Estrutura de pastas
 
 ```text
@@ -942,6 +1104,7 @@ meu-projeto-bdd/
 
 ---
 
+<a id="assunto-ass-0061"></a>
 ##### 1. Módulo testado (`src/carrinho.py`)
 
 Crie um arquivo vazio `src/__init__.py` e implemente a regra de negócio em `src/carrinho.py`. O uso de `Decimal` evita imprecisões de ponto flutuante em cálculos monetários:
@@ -979,6 +1142,7 @@ class Carrinho:
 
 ---
 
+<a id="assunto-ass-0062"></a>
 ##### 2. Especificação em Gherkin (`features/cupom_desconto.feature`)
 
 O cabeçalho `# language: pt` instrui o `behave` a interpretar as palavras-chave em português. O arquivo cobre dois recursos essenciais do BDD: **parametrizar casos em tabela** (`Esquema do Cenário` + `Exemplos`) e **reaproveitar o mesmo passo** em cenários diferentes.
@@ -1012,6 +1176,7 @@ Funcionalidade: Aplicação de cupom de desconto no carrinho
 
 ---
 
+<a id="assunto-ass-0063"></a>
 ##### 3. Step Definitions (`features/steps/cupom_desconto_steps.py`)
 
 Mesmo com o `.feature` em português, o `behave` usa os decoradores `@given`, `@when` e `@then` em inglês: ele remove a palavra-chave (`Dado`, `Quando`, `Então`, `E`) e casa o restante da frase com o padrão entre parênteses. O objeto `context` compartilha o estado entre os passos de um mesmo cenário e é zerado automaticamente a cada novo cenário.
@@ -1053,6 +1218,7 @@ def step_validar_erro(context, mensagem_esperada: str) -> None:
 
 ---
 
+<a id="assunto-ass-0064"></a>
 ##### 4. Configuração do `behave.ini` e execução
 
 Com o `behave.ini` na raiz do projeto, cada execução gera automaticamente a Documentação Viva em `reports/index.html`:
@@ -1081,6 +1247,9 @@ python -m behave
 * **Por que `python -m behave` em vez de apenas `behave`?** Executar via `python -m` garante que o diretório atual (raiz do projeto) entre no `sys.path`, evitando o erro `ModuleNotFoundError: No module named 'src'`.
 * **Para rodar apenas um subconjunto por tag:** use `python -m behave --tags=@erro` ou `python -m behave --tags=@feliz`.
 
+<a id="assunto-ass-0065"></a>
+**Assunto [bdd/exemplo-carrinho]: Resultado esperado do exemplo didático**
+
 **Saída esperada no terminal:**
 
 ```text
@@ -1096,16 +1265,31 @@ Ao final, abra `reports/index.html` no navegador para visualizar a Documentaçã
 
 ---
 
+<a id="msg-u-0009"></a>
+## MSG-U-0009 — Utilizador — source #17 — 2026-12-26T12:31
+
 ## #17 · Utilizador · 12/26/2026, 12:31
+
+<a id="assunto-ass-0066"></a>
+**Assunto [arquitetura/impacto]: Influência dos cadernos de BDD**
 
 @Gemini Notebook Vweidiquw o conteúdo dos notebooks [Note-002] e BDD Descoberta…
 Eles tem algum impacto relevante nesse processo? 
+
+<a id="assunto-ass-0067"></a>
+**Assunto [arquitetura/especificacao]: Identificação da arquitetura do ambiente**
 
 Verifique ## ARQUITETURA AMBIENTE DESENVOLVIMENTO ## e identifique a arquitetura do ambiente de desenvolvimento.
 
 ---
 
+<a id="msg-ia-0009"></a>
+## MSG-IA-0009 — IA (Gemini) — source #18 — responde a MSG-U-0009 — 2026-12-26T12:31
+
 ## #18 · Gemini · 12/26/2026, 12:31 · gemini-4-neon
+
+<a id="assunto-ass-0068"></a>
+**Assunto [arquitetura/impacto]: Revisão do fluxo após consulta aos cadernos**
 
 **Sim — o conteúdo desses notebooks tem impacto direto e altera pontos críticos do fluxo que montamos anteriormente.** Enquanto 🥒 [[NOTE-002]-Documentação-BDD](https://gemini.google.com/notebook/1b7761ad-3049-4f95-ab4a-51898dd248b5) adiciona exigências de rastreabilidade e estruturação de especificações sobre o Gherkin, 📋 [## ARQUITETURA AMBIENTE DESENVOLVIMENTO ##](https://gemini.google.com/notebook/e85897e7-0679-4e8a-ad97-e9cc53b1d4a5) **invalida a execução local no WSL e o pipeline automático em repositório único**, substituindo-os por uma arquitetura canônica de **duas fronteiras** (GitHub Codespaces + dois repositórios com validação manual e *gate* via GitHub App).
 
@@ -1113,6 +1297,7 @@ Verifique ## ARQUITETURA AMBIENTE DESENVOLVIMENTO ## e identifique a arquitetura
 
 ##### 1. Impacto dos notebooks de BDD no processo
 
+<a id="assunto-ass-0069"></a>
 ###### 🥒 [[NOTE-002]-Documentação-BDD](https://gemini.google.com/notebook/1b7761ad-3049-4f95-ab4a-51898dd248b5) — Impacto normativo e metodológico alto
 * **Confirmação de ferramentas para Python:** A `[FONTE-020] - Instalação do Cucumber` classifica **`Behave`** e **`Pytest-BDD`** como implementações semi-oficiais de Cucumber para Python, mantendo a recomendação de alinhar o executor à linguagem do projeto.
 * **Gherkin não nasce isolado (modelo ANMS / STFB):** As fontes `[FONTE-013]`, `[FONTE-025]` e `[FONTE-043]` posicionam o Gherkin como **Capítulo 4 (Especificação)** dentro de uma hierarquia de 6 capítulos (*Stable Top, Flexible Bottom*), subordinado a **Fundação/Glossário (Cap. 1)**, **Requisitos formais em EARS (Cap. 2)** e **Arquitetura em Mermaid (Cap. 3)**, e seguido por **Estratégia de Testes (Cap. 5)** e **Conformidade de Design (Cap. 6)**.
@@ -1120,16 +1305,19 @@ Verifique ## ARQUITETURA AMBIENTE DESENVOLVIMENTO ## e identifique a arquitetura
 * **Critérios rigorosos de verificabilidade:** O documento `criterios-completude-especificacao.md` detalha que `Dado` deve fixar permissões/autenticação/tempo, `Quando` deve isolar uma única ação operacional e `Então` deve explicitar resposta, mensagens de erro e efeito de persistência.
 * **Descoberta assistida por IA e ecossistema complementar:** A `[FONTE-044]` define um procedimento para a IA conduzir o *Example Mapping* antes da escrita em Gherkin, e as fontes `[FONTE-029]` e `[FONTE-030]` listam ferramentas complementares relevantes para o fluxo — como `Gherkin lint` (validação sintática de `.feature`), `VCR` (determinismo em chamadas HTTP) e `Allure Report` (evidências estruturadas legíveis por humanos e agentes).
 
+<a id="assunto-ass-0071"></a>
 ###### 📄 [BDD: Descoberta, Regras e Gherkin](https://gemini.google.com/notebook/ca83c18f-5117-48de-9e14-febd3f32356f) — Impacto secundário (material não homologado)
 * **Status documental:** Trata-se de uma compilação intermediária derivada das capturas do próprio `[NOTE-002]` (`BDDC01` a `BDDC06`, `BDDC_CONFERENCIA_A` a `E` e documentação de `AssertJ`). Os cabeçalhos internos declaram expressamente **`status: "NAO_HOMOLOGADO"`** (*"Não tratar como fonte final"*).
 * **Utilidade prática:** Serve apenas como material de consulta técnica (sintaxe de `Rule` no Gherkin 6+, `Cucumber Expressions` vs. Regex, organização de *Step Definitions* e plugins de relatório), sem introduzir regras novas que alterem a arquitetura do processo.
 
 ---
 
+<a id="assunto-ass-0072"></a>
 ##### 2. Arquitetura do Ambiente de Desenvolvimento identificada
 
 Em 📋 [## ARQUITETURA AMBIENTE DESENVOLVIMENTO ##](https://gemini.google.com/notebook/e85897e7-0679-4e8a-ad97-e9cc53b1d4a5) (especialmente em `Matriz Executiva Consolidada`, `fronteira-1-isolamento-execucao.md`, `fronteira-2-arquitetura-repositorios.md`, `fronteira-2-trusted-gate.md`, `governanca-ci-cd-contencao.md`, `oraculos-regras-dominio-bdd.md` e `rastreabilidade-bidirecional-rat.md`), está definida uma arquitetura **EUD/EUSE** (*End-User Development / End-User Software Engineering*) organizada em **5 camadas hierárquicas** e **2 fronteiras independentes de segurança**:
 
+<a id="assunto-ass-0073"></a>
 ###### Visão geral das 2 Fronteiras e 5 Camadas
 
 ```mermaid
@@ -1158,6 +1346,7 @@ flowchart TD
     end
 ```
 
+<a id="assunto-ass-0074"></a>
 ###### Componentes e decisões canônicas da arquitetura
 
 * **Computador local (`Serrmenho` — Windows 11 Home, Intel i7-11800H, 7,77 GiB RAM):** Definido como **cliente fino (*thin client*)** (DEC-005). A execução local via **Docker** foi descartada por incompatibilidade do sandbox do Codex (`bwrap` bloqueado por Seccomp sem `--privileged`, privilégios vetados pela DEC-002), e a distribuição **WSL2 dedicada (`Codex-Isolado`)** foi formalmente **reprovada** nos testes adversariais (`CTL-04-CODEX-BOOT-MOUNT`) devido a uma janela de 2,25 segundos no boot expondo `/mnt/wsl` e `docker.sock`, além da baixa margem de RAM livre da máquina.
@@ -1171,6 +1360,7 @@ flowchart TD
 
 ---
 
+<a id="assunto-ass-0078"></a>
 ##### 3. O que muda na prática em relação ao setup BDD/Python anterior
 
 | Aspecto do fluxo anterior | O que sua Arquitetura Canônica determina | Ajuste necessário para aderência |
@@ -1182,17 +1372,32 @@ flowchart TD
 | **Tags simples no Gherkin (`@feliz`, `@erro`)** | Rastreabilidade bidirecional (RAT-001 a RAT-028 e `[FONTE-025]`). | Padronizar tags com IDs estáveis (`@REQ-...`, `@CA-...`) para que o validador independente consiga cruzar requisito ↔ cenário ↔ código ↔ evidência. |
 | **Linguagem do motor BDD (Python `behave` vs. JS/TS)** | No `DOC-INFRA-002` o produto CEPRAEA aparece como PWA (Node.js/TypeScript/Vite), enquanto seu stack pessoal habitual é Python (`.venv`). | Os arquivos `.feature` (Gherkin) são idênticos nos dois casos; você só precisa definir se o validador no **Repositório B** rodará com **Python (`behave`)** (ex.: testando APIs/domínio ou Playwright via Python) ou com **Node/TS (`@cucumber/cucumber`)**. |
 
+<a id="assunto-ass-0082"></a>
+**Assunto [arquitetura/duas-fronteiras]: Oferta de reescrita do fluxo**
+
 Você quer que eu reescreva o workflow do GitHub Actions e o prompt para o Claude Code/Codex já adaptados a essa arquitetura canônica (**GitHub Codespaces + Repositório A sem Actions + validação `behave` manual via `workflow_dispatch` no Repositório B emitindo `eud-gate/verified` e gerando a Documentação Viva como Artifact privado**)?
 
 ---
 
+<a id="msg-u-0010"></a>
+## MSG-U-0010 — Utilizador — source #19 — responde a MSG-IA-0009 — 2026-12-26T12:36
+
 ## #19 · Utilizador · 12/26/2026, 12:36
+
+<a id="assunto-ass-0083"></a>
+**Assunto [arquitetura/duas-fronteiras]: Autorização para adaptar o fluxo e as instruções**
 
 Sim
 
 ---
 
+<a id="msg-ia-0010"></a>
+## MSG-IA-0010 — IA (Gemini) — source #20 — responde a MSG-U-0010 — 2026-12-26T12:36
+
 ## #20 · Gemini · 12/26/2026, 12:36 · gemini-4-neon
+
+<a id="assunto-ass-0084"></a>
+**Assunto [arquitetura/duas-fronteiras]: Distribuição dos arquivos da adaptação**
 
 Para manter aderência estrita à arquitetura definida em 📋 [## ARQUITETURA AMBIENTE DESENVOLVIMENTO ##](https://gemini.google.com/notebook/e85897e7-0679-4e8a-ad97-e9cc53b1d4a5), os artefatos abaixo ficam **fisicamente separados entre os dois repositórios**:
 
@@ -1201,6 +1406,7 @@ Para manter aderência estrita à arquitetura definida em 📋 [## ARQUITETURA A
 
 ---
 
+<a id="assunto-ass-0085"></a>
 ##### 1. Workflow oficial no Repositório B (`cepraea-governance`)
 
 Salve em `.github/workflows/validador-cepraea.yml` no repositório **`cepraea-governance`**.
@@ -1345,6 +1551,7 @@ jobs:
 
 ##### 2. Script publicador e configuração mínima no Cofre B (`cepraea-governance`)
 
+<a id="assunto-ass-0088"></a>
 ###### `scripts/publish-check.py`
 Segue o mesmo padrão sem dependências externas do seu `seed-gate-app.py` (Python padrão + `openssl`), reconferindo o `HEAD SHA` na API do GitHub antes de carimbar `eud-gate/verified` com `conclusion: "success"`:
 
@@ -1489,6 +1696,7 @@ if __name__ == "__main__":
     main()
 ```
 
+<a id="assunto-ass-0089"></a>
 ###### `behave.ini` e `requirements.txt` (na raiz de `cepraea-governance`)
 
 `behave.ini`:
@@ -1512,10 +1720,14 @@ behave
 behave-html-pretty-formatter
 ```
 
+<a id="assunto-ass-0090"></a>
+**Assunto [bdd/rastreabilidade]: Vínculo dos cenários aos critérios de aceitação**
+
 *(Dica de rastreabilidade RAT/ANMS: nos arquivos `features/*.feature` dentro do Cofre B, inclua tags estáveis em cada cenário — como `@REQ-DOM-001` e `@CA-001` — para vincular cada comportamento executado ao seu requisito canônico.)*
 
 ---
 
+<a id="assunto-ass-0091"></a>
 ##### 3. Prompt pronto para o Claude Code / Codex no Repositório A (`cepraea-beach-pro`)
 
 Abra o **`cepraea-beach-pro` exclusivamente via GitHub Codespaces** (mantendo o `Serrmenho` apenas como cliente fino, sem rodar agentes no WSL local) e cole o prompt abaixo. Ele foi redigido para **não violar nenhuma trava das Fronteiras 1 e 2**:
@@ -1556,6 +1768,7 @@ Requisitos técnicos de entrega em `src/`:
 
 ---
 
+<a id="assunto-ass-0092"></a>
 ##### 4. Conferência rápida antes do primeiro disparo
 
 * **Secrets cadastrados no Repositório B (`cepraea-governance` → Settings → Secrets and variables → Actions):**
@@ -1567,13 +1780,22 @@ Requisitos técnicos de entrega em `src/`:
 
 ---
 
+<a id="msg-u-0011"></a>
+## MSG-U-0011 — Utilizador — source #21 — responde a MSG-IA-0010 — 2026-12-26T16:46
+
 ## #21 · Utilizador · 12/26/2026, 16:46
+
+<a id="assunto-ass-0094"></a>
+**Assunto [arquitetura/especificacao]: Desenho integrado dos cinco cadernos**
 
 Verifique o conteúdo dos 5 notebooks e identifique:
 - A arquitetura do ambiente de desenvolvimento;
 - Entregue o Diagrama com a arquitetura completa do ambiente de desenvolvimento;
 - A arquitetura do fluxo, com as ações atômicas, do desenvolvimento assistido por IA;
 - Entregue os Diagramas com a arquitetura de cada fluxo presente nos notebooks, individualmente;
+
+<a id="assunto-ass-0096"></a>
+**Assunto [arquitetura/impacto]: Impacto da arquitetura na automação**
 
 Em seguida, analise o impacto gerado, pelas arquiteturas (ambiente e fluxos): 
 - nas ações atômicas do desenvolvimento assistido por IA, 
@@ -1582,14 +1804,19 @@ Em seguida, analise o impacto gerado, pelas arquiteturas (ambiente e fluxos):
 
 ---
 
+<a id="msg-ia-0011"></a>
+## MSG-IA-0011 — IA (Gemini) — source #22 — responde a MSG-U-0011 — 2026-12-26T16:46
+
 ## #22 · Gemini · 12/26/2026, 16:46 · gemini-4-neon
 
+<a id="assunto-ass-0097"></a>
 ##### Escopo verificado nos notebooks anexados
 
 Dos notebooks anexados ao contexto, quatro forneceram trechos ativos de conteúdo: **`## AUTODEV`** (fontes 1–20), **`## ARQUITETURA`** (fontes 21–31), **`## BDD-1`** (fontes 32–42) e **`## BDD-2`** (fontes 43–68). Os notebooks **`## Cucumber`** e **`## Cucumber_2`** não retornaram trechos adicionais no contexto recuperado, de modo que toda a análise abaixo se apoia exclusivamente nas evidências presentes nas 68 fontes recuperadas.
 
 ---
 
+<a id="assunto-ass-0098"></a>
 #### 1. Arquitetura do Ambiente de Desenvolvimento
 
 A leitura conjunta dos notebooks revela que o ambiente de desenvolvimento é composto por **duas camadas arquiteturais com hierarquia explícita de precedência**:
@@ -1611,6 +1838,7 @@ Os componentes estruturais do ambiente completo dividem-se conforme abaixo:
 
 ---
 
+<a id="assunto-ass-0099"></a>
 #### 2. Diagrama da Arquitetura Completa do Ambiente de Desenvolvimento
 
 ```mermaid
@@ -1675,32 +1903,38 @@ flowchart TB
 
 ---
 
+<a id="assunto-ass-0100"></a>
 #### 3. Arquitetura do Fluxo com Ações Atômicas (Desenvolvimento Assistido por IA Integrado)
 
 Consolidando o ciclo operacional EUD/EUSE (`P0`–`P5`), o protocolo HITL de tarefas, a descoberta BDD, o modelo STFB e as travas das Fronteiras 1 e 2, o desenvolvimento assistido por IA opera em **7 estágios com ações atômicas encadeadas**:
 
+<a id="assunto-ass-0101"></a>
 ##### Estágio 0 — Preparação e Contrato de Trabalho (`P0` / `setup`)
 * Receber a necessidade do especialista em linguagem de domínio (ou `user-order.md`) e identificar escopo, restrições, autoridade e processos condicionais aplicáveis (segurança, regulatório, integrações, operação).
 * Selecionar a escala documental proporcional ao porte do projeto (**ANMS** arquivo único, **ANPS** múltiplos arquivos ou **ANGS** grafo) sem criar artefatos burocráticos desnecessários.
 * Propor/atualizar `CLAUDE.md` / `AGENTS.md` e validar o contrato inicial com aprovação humana explícita.
 
+<a id="assunto-ass-0102"></a>
 ##### Estágio 1 — Coordenação Operacional sob Protocolo HITL (`ID-JIR-02`)
 * Consultar o backlog existente no Jira/GitHub Projects para bloquear duplicações.
 * Processar notas/transcrições brutas e apresentar o rascunho estruturado da tarefa exclusivamente no chat (veto a tarefas de 13 *Story Points*; escrita via API proibida no 1º turno).
 * Pausar aguardando aprovação explícita do especialista (com descarte automático em memória após timeout de 30 min ou encerramento da sessão).
 * Registrar o ticket apenas após confirmação humana inequívoca, anexando marcação indelével de autoria assistida por IA.
 
+<a id="assunto-ass-0103"></a>
 ##### Estágio 2 — Descoberta Comportamental (BDD Discovery)
 * Conduzir entrevista estruturada de domínio / *Example Mapping* (ou *Feature Mapping* / *OOPSI*) com a IA atuando como facilitadora — sem avançar automaticamente para código ou Gherkin.
 * Mapear cartões de História (amarelo), Regras (azul), Exemplos concretos e contraexemplos (verde) e Dúvidas bloqueantes (vermelho), aplicando as 3 perguntas conversacionais: *Contexto*, *Resultado* e *Interação* (onde um humano deve confirmar decisões).
 * Obter decisão explícita da autoridade humana sobre cada dúvida aberta e construir/validar protótipo visual ou operacional quando necessário para eliminar ambiguidades antes da engenharia.
 
+<a id="assunto-ass-0104"></a>
 ##### Estágio 3 — Especificação Verificável, Arquitetura e Custódia no Cofre B
 * Redigir/atualizar os capítulos estáveis: **Ch1 Foundation** (incluindo Glossário, Limitações e Notação RFC 2119/8174) e **Ch2 Requirements** nos 6 padrões formais **EARS** + fórmulas matemáticas, cobrindo as 13 dimensões de completude.
 * Classificar componentes nas 4 camadas da Clean Architecture (*Entity / Use Case / Adapter / Framework*) e gerar **Ch3 Architecture** (diagramas Mermaid coloridos por camada + ADRs + contratos OpenAPI quando aplicável).
 * Formalizar **Ch4 Specification** em **Gherkin declarativo** (`# language: pt`, `Regra`, `Dado / Quando / Então`), vinculando cada cenário ao ID de requisito (`@REQ-...` / `(traces: FR-xxx)`) e definindo **Ch5 Test Strategy** e **Ch6 Design Principles**.
 * Validar o significado esportivo/de negócio com o especialista humano e **trancar** `REGRAS_DOMINIO.md`, os `.feature` oficiais, os *Step Definitions* oficiais e os vínculos canônicos RAT dentro do **Repositório B (`cepraea-governance`)**.
 
+<a id="assunto-ass-0105"></a>
 ##### Estágio 4 — Execução Isolada na Fronteira 1 (Codespaces / Repositório A)
 * Provisionar/abrir o **GitHub Codespaces** (VS Code local atuando apenas como *thin client*); o `postCreateCommand` injeta `docs/regras-canonicas/REGRAS_DOMINIO.md` com `chmod 444` e exclusão no `.gitignore`.
 * Carregar `AGENTS.md`, consultar o registro de impacto (`RAT-024`) e criar branch dedicada (`feature/...`) a partir de `main`.
@@ -1709,11 +1943,13 @@ Consolidando o ciclo operacional EUD/EUSE (`P0`–`P5`), o protocolo HITL de tar
 * Executar verificações locais baratas (*microtests* rápidos, linters, checagem de tipos) no Codespaces para feedback imediato sem consumir CI oficial.
 * Conferir `git diff --name-only` (100% em `src/`), registrar o mapa de rastreabilidade + evidências locais + `HEAD SHA` e submeter um **Draft PR** no Repositório A.
 
+<a id="assunto-ass-0106"></a>
 ##### Estágio 5 — Verificação Independente e *Trusted Gate* na Fronteira 2 (Repositório B)
 * Acionar manualmente (`workflow_dispatch`) o workflow `validador-cepraea.yml` no Repositório B informando `pr_number` e `head_sha` (única identidade autorizada: o humano).
 * **Job 1 (sem chave PEM):** consultar a API do GitHub para confirmar PR aberto e correspondência exata do `HEAD SHA`; baixar o código candidato de A com `CEPRAEA_A_READ_TOKEN`; executar os oráculos BDD oficiais (`behave`/Cucumber) e o validador determinístico RAT (`V-01` a `V-10`); publicar a **Documentação Viva** (`reports/index.html`) como Artifact privado; encerrar com falha segura (*fail-closed*) em caso de qualquer desvio.
 * **Job 2 (somente se Job 1 = `PASS`):** sem fazer checkout de código candidato, reconferir o `HEAD SHA` na API do GitHub, assinar JWT RS256 com `CEPRAEA_GATE_PEM` e emitir o Check Run **`eud-gate/verified`** via GitHub App ID `5476799`.
 
+<a id="assunto-ass-0107"></a>
 ##### Estágio 6 — Aceite Humano (UAT), Integração Protegida e Manutenção
 * Inspecionar o Artifact privado de Documentação Viva, a prévia funcional e os logs vinculados ao `HEAD SHA` exato.
 * Executar os testes de aceitação de domínio (UAT) em cenários reais de uso e registrar a decisão formal (aceitar, rejeitar ou solicitar correção).
@@ -1725,6 +1961,7 @@ Consolidando o ciclo operacional EUD/EUSE (`P0`–`P5`), o protocolo HITL de tar
 
 Abaixo estão todos os fluxos distintos identificados nos notebooks, modelados individualmente conforme sua fonte de origem.
 
+<a id="assunto-ass-0108"></a>
 ##### Fluxo 1 — Fluxo Operacional EUD/EUSE em Duas Fronteiras (`## ARQUITETURA`)
 Materializa o ciclo `P0`–`P5` integrado à segregação Repositório A / Repositório B e ao *Trusted Gate*.
 
@@ -1749,6 +1986,7 @@ flowchart TD
     Pass -- "Sim" --> J2 --> P5
 ```
 
+<a id="assunto-ass-0109"></a>
 ##### Fluxo 2 — Protocolo *Human-in-the-Loop* (HITL) de 4 Fases para Criação de Tarefas (`## ARQUITETURA`)
 Especificado em `ID-JIR-02` para impedir tickets alucinados ou duplicados no Jira e GitHub Projects.
 
@@ -1767,6 +2005,7 @@ flowchart TD
     Approve -- "Sim" --> F4["<b>Fase 4 — Commit Operacional</b><br/>Criar ticket via API (issues: write)<br/>com selo de autoria assistida por IA"]
 ```
 
+<a id="assunto-ass-0110"></a>
 ##### Fluxo 3 — Ciclo de Vida de 8 Fases do Framework `full-auto-dev` (`## AUTODEV`)
 Workflow de desenvolvimento quase totalmente automatizado com 3 pontos de intervenção humana e 6 portões de qualidade (`R1`–`R6`).
 
@@ -1790,6 +2029,7 @@ flowchart TD
     H3 -. "Entrega fechada" .-> End
 ```
 
+<a id="assunto-ass-0111"></a>
 ##### Fluxo 4 — Orquestração Multiagente (12 Papéis) e Estratégia de Branches Git (`## AUTODEV`)
 Mostra a coordenação do `Lead Agent` com os 11 agentes especializados, o filtro terminológico (`kotodama-kun`) antes do `review-agent` e o fluxo de branches paralelas com `git worktree`.
 
@@ -1830,6 +2070,7 @@ flowchart TB
     end
 ```
 
+<a id="assunto-ass-0112"></a>
 ##### Fluxo 5 — Ciclo de Vida da Especificação ANMS/STFB e Escalonamento em Grafo ANGS (`## AUTODEV` e `## BDD-2`)
 Ilustra tanto o ciclo iterativo da especificação híbrida (`EARS + Mermaid + Gherkin`) quanto o escalonamento de grande porte com `GraphDB + Organizer Agent + Funtor Esquecido + Git`.
 
@@ -1858,6 +2099,7 @@ flowchart TB
     SP -. "Quando excede janela de contexto" .-> S1
 ```
 
+<a id="assunto-ass-0113"></a>
 ##### Fluxo 6 — Fluxos Comparativos de Ferramentas SDD Presentes no Acervo (`## AUTODEV`)
 Mapeados no benchmark de ferramentas SDD (`Spec Kit` e `cc-sdd`) e na arquitetura de camada integradora (Estratégia E2).
 
@@ -1879,6 +2121,7 @@ flowchart TB
     end
 ```
 
+<a id="assunto-ass-0114"></a>
 ##### Fluxo 7 — Fluxo Clássico e Colaborativo do BDD (`## BDD-1` e `## BDD-2`)
 Integra as 3 práticas centrais (*Discovery → Formulation → Automation*), técnicas de descoberta (*Example Mapping*, *Feature Mapping*, *OOPSI*, 3 perguntas conversacionais), estilo declarativo e arquitetura testável (*Ports & Adapters* + Pirâmide de Testes).
 
@@ -1918,6 +2161,7 @@ flowchart TD
     A5 -->|"Feedback rápido / Regressão segura"| Story
 ```
 
+<a id="assunto-ass-0115"></a>
 ##### Fluxo 8 — Pipeline Interno do Motor Gherkin / Cucumber (`## BDD-1` e `## BDD-2`)
 Documenta a arquitetura interna de compilação e execução do parser Gherkin até a geração de relatórios e *Cucumber Messages*.
 
@@ -1936,6 +2180,7 @@ flowchart LR
 
 #### 5. Análise de Impacto das Arquiteturas
 
+<a id="assunto-ass-0116"></a>
 ##### A. Impacto nas ações atômicas do desenvolvimento assistido por IA
 
 A sobreposição da arquitetura de governança (`## ARQUITETURA`) com os fluxos de automação (`## AUTODEV`) provoca uma **mudança estrutural nas ações atômicas** — resolvendo conflitos diretos entre os dois modelos:
@@ -1951,6 +2196,7 @@ A sobreposição da arquitetura de governança (`## ARQUITETURA`) com os fluxos 
 
 ---
 
+<a id="assunto-ass-0117"></a>
 ##### B. Impacto no uso do Cucumber (`behave`)
 
 As arquiteturas alteram **onde, como e sob qual autoridade** o `behave` (implementação semi-oficial do Cucumber para Python) é operado:
@@ -1965,6 +2211,7 @@ As arquiteturas alteram **onde, como e sob qual autoridade** o `behave` (impleme
 
 ---
 
+<a id="assunto-ass-0118"></a>
 ##### C. Impacto ponta a ponta no fluxo do BDD e no desenvolvimento assistido por IA
 
 | Etapa do Fluxo BDD / IA | Modelo Tradicional | Como Fica Sob as Arquiteturas dos Notebooks |
@@ -1982,7 +2229,13 @@ Você quer que eu monte agora uma **matriz de reconciliação prática** definin
 
 ---
 
+<a id="msg-u-0012"></a>
+## MSG-U-0012 — Utilizador — source #23 — responde a MSG-IA-0011 — 2026-12-27T10:26
+
 ## #23 · Utilizador · 12/27/2026, 10:26
+
+<a id="assunto-ass-0119"></a>
+**Assunto [arquitetura/reconciliacao]: Seleção de práticas de automação**
 
 Para montar a matriz de reconciliação prática definindo exatamente quais elementos do ## AUTODEV (como ANMS/EARS/Ch1–Ch6 e quais dos 12 agentes) vale incorporar ao seu fluxo enxuto da ## ARQUITETURA e quais devem ser descartados para não gerar sobrecarga operacional, deve-se ler o conteúdo da fonte que trata de:
 - como os agentes Codex e Claude Code utilizam ferramentas e comandos para encontrar informações e consumir conhecimento. 
@@ -1990,6 +2243,9 @@ Para montar a matriz de reconciliação prática definindo exatamente quais elem
 - quais são as travas que o ambiente deve impor aos agentes
 
 ---
+
+<a id="msg-ia-0012"></a>
+## MSG-IA-0012 — IA (Gemini) — source #24 — responde a MSG-U-0012 — 2026-12-27T10:26
 
 ## #24 · Gemini · 12/27/2026, 10:26 · gemini-4-neon
 
@@ -1999,6 +2255,7 @@ A leitura da fonte sobre **Arquitetura, Governança e Contexto Frugal para OpenA
 
 #### 1. Os 3 Critérios-Filtro Extraídos da Fonte (Codex e Claude Code)
 
+<a id="assunto-ass-0123"></a>
 ##### A. Como Codex e Claude Code encontram informações e consomem conhecimento
 * **Vetores de desperdício de tokens:** em uma sessão ilustrativa de 22.225 tokens no Claude Code, **35,3% (7.850 tokens)** são gastos no *bootstrap* antes do primeiro prompt e **31,0% (6.900 tokens)** na leitura integral de apenas 4 arquivos (**66,3% combinados**), enquanto todos os mecanismos progressivos sob demanda juntos consomem só **7,7% (1.710 tokens)**; adicionalmente, ferramentas MCP ociosas do IDE somam 293 tokens fixos e *suggested prompts* consomem cota em segundo plano.
 * **Mecânica distinta de busca e leitura:**
@@ -2006,12 +2263,14 @@ A leitura da fonte sobre **Arquitetura, Governança e Contexto Frugal para OpenA
   * **Claude Code:** loop de ferramentas tipadas (`Glob`, `Grep`, `Read` obrigatório antes de `Edit`/`Write`, `LSP`, `mcp__claude-vscode__getDiagnostics`), carrega `CLAUDE.md` raiz (< 200 linhas) e `MEMORY.md` (≤ 200 linhas / 25 KB) no boot, ativa `.claude/rules/*.md` com *frontmatter* `paths:` sob demanda e isola buscas pesadas no subagente `Explore` (somente leitura, `haiku`). Atenção a duas armadilhas: diretivas `@import` no `CLAUDE.md` carregam integralmente no boot (anulando a economia), e menções `@terminal:` leem saída do terminal fora das regras de `Read` e sandbox.
 * **Protocolo obrigatório de Contexto Frugal (4 etapas):** **E0** Bootstrap mínimo no subdiretório alvo → **E1** Descoberta apenas por metadados (`Glob`/`Grep`/`rg --files`/`Explore`, sem abrir corpo de arquivos) → **E2** Leitura cirúrgica por intervalo de linhas (`Read`/`sed -n`) ativando regras N1 e `LSP` sob demanda → **E3** Edição mínima (`Edit`/`apply_patch`) + encerramento sob gate determinístico.
 
+<a id="assunto-ass-0126"></a>
 ##### B. Como os arquivos devem ser estruturados (Divulgação Progressiva N0 / N1 / N2)
 Para evitar divergência e duplicação entre Codex e Claude Code, a fonte impõe uma estrutura modular em **3 níveis com orçamento rígido**, auditada por scripts determinísticos (`scripts/docs/check-token-budget.py`, `check-traceability.py` e `check-duplication.py`) e linters (`markdownlint-cli2`, `check-jsonschema`, verificador de links):
 * **N0 — Raiz canônica única (`AGENTS.md`, ≤ 120–150 linhas / ≈ 4–6 KiB):** contém apenas invariantes universais, comandos exatos de build/lint/teste, tabela de roteamento N0→N2 com IDs, índice de *skills* com caminho completo e resumo das 4 etapas. O `CLAUDE.md` deve ser **omitido** (aproveitando leitura nativa de `AGENTS.md`) ou restrito a uma ponte de **≤ 25 linhas** exclusivas da mecânica do Claude, com **≤ 20% de sobreposição** e **zero `@import`**.
 * **N1 — Regras de domínio sob demanda (≤ 100 linhas cada):** `.claude/rules/<dominio>.md` obrigatoriamente com *frontmatter* `paths:` (custo zero no boot do Claude) e `AGENTS.override.md` compacto apenas nos subdiretórios abertos em sessões dedicadas do Codex.
 * **N2 — Especificações, ADRs e Skills (≤ 250 linhas por arquivo modular):** `docs/specs/` e `SKILL.md` canônicos (vinculados a `.claude/skills/` e `.codex/skills/`), contendo metadados YAML enxutos (`id`, `layer`, `scope`, `paths`, `status` em 5 estados `draft → review → active → deprecated → archived`, `implements`, `verified_by`) e IDs amigáveis a `ripgrep` (`DIR`/`CTX`/`REC`/`SKL`/`GAT`-`<DOMÍNIO>-<NNN>`), com referências bottom-up (`@spec`, `@rule`, `@gate`) no código e testes.
 
+<a id="assunto-ass-0127"></a>
 ##### C. Travas determinísticas que o ambiente deve impor (4 camadas concêntricas)
 Diretrizes em Markdown (`AGENTS.md` / `CLAUDE.md`) são contexto probabilístico e **não impõem bloqueio**. O ambiente exige travas concêntricas pequenas e cirúrgicas sobre as fronteiras invioláveis (**A31.01–A31.13**):
 1. **Isolamento Físico (Dev Container / Codespaces VFS):** montagens **`:ro`** (erro de kernel `EROFS`) sobre `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.codex/`, `gates/`, `scripts/docs/` e `tests/contracts/`; *shadow mounts* (volumes anônimos mascarando diretórios fora do escopo para `rg`/`Glob` nem enxergarem); *scoped bind mount* / `git sparse-checkout`; e ausência total de `~/.ssh`, `.env` ou segredos do host.
@@ -2023,8 +2282,10 @@ Diretrizes em Markdown (`AGENTS.md` / `CLAUDE.md`) são contexto probabilístico
 
 ---
 
+<a id="assunto-ass-0128"></a>
 #### 2. Matriz de Reconciliação Prática (`## AUTODEV` → Fluxo Enxuto `## ARQUITETURA`)
 
+<a id="assunto-ass-0129"></a>
 ##### Bloco A — Especificação, Documentação e Rastreabilidade (`## AUTODEV`)
 
 | Elemento do `## AUTODEV` | Decisão | Encaixe no Fluxo Enxuto + Contexto Frugal | Motivo Técnico (Agentes + Arquitetura) |
@@ -2043,6 +2304,7 @@ Diretrizes em Markdown (`AGENTS.md` / `CLAUDE.md`) são contexto probabilístico
 
 ---
 
+<a id="assunto-ass-0130"></a>
 ##### Bloco B — Os 12 Agentes do `full-auto-dev` (Decisão Nominal)
 
 A regra da fonte sobre consumo de contexto é clara: cada agente extra ou sessão paralela multiplica o custo de *bootstrap* (35,3% de tokens antes do 1º prompt) e a coordenação humana. Além disso, pela `## ARQUITETURA`, **nenhum agente no Repositório A pode aprovar o próprio código nem editar oráculos**.
@@ -2067,6 +2329,7 @@ A regra da fonte sobre consumo de contexto é clara: cada agente extra ou sessã
 
 ---
 
+<a id="assunto-ass-0131"></a>
 ##### Bloco C — Fases, Portões (`R1`–`R6`), Git Flow e Processos Condicionais
 
 | Elemento do `## AUTODEV` | Decisão | Forma Reconciliada no Seu Ambiente |
@@ -2079,6 +2342,7 @@ A regra da fonte sobre consumo de contexto é clara: cada agente extra ou sessã
 
 ---
 
+<a id="assunto-ass-0132"></a>
 #### 3. Arquitetura Reconciliada Final (Estrutura de Arquivos e Travas)
 
 O desenho final junta **Fronteira 1 + Fronteira 2 (`## ARQUITETURA`)** com **Contexto Frugal + Travas Físicas VFS (`## Cucumber`)** e **EARS + Gherkin (`## AUTODEV` / `## BDD`)**:
@@ -2119,26 +2383,43 @@ Repositório B — cepraea-governance (Cofre Privado · Acesso Exclusivo Humano)
     └── validador-cepraea.yml        # Gatilho manual workflow_dispatch (Job 1 sem PEM + Artifact | Job 2 com PEM)
 ```
 
+<a id="assunto-ass-0133"></a>
 ##### Duas melhorias imediatas descobertas pela nova fonte sobre sua arquitetura atual
 1. **Substituir a dependência psicológica do `chmod 444` por montagem `:ro` no `devcontainer.json`:** na sua `## ARQUITETURA` já havia o alerta de que `chmod 444` sozinho pode ser revertido se o agente tiver escrita no diretório pai; adicionar `type=bind,readonly` no `devcontainer.json` sobre `AGENTS.md`, `.claude/`, `.codex/`, `gates/`, `scripts/docs/` e `docs/regras-canonicas/` eleva essa barreira para erro de kernel (`EROFS`) dentro do Codespaces.
 2. **Fechar a brecha do `prefix_rule` no Codex e do `@import` no Claude Code:** se você for usar Codex e Claude Code no mesmo Codespace, auditar `.codex/rules/*.rules` com `codex execpolicy check` garantindo `decision = "prompt"` em todas as regras e rodar `check-duplication.py` + `check-token-budget.py` no pré-gate evita simultaneamente escape de sandbox e inflação silenciosa de tokens.
+
+<a id="assunto-ass-0135"></a>
+**Assunto [ambiente/provisionamento]: Oferta de arquivos mínimos do produto**
 
 Você quer que eu gere agora os arquivos mínimos prontos para o **Repositório A** seguindo essa matriz reconciliada (`AGENTS.md` N0 ≤ 120 linhas interoperável Codex/Claude, `.devcontainer/devcontainer.json` com montagens `:ro`, `.codex/config.toml` + `default.rules`, `.claude/settings.json` e `gates/stop-verify.sh`)?
 
 ---
 
+<a id="msg-u-0013"></a>
+## MSG-U-0013 — Utilizador — source #25 — responde a MSG-IA-0012 — 2026-12-27T22:39
+
 ## #25 · Utilizador · 12/27/2026, 22:39
+
+<a id="assunto-ass-0136"></a>
+**Assunto [ambiente/provisionamento]: Autorização para redigir os arquivos do produto**
 
 Sim
 
 ---
 
+<a id="msg-ia-0013"></a>
+## MSG-IA-0013 — IA (Gemini) — source #26 — responde a MSG-U-0013 — 2026-12-27T22:39
+
 ## #26 · Gemini · 12/27/2026, 22:39 · gemini-4-neon
+
+<a id="assunto-ass-0137"></a>
+**Assunto [ambiente/provisionamento]: Arquivos de operação do repositório A**
 
 Estes 6 arquivos implementam a arquitetura reconciliada no **Repositório A (`cepraea-beach-pro`)** para execução exclusiva no **GitHub Codespaces**, combinando as Fronteiras 1 e 2 com as travas de Contexto Frugal para **Codex** e **Claude Code** (sem `CLAUDE.md` duplicado, aproveitando a leitura nativa de `AGENTS.md` pelos dois agentes).
 
 ---
 
+<a id="assunto-ass-0138"></a>
 ##### 1. `AGENTS.md` (Camada N0 — Fonte Única Interoperável, ~75 linhas)
 
 ```markdown
@@ -2187,6 +2468,7 @@ Estes 6 arquivos implementam a arquitetura reconciliada no **Repositório A (`ce
 
 ---
 
+<a id="assunto-ass-0144"></a>
 ##### 2. `.devcontainer/devcontainer.json` (Fronteira 1 + Montagens `:ro` + Injeção do Cofre B)
 
 Monta os arquivos de governança, hooks, gates, scripts e o canário negativo como `readonly` (erro de kernel `EROFS` em qualquer tentativa de alteração) e baixa `REGRAS_DOMINIO.md` do Cofre B no `postCreateCommand` com permissões restritas.
@@ -2234,6 +2516,9 @@ Monta os arquivos de governança, hooks, gates, scripts e o canário negativo co
 }
 ```
 
+<a id="assunto-ass-0145"></a>
+**Assunto [ambiente/provisionamento]: Condições para abrir o Codespaces**
+
 **Pré-requisitos para o Codespaces subir sem erro nas montagens:**
 * Todos os arquivos/diretórios listados em `mounts` precisam existir versionados no Repositório A antes de reconstruir o container (crie `scripts/docs/` com `check-token-budget.py` e `check-duplication.py` já incluídos).
 * Cadastre `GOVERNANCE_READ_TOKEN` (PAT *fine-grained* com `Contents: Read-only` exclusivo no repositório `cepraea-governance`) em **GitHub → Settings → Codespaces → Secrets** vinculado apenas ao `cepraea-beach-pro`.
@@ -2242,6 +2527,7 @@ Monta os arquivos de governança, hooks, gates, scripts e o canário negativo co
 
 ---
 
+<a id="assunto-ass-0147"></a>
 ##### 3. `.claude/settings.json` (Allowlist, Denylist, Sandbox e Hook `Stop`)
 
 Espelha todas as restrições de leitura/escrita entre `permissions.deny` e `sandbox.filesystem` (fechando desvios via subshells) e bloqueia o encerramento do turno pelo hook `Stop`.
@@ -2344,10 +2630,12 @@ Espelha todas as restrições de leitura/escrita entre `permissions.deny` e `san
 
 ---
 
+<a id="assunto-ass-0150"></a>
 ##### 4. `.codex/config.toml` e `.codex/rules/default.rules`
 
 Fixa `workspace-write`, aprovação manual e teto de 32 KiB, explicitando `decision = "prompt"` em **todas** as regras para impedir execução silenciosa fora do sandbox.
 
+<a id="assunto-ass-0151"></a>
 ###### `.codex/config.toml`
 ```toml
 sandbox_mode = "workspace-write"
@@ -2355,6 +2643,7 @@ approval_policy = "on-request"
 project_doc_max_bytes = 32768
 ```
 
+<a id="assunto-ass-0152"></a>
 ###### `.codex/rules/default.rules`
 ```python
 # Regra obrigatória: NUNCA omitir decision = "prompt"
@@ -2370,6 +2659,7 @@ prefix_rule(pattern = ["bash", "gates/stop-verify.sh"], decision = "prompt")
 
 ---
 
+<a id="assunto-ass-0153"></a>
 ##### 5. `gates/stop-verify.sh` (Pré-Gate Anti-Fraude no Codespaces)
 
 Executado automaticamente pelo hook `Stop` do Claude Code (retornando `exit 2` para devolver o agente ao trabalho em caso de violação) e manualmente/via wrapper após cada turno do Codex. Impede alterações fora de `src/`, bloqueia supressões de lint/teste e reexecuta checagens fora da narrativa do modelo.
@@ -2436,6 +2726,7 @@ exit 0
 
 ---
 
+<a id="assunto-ass-0156"></a>
 ##### 6. `.gitignore` mínimo complementar no Repositório A
 
 ```gitignore
@@ -2454,6 +2745,7 @@ docs/regras-canonicas/
 
 ---
 
+<a id="assunto-ass-0157"></a>
 ##### Checklist rápido de validação após abrir no Codespaces
 
 Execute estes quatro comandos no terminal remoto do **GitHub Codespaces** antes de liberar o ambiente para os agentes:
@@ -2477,15 +2769,27 @@ Execute estes quatro comandos no terminal remoto do **GitHub Codespaces** antes 
 
 *(Lembrete de governança: como a `main` do `cepraea-beach-pro` exige o check `eud-gate/verified` pelo App ID `5476799`, esses arquivos de infraestrutura entram via PR dedicado validado no Cofre B — nunca por push direto nem relaxando a proteção de branch.)*
 
+<a id="assunto-ass-0158"></a>
+**Assunto [grafo/rastreabilidade]: Oferta de regra e verificador documental**
+
 Quer que eu gere também os dois arquivos restantes para fechar a pasta `scripts/docs/` e o primeiro exemplo de regra N1 (`.claude/rules/testing-boundary.md` e `scripts/docs/check-traceability.py`)?
 
 ---
 
+<a id="msg-u-0014"></a>
+## MSG-U-0014 — Utilizador — source #27 — responde a MSG-IA-0013 — 2026-12-27T22:43
+
 ## #27 · Utilizador · 12/27/2026, 22:43
+
+<a id="assunto-ass-0159"></a>
+**Assunto [grafo/rastreabilidade]: Autorização para completar a suíte documental**
 
 Sim
 
 ---
+
+<a id="msg-ia-0014"></a>
+## MSG-IA-0014 — IA (Gemini) — source #28 — responde a MSG-U-0014 — 2026-12-27T22:43
 
 ## #28 · Gemini · 12/27/2026, 22:43 · gemini-4-neon
 
@@ -2493,6 +2797,7 @@ Abaixo estão os dois arquivos para fechar a estrutura de **Divulgação Progres
 
 ---
 
+<a id="assunto-ass-0160"></a>
 ##### 1. `.claude/rules/testing-boundary.md` (Regra N1 — ~52 linhas, custo zero no boot)
 
 O *frontmatter* `paths:` garante que o Claude Code carregue este arquivo **somente** quando atuar em `src/**` ou `tests/unit/**`, preservando o orçamento inicial de contexto. Ele também segue o esquema de metadados exigido por `check-traceability.py` (`id`, `layer`, `status`, `implements` e `verified_by`).
@@ -2537,6 +2842,7 @@ verified_by:
 
 ---
 
+<a id="assunto-ass-0163"></a>
 ##### 2. `scripts/docs/check-traceability.py` (Rastreabilidade Bidirecional e IDs)
 
 Script determinístico baseado no Apêndice B de [## Cucumber](https://notebook.google.com/notebook/81928f5c-36a6-4dd1-b5a6-49ed07a8a0fa), sem dependências externas (apenas biblioteca padrão do Python 3.12), invocado automaticamente por `gates/stop-verify.sh`. Valida:
@@ -2709,6 +3015,7 @@ if __name__ == "__main__":
 
 ---
 
+<a id="assunto-ass-0166"></a>
 ##### 3. Fechamento da pasta `scripts/docs/` e teste local
 
 Com isso, o conjunto completo de auditoria documental acionado por `gates/stop-verify.sh` fica fechado com 3 scripts em `scripts/docs/` (montados como `:ro` no `.devcontainer/devcontainer.json`):
@@ -2730,11 +3037,20 @@ Deseja que eu escreva agora um **prompt de implantação governada** ou um **che
 
 ---
 
+<a id="msg-u-0015"></a>
+## MSG-U-0015 — Utilizador — source #29 — 2026-12-27T23:10
+
 ## #29 · Utilizador · 12/27/2026, 23:10
+
+<a id="assunto-ass-0167"></a>
+**Assunto [grafo/rastreabilidade]: Reconstrução do histórico do projeto**
 
 Objetivo
 
 Produzir um documento de rastreabilidade que me permita compreender, acompanhar e reconstruir as ações realizadas durante o desenvolvimento do projeto, identificando o que foi feito, como foi feito, por que foi feito e quais informações fundamentaram cada ação.
+
+<a id="assunto-ass-0168"></a>
+**Assunto [grafo/rastreabilidade]: Dificuldade de acompanhamento da produção**
 
 Contexto
 
@@ -2742,9 +3058,15 @@ Diversos arquivos foram produzidos simultaneamente durante nossas interações. 
 
 Portanto, preciso de uma representação documental que preserve o encadeamento lógico e histórico do desenvolvimento.
 
+<a id="assunto-ass-0169"></a>
+**Assunto [grafo/extracao]: Limites documentais da extração**
+
 Tarefa
 
 Analise as mensagens, os arquivos e os demais artefatos do projeto efetivamente acessíveis nesta interação e produza um documento estruturado em registros atômicos de alta granularidade.
+
+<a id="assunto-ass-0170"></a>
+**Assunto [documentacao/atomicidade]: Unidade mínima de informação**
 
 1. Atomicidade dos registros
 
@@ -2756,6 +3078,9 @@ Cada registro deve:
 * Ter seu tipo explicitamente identificado.
 * Identificar sua origem documental.
 * Explicitar suas relações com outros registros.
+
+<a id="assunto-ass-0171"></a>
+**Assunto [grafo/tipagem]: Natureza dos registros**
 
 Classifique os registros conforme a natureza da informação representada:
 
@@ -2777,6 +3102,9 @@ Classifique os registros conforme a natureza da informação representada:
 
 Não agrupe informações de naturezas distintas em um mesmo registro.
 
+<a id="assunto-ass-0172"></a>
+**Assunto [grafo/reciprocidade]: Navegação entre causas e resultados**
+
 2. Rastreabilidade bidirecional
 
 Estabeleça relações explícitas entre os registros, permitindo navegar:
@@ -2789,13 +3117,22 @@ Estabeleça relações explícitas entre os registros, permitindo navegar:
 
 Cada relação deve identificar o registro de origem, o registro de destino e a natureza do vínculo.
 
+<a id="assunto-ass-0173"></a>
+**Assunto [grafo/rastreabilidade]: Reconstrução de cadeias não lineares**
+
 3. Encadeamento lógico
 
 Represente a cadeia lógica existente entre os registros, permitindo identificar as relações causais, justificativas, dependências e consequências.
 
 Preserve as relações efetivamente identificadas nas fontes. Não force todos os registros a seguirem uma sequência linear quando as relações existentes forem mais complexas.
 
+<a id="assunto-ass-0174"></a>
+**Assunto [grafo/conectividade]: Tratamento de registros órfãos**
+
 Nenhum registro deve permanecer órfão sem que essa condição seja explicitamente identificada como uma lacuna documental.
+
+<a id="assunto-ass-0175"></a>
+**Assunto [resposta/sustentacao]: Fidelidade e distinção entre inferências e decisões**
 
 4. Integridade das informações
 
@@ -2805,6 +3142,9 @@ Nenhum registro deve permanecer órfão sem que essa condição seja explicitame
 * Preserve as informações históricas, inclusive as decisões posteriormente substituídas.
 * Identifique informações ausentes, contraditórias ou inacessíveis.
 * Não preencha lacunas por suposição.
+
+<a id="assunto-ass-0176"></a>
+**Assunto [grafo/extracao]: Autorização e continuidade da extração**
 
 5. Procedimento de execução
 
@@ -2822,6 +3162,9 @@ Execute a tarefa progressivamente:
 
 Caso a tarefa ultrapasse sua capacidade de processamento ou de resposta em uma única interação, divida-a em etapas, indicando o que foi concluído, o que permanece pendente e de onde deverá continuar.
 
+<a id="assunto-ass-0177"></a>
+**Assunto [grafo/auditoria]: Condições de conclusão do documento**
+
 6. Critérios de conclusão (DONE)
 
 A tarefa somente poderá ser declarada concluída quando:
@@ -2838,6 +3181,9 @@ A tarefa somente poderá ser declarada concluída quando:
 
 Não declare um critério atendido sem apresentar a evidência correspondente.
 
+<a id="assunto-ass-0178"></a>
+**Assunto [grafo/rastreabilidade]: Reconstrução por terceiros**
+
 Resultado pretendido
 
 Obter um documento que permita a uma pessoa, mesmo sem ter participado das interações originais, reconstruir, hoje ou daqui a dez anos, com base em evidências verificáveis, o histórico lógico do projeto e compreender o que motivou, fundamentou e determinou cada implementação.
@@ -2845,6 +3191,9 @@ Obter um documento que permita a uma pessoa, mesmo sem ter participado das inter
 Quando as evidências disponíveis forem insuficientes para essa reconstrução, essa insuficiência deverá ser explicitamente identificada, em vez de ocultada por informações presumidas.
 
 ---
+
+<a id="msg-ia-0015"></a>
+## MSG-IA-0015 — IA (Gemini) — source #30 — responde a MSG-U-0015 — 2026-12-27T23:10
 
 ## #30 · Gemini · 12/27/2026, 23:10 · gemini-4-neon
 
@@ -2854,6 +3203,7 @@ Em conformidade com o procedimento de execução solicitado, esta entrega cobre 
 
 #### Etapa 1 e 2 — Inventário de Fontes Efetivamente Acessíveis e Limitações de Acesso
 
+<a id="assunto-ass-0179"></a>
 ##### A. Fontes Efetivamente Acessíveis nesta Interação
 
 | Código da Fonte | Tipo | Descrição e Escopo Efetivamente Acessível | Modo de Acesso |
@@ -2866,6 +3216,7 @@ Em conformidade com o procedimento de execução solicitado, esta entrega cobre 
 | **`NB-BDD1`** | Notebook consultado: 📄 [BDD: Descoberta, Regras e Gherkin](https://gemini.google.com/notebook/ca83c18f-5117-48de-9e14-febd3f32356f) | 16 fontes listadas (marcadas internamente com cabeçalho `status: "NAO_HOMOLOGADO"`); trechos recuperados de `BDDC01`, `BDDC02`, `BDDC04`, `BDD 2.md` e `bdd_descoberta_gherkin_e_passos.md` | Parcial (recuperação semântica por trechos em `T09` e `T11` + consulta sob demanda) |
 | **`NB-AUTODEV`** | Notebook consultado: 💻 [### Desenvolvimento de Software Totalmente Automatizado com IA](https://gemini.google.com/notebook/e1a13510-2bd8-48c8-9129-8a4c9eed36ad) | 74 fontes listadas; trechos recuperados de `README.md`, `CLAUDE.md`, `CLAUDE-v2-pt-br.md`, `agent-list-ja.md`, `full-auto-dev-process-rules-ja.md`, `full-auto-dev-process-rules-v2-pt-br.md`, `sdd-framework-comparison-2026.md`, `review-agent.md`, `test-engineer.md`, `gemini-review.md`, `swebok-v4.pdf.md` e `Metodologia, Requisitos e Governança — CEPRAEA BEACH PRO` | Parcial (recuperação semântica por trechos em `T11` e `T12` + consulta sob demanda) |
 
+<a id="assunto-ass-0180"></a>
 ###### Artefatos Produzidos no Decorrer desta Conversa (Rastreáveis nos Turnos `T03` a `T14`)
 * **Substituídos / Históricos (preservados para rastreabilidade evolutiva):**
   * `T04`: `cucumber.json`, trecho `package.json`, `.github/workflows/bdd-living-docs.yml` (versão Node.js + GitHub Pages em repositório único).
@@ -2882,6 +3233,7 @@ Em conformidade com o procedimento de execução solicitado, esta entrega cobre 
 
 ---
 
+<a id="assunto-ass-0181"></a>
 ##### B. Limitações de Acesso e Fronteiras Probatórias Identificadas
 
 1. **Sem acesso aos repositórios Git reais, ao Codespaces ou ao computador local (`Serrmenho`):** Não é possível inspecionar commits, branches, PRs, Secrets, proteção de branch nem o sistema de arquivos real de `cepraea/cepraea-beach-pro` ou `cepraea/cepraea-governance`. Todos os arquivos gerados em `T04`–`T14` existem aqui apenas como **artefatos propostos em texto no chat**, sem prova de que foram salvos, versionados ou implantados.
@@ -2897,6 +3249,7 @@ Em conformidade com o procedimento de execução solicitado, esta entrega cobre 
 
 #### Etapa 3 — Estrutura Proposta para os Registros Atômicos e Relacionamentos
 
+<a id="assunto-ass-0182"></a>
 ##### 3.1. Taxonomia e Identificadores Únicos Persistentes
 
 Cada registro receberá um identificador imutável no formato `<PREFIXO>-<NNN>`, mapeado 1:1 para as **15 naturezas obrigatórias** (mais um prefixo auxiliar exclusivo para lacunas documentais e registros órfãos):
@@ -2922,6 +3275,7 @@ Cada registro receberá um identificador imutável no formato `<PREFIXO>-<NNN>`,
 
 ---
 
+<a id="assunto-ass-0183"></a>
 ##### 3.2. Esquema Canônico de Cada Registro Atômico
 
 Cada registro seguirá um bloco fixo e autocontido, impedindo mistura de naturezas distintas:
@@ -2940,6 +3294,7 @@ Cada registro seguirá um bloco fixo e autocontido, impedindo mistura de naturez
 
 ---
 
+<a id="assunto-ass-0184"></a>
 ##### 3.3. Ontologia Tipada de Vínculos Bidirecionais (Pares Recíprocos)
 
 Todo vínculo declarado na direção `A → B` exigirá obrigatoriamente o par recíproco exato em `B ← A`, verificado na Etapa 7:
@@ -2963,6 +3318,7 @@ Todo vínculo declarado na direção `A → B` exigirá obrigatoriamente o par r
 
 ---
 
+<a id="assunto-ass-0185"></a>
 ##### 3.4. Plano de Extração Progressiva em Lotes (Etapas 5 a 9, após sua aprovação)
 
 Para manter alta granularidade sem truncar registros nem perder identificadores entre respostas, a execução será dividida em **5 lotes sequenciais**, mantendo tabela cumulativa de IDs:
@@ -2975,6 +3331,7 @@ Para manter alta granularidade sem truncar registros nem perder identificadores 
 
 ---
 
+<a id="assunto-ass-0186"></a>
 #### Etapa 4 — Pausa para Aprovação da Estrutura
 
 Antes de iniciar a extração do **Lote 1 (Etapa 5)**, confirme se aprova esta estrutura ou indique ajustes desejados, especialmente em dois pontos de escopo:
@@ -2984,15 +3341,25 @@ Antes de iniciar a extração do **Lote 1 (Etapa 5)**, confirme se aprova esta e
 
 ---
 
+<a id="msg-u-0016"></a>
+## MSG-U-0016 — Utilizador — source #31 — responde a MSG-IA-0015 — 2026-12-27T23:15
+
 ## #31 · Utilizador · 12/27/2026, 23:15
+
+<a id="assunto-ass-0187"></a>
+**Assunto [grafo/tipagem]: Aprovação do modelo de registros**
 
 1. Sim
 2. Devemos concentrar a extração nos fatos, decisões, arquiteturas e artefatos efetivamente mobilizados nesta interação (T01–T14 + WIDGET-CHK-01 + NB-CUCUMBER/Texto colado + trechos de NB-ARQ, NB-BDD2, NB-BDD1 e NB-AUTODEV usados nas decisões).
 
 ---
 
+<a id="msg-ia-0016"></a>
+## MSG-IA-0016 — IA (Gemini) — source #32 — responde a MSG-U-0016 — 2026-12-27T23:15
+
 ## #32 · Gemini · 12/27/2026, 23:15 · gemini-4-neon
 
+<a id="assunto-ass-0189"></a>
 #### Etapa 5 — Extração e Classificação de Registros: Lote 1 (`CHAT-T01` a `CHAT-T08` + `WIDGET-CHK-01`)
 
 Este lote cobre integralmente a **fase exploratória inicial** da interação (`T01`–`T08`) e o estado anexado do checklist `WIDGET-CHK-01`. Nenhum registro de `REQ`, `CAC` ou `VAL` foi criado neste lote porque, nos turnos `T01`–`T08`, o usuário formulou pedidos exploratórios e didáticos, sem homologação formal de requisitos de sistema ou validações de domínio (esses tipos entram a partir do Lote 2).
@@ -3003,6 +3370,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 
 ##### 1. Necessidades (`NEC`)
 
+<a id="assunto-ass-0190"></a>
 ###### [NEC-001] Compreender a natureza de software do Cucumber
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -3013,6 +3381,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (nó raiz de demanda do usuário)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0191"></a>
 ###### [NEC-002] Obter conceituação estruturada de BDD em sete dimensões
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -3023,6 +3392,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (nó raiz de demanda do usuário)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0192"></a>
 ###### [NEC-003] Compreender o fluxo atômico do BDD, ligação Gherkin→código, documentação viva e ferramentas
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -3033,6 +3403,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (nó raiz de demanda do usuário)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0193"></a>
 ###### [NEC-004] Configurar pipeline no GitHub Actions para testes Cucumber e Documentação Viva
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -3043,6 +3414,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (nó raiz de demanda do usuário)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0194"></a>
 ###### [NEC-005] Identificar o que baixar, instalar e configurar para o stack atual do usuário
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -3053,6 +3425,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (nó raiz de demanda do usuário)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0195"></a>
 ###### [NEC-006] Obter workflow completo do GitHub Actions adaptado para Python com `behave`
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -3063,6 +3436,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (nó raiz de demanda do usuário)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0196"></a>
 ###### [NEC-007] Obter prompt pronto para Claude Code ou Codex gerar projeto mínimo funcional BDD em Python
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -3073,6 +3447,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (nó raiz de demanda do usuário)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0197"></a>
 ###### [NEC-008] Visualizar exemplo prático completo em Python com `behave`
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -3087,6 +3462,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 
 ##### 2. Evidências (`EVI`)
 
+<a id="assunto-ass-0198"></a>
 ###### [EVI-001] Erro de expansão da skill `user:desenhar-fluxos-mermaid` neste ambiente
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -3097,6 +3473,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (evento observado do ambiente de execução)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0199"></a>
 ###### [EVI-002] Saída de terminal do usuário comprovando host `Serrmenho`, WSL em `/mnt/c/Users/davis` e Node `v24.14.1`
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -3107,6 +3484,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (evidência primária fornecida pelo usuário)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0200"></a>
 ###### [EVI-003] Saída de terminal do usuário comprovando Git `2.43.0`
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -3117,6 +3495,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (evidência primária fornecida pelo usuário)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0201"></a>
 ###### [EVI-004] Inventário declarado de ferramentas e stack habitual do usuário
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -3131,6 +3510,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 
 ##### 3. Problemas (`PRB`)
 
+<a id="assunto-ass-0202"></a>
 ###### [PRB-001] Impossibilidade de executar a skill personalizada `desenhar-fluxos-mermaid`
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -3141,6 +3521,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `exposto_por ← EVI-001`
 - **Lacunas / Observações:** Ver `LAC-001`
 
+<a id="assunto-ass-0203"></a>
 ###### [PRB-002] Risco de degradação de desempenho e erros de permissão no `.venv` sob `/mnt/c/...` no WSL
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Interpretação
@@ -3151,6 +3532,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `exposto_por ← EVI-002`
 - **Lacunas / Observações:** Diagnóstico técnico do assistente sem benchmark local medido no host `Serrmenho`
 
+<a id="assunto-ass-0204"></a>
 ###### [PRB-003] Ausência de pacote oficial do projeto Cucumber para Python
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -3161,6 +3543,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (fato de ecossistema introduzido em `CHAT-T05`)
 - **Lacunas / Observações:** Corroboração documental primária ocorre no Lote 2 (`NB-BDD2 / [FONTE-020]`)
 
+<a id="assunto-ass-0205"></a>
 ###### [PRB-004] Exposição pública da URL do GitHub Pages em repositórios privados no plano GitHub Pro
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -3175,6 +3558,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 
 ##### 4. Motivos (`MOT`), Interpretações (`INT`) e Conclusões (`CON`)
 
+<a id="assunto-ass-0206"></a>
 ###### [MOT-001] Evitar imprecisão de ponto flutuante em cálculos monetários
 - **Tipo:** Motivo
 - **Estatuto epistêmico:** Fato documentado
@@ -3185,6 +3569,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (motivo técnico introduzido na elaboração do exemplo em `CHAT-T08`)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0207"></a>
 ###### [MOT-002] Evitar erro `ModuleNotFoundError: No module named 'src'` ao executar `behave`
 - **Tipo:** Motivo
 - **Estatuto epistêmico:** Fato documentado
@@ -3195,6 +3580,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma (motivo técnico introduzido na instrução de execução em `CHAT-T08`)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0208"></a>
 ###### [INT-001] Adequação prioritária de `behave` para início em BDD no stack Python do usuário
 - **Tipo:** Interpretação
 - **Estatuto epistêmico:** Interpretação
@@ -3205,6 +3591,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `fundamentado_por ← EVI-004`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0209"></a>
 ###### [CON-001] Publicar Documentação Viva apenas como Artifact privado quando houver regras confidenciais no GitHub Pro
 - **Tipo:** Conclusão
 - **Estatuto epistêmico:** Inferência
@@ -3219,6 +3606,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 
 ##### 5. Justificativas (`JUS`) e Decisões (`DEC`)
 
+<a id="assunto-ass-0210"></a>
 ###### [JUS-001] Carregamento automático da URL raiz do GitHub Pages via `reports/index.html`
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Fato documentado
@@ -3229,6 +3617,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0211"></a>
 ###### [JUS-002] Publicar relatório mesmo em falha sem mascarar o status real do pipeline
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Fato documentado
@@ -3239,6 +3628,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0212"></a>
 ###### [JUS-003] Evitar stack paralelo em Node.js mantendo o fluxo BDD nativo em Python (`.venv`)
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Fato documentado
@@ -3249,6 +3639,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0213"></a>
 ###### [JUS-004] Melhorar desempenho de I/O e permissões no WSL utilizando filesystem Linux nativo
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Interpretação
@@ -3259,6 +3650,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Premissa técnica válida para WSL genérico, mas superada pela política de segurança da Fronteira 1 no Lote 2
 
+<a id="assunto-ass-0214"></a>
 ###### [JUS-005] Registro explícito do formatador em `[behave.formatters]` e criação garantida de `reports/`
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Fato documentado
@@ -3269,6 +3661,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0215"></a>
 ###### [DEC-001] Propor pipeline inicial em Node.js (`@cucumber/cucumber`) com publicação automática no GitHub Pages
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (proposta do assistente, não decisão formal aprovada pelo usuário)
@@ -3279,6 +3672,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `motivado_por ← NEC-004`; `fundamentado_por ← JUS-001`; `substituido_por ← DEC-003`
 - **Lacunas / Observações:** Proposta elaborada antes de o usuário informar seu stack Python e seus notebooks de arquitetura
 
+<a id="assunto-ass-0216"></a>
 ###### [DEC-002] Adotar padrão `continue-on-error: true` + falha posterior (`exit 1`) para preservar relatório em execuções vermelhas
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (proposta técnica do assistente)
@@ -3289,6 +3683,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `motivado_por ← NEC-004`; `fundamentado_por ← JUS-002`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0217"></a>
 ###### [DEC-003] Propor adoção de `behave` + `behave-html-pretty-formatter` em Python no lugar de `@cucumber/cucumber` em Node.js
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (proposta do assistente aceita implicitamente pelo usuário nos pedidos `CHAT-T06`–`CHAT-T08`)
@@ -3299,6 +3694,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `motivado_por ← NEC-005`; `motivado_por ← EVI-004`; `motivado_por ← PRB-003`; `fundamentado_por ← INT-001`; `fundamentado_por ← JUS-003`; `condiciona ← IMP-010`; `condiciona ← IMP-011`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0218"></a>
 ###### [DEC-004] Propor criação do projeto Python (`.venv`) no filesystem Linux do WSL (`~/projetos/...`)
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (proposta do assistente)
@@ -3309,6 +3705,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `motivado_por ← NEC-005`; `motivado_por ← PRB-002`; `fundamentado_por ← JUS-004`
 - **Lacunas / Observações:** Posteriormente invalidada pela arquitetura canônica de `NB-ARQ` (Lote 2)
 
+<a id="assunto-ass-0219"></a>
 ###### [DEC-005] Padronizar `behave.ini` com seção `[behave.formatters]` e garantir criação de `reports/` no pipeline Python
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (proposta técnica do assistente)
@@ -3319,6 +3716,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `motivado_por ← NEC-006`; `fundamentado_por ← JUS-005`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0220"></a>
 ###### [DEC-006] Utilizar `Decimal` com `ROUND_HALF_UP` no módulo didático `src/carrinho.py`
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (decisão de implementação do exemplo pelo assistente)
@@ -3329,6 +3727,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `motivado_por ← MOT-001`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0221"></a>
 ###### [DEC-007] Invocar a suíte `behave` via `python -m behave`
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (recomendação técnica do assistente)
@@ -3343,6 +3742,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 
 ##### 6. Arquiteturas Propostas na Fase Inicial (`ARQ`)
 
+<a id="assunto-ass-0222"></a>
 ###### [ARQ-001] Arquitetura inicial de repositório único Node.js + GitHub Actions automático + GitHub Pages
 - **Tipo:** Arquitetura
 - **Estatuto epistêmico:** Fato documentado (proposta inicial do assistente)
@@ -3353,6 +3753,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `determinado_por ← DEC-001`; `determinado_por ← DEC-002`; `implementado_por ← IMP-003`; `substituido_por ← ARQ-002`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0223"></a>
 ###### [ARQ-002] Arquitetura inicial de repositório único Python (`.venv`) no WSL + `behave` + GitHub Actions/Pages
 - **Tipo:** Arquitetura
 - **Estatuto epistêmico:** Fato documentado (proposta do assistente)
@@ -3367,6 +3768,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 
 ##### 7. Ações Executadas na Interação (`ACA`)
 
+<a id="assunto-ass-0224"></a>
 ###### [ACA-001] Definir tecnicamente o Cucumber como framework BDD
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -3377,6 +3779,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `originado_por ← NEC-001`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0225"></a>
 ###### [ACA-002] Mapear conceitualmente o BDD em sete dimensões
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -3387,6 +3790,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `originado_por ← NEC-002`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0226"></a>
 ###### [ACA-003] Descrever o fluxo atômico do BDD e gerar diagrama Mermaid diretamente em texto
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -3397,6 +3801,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `originado_por ← NEC-003`; `motivado_por ← PRB-001`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0227"></a>
 ###### [ACA-004] Redigir guia e workflow inicial de GitHub Actions para Cucumber em Node.js
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -3407,6 +3812,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `originado_por ← NEC-004`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0228"></a>
 ###### [ACA-005] Mapear setup para WSL + Python (`.venv`) + VS Code + GitHub Pro e gerar checklist interativo
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -3417,6 +3823,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `originado_por ← NEC-005`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0229"></a>
 ###### [ACA-006] Adaptar o workflow do GitHub Actions e o `behave.ini` para Python com `behave`
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -3427,6 +3834,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `originado_por ← NEC-006`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0230"></a>
 ###### [ACA-007] Redigir prompt automatizado para Claude Code / Codex criar projeto demo no WSL
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -3437,6 +3845,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `originado_por ← NEC-007`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0231"></a>
 ###### [ACA-008] Construir exemplo didático completo em Python com `behave`
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -3451,6 +3860,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 
 ##### 8. Implementações / Artefatos Produzidos (`IMP`)
 
+<a id="assunto-ass-0232"></a>
 ###### [IMP-001] Diagrama Mermaid do fluxo clássico de BDD em 5 etapas
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado
@@ -3461,6 +3871,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `produzido_por ← ACA-003`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0233"></a>
 ###### [IMP-002] Exemplo ilustrativo inicial Gherkin→TypeScript (`cupom_desconto.feature` + `cupom_desconto.steps.ts`)
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado
@@ -3471,6 +3882,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `produzido_por ← ACA-003`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0234"></a>
 ###### [IMP-003] Pacote de configuração e workflow GitHub Actions inicial em Node.js (`cucumber.json`, `package.json`, `bdd-living-docs.yml` v1)
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -3481,6 +3893,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `determinado_por ← DEC-001`; `determinado_por ← DEC-002`; `especificado_por ← ARQ-001`; `produzido_por ← ACA-004`; `substituido_por ← IMP-006`
 - **Lacunas / Observações:** Ver `LAC-002`
 
+<a id="assunto-ass-0235"></a>
 ###### [IMP-004] Checklist interativo `WIDGET-CHK-01` (*Setup Completo: BDD em Python (.venv) + Documentação Viva*)
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato anexado `im_c9177680c0fd8bc6`)
@@ -3491,6 +3904,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `determinado_por ← DEC-003`; `determinado_por ← DEC-004`; `especificado_por ← ARQ-002`; `produzido_por ← ACA-005`; `verificado_por ← VER-001`
 - **Lacunas / Observações:** Ver `LAC-003`
 
+<a id="assunto-ass-0236"></a>
 ###### [IMP-005] Arquivo `behave.ini` inicial (v1)
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -3501,6 +3915,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `determinado_por ← DEC-003`; `produzido_por ← ACA-005`; `substituido_por ← IMP-007`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0237"></a>
 ###### [IMP-006] Workflow `.github/workflows/bdd-living-docs.yml` (v2 — Python/`behave` em repositório único)
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -3511,6 +3926,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `especificado_por ← ARQ-002`; `determinado_por ← DEC-005`; `produzido_por ← ACA-006`; `condiciona ← IMP-008`
 - **Lacunas / Observações:** Não implantado nem executado; posteriormente incompatível com a desativação de Actions no Repositório A (Lote 2)
 
+<a id="assunto-ass-0238"></a>
 ###### [IMP-007] Arquivo `behave.ini` refinado (v2 — com `[behave.formatters]` e `[behave.userdata]`)
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -3521,6 +3937,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `determinado_por ← DEC-005`; `produzido_por ← ACA-006`; `condiciona ← IMP-008`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0239"></a>
 ###### [IMP-008] Prompt operacional para Claude Code / Codex criar projeto demo no WSL local
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -3531,6 +3948,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `produzido_por ← ACA-007`
 - **Lacunas / Observações:** Ver `LAC-004`
 
+<a id="assunto-ass-0240"></a>
 ###### [IMP-009] Módulo Python didático `src/carrinho.py`
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (código de exemplo proposto em texto no chat)
@@ -3541,6 +3959,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `determinado_por ← DEC-006`; `produzido_por ← ACA-008`; `condiciona ← IMP-011`; `verificado_por ← VER-002`
 - **Lacunas / Observações:** Não executado em terminal real nesta interação (ver `LAC-005`)
 
+<a id="assunto-ass-0241"></a>
 ###### [IMP-010] Especificação Gherkin didática `features/cupom_desconto.feature`
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato de exemplo proposto em texto no chat)
@@ -3551,6 +3970,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `produzido_por ← ACA-008`; `condiciona ← IMP-011`; `verificado_por ← VER-002`
 - **Lacunas / Observações:** Não possui tags de rastreabilidade `@REQ-*` / `@CA-*` posteriormente exigidas no Lote 2
 
+<a id="assunto-ass-0242"></a>
 ###### [IMP-011] Arquivo didático de passos `features/steps/cupom_desconto_steps.py`
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (código de exemplo proposto em texto no chat)
@@ -3565,6 +3985,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 
 ##### 9. Verificações (`VER`)
 
+<a id="assunto-ass-0243"></a>
 ###### [VER-001] Verificação das versões instaladas de Git e Node.js no WSL do host `Serrmenho`
 - **Tipo:** Verificação
 - **Estatuto epistêmico:** Fato documentado
@@ -3575,6 +3996,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `fundamentado_por ← EVI-002`; `fundamentado_por ← EVI-003`
 - **Lacunas / Observações:** Única verificação empírica com evidência direta executada pelo usuário no Lote 1
 
+<a id="assunto-ass-0244"></a>
 ###### [VER-002] Procedimento de verificação projetado para o exemplo didático `behave`
 - **Tipo:** Verificação
 - **Estatuto epistêmico:** Inferência (saída projetada, não executada)
@@ -3589,6 +4011,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 
 ##### 10. Lacunas Documentais do Lote 1 (`LAC`)
 
+<a id="assunto-ass-0245"></a>
 ###### [LAC-001] Skill `desenhar-fluxos-mermaid` não executada por restrição de scripts no ambiente
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -3599,6 +4022,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `lacuna_em ← PRB-001`
 - **Lacunas / Observações:** Contornada manualmente com diagrama Mermaid em texto (`IMP-001`)
 
+<a id="assunto-ass-0246"></a>
 ###### [LAC-002] Artefato `IMP-003` (pipeline Node.js/Pages) sem aprovação formal nem verificação de execução
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -3609,6 +4033,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `lacuna_em ← IMP-003`
 - **Lacunas / Observações:** Substituído posteriormente por `IMP-006` e depois pelo workflow do Cofre B (Lote 2)
 
+<a id="assunto-ass-0247"></a>
 ###### [LAC-003] Itens 3 a 15 de `WIDGET-CHK-01` (incluindo versão de `python3`/`venv`) não verificados
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -3619,6 +4044,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `lacuna_em ← IMP-004`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0248"></a>
 ###### [LAC-004] Ausência de evidência de execução do prompt `IMP-008`
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -3629,6 +4055,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 - **Relações de entrada (←):** `lacuna_em ← IMP-008`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0249"></a>
 ###### [LAC-005] Ausência de execução empírica do exemplo didático (`IMP-009`, `IMP-010`, `IMP-011`)
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -3641,6 +4068,7 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
 
 ---
 
+<a id="assunto-ass-0250"></a>
 #### Controle de Progresso e Próxima Etapa
 
 * **Concluído até aqui:**
@@ -3654,18 +4082,31 @@ Vínculos de substituição que apontam para decisões ou artefatos ainda não e
   * **Lote 5** (Etapas 6, 7, 8 e 9 — consolidação integral, verificação de reciprocidade/órfãos, cadeias lógicas e verificação individual com evidências dos 9 Critérios DONE).
 * **Ponto exato de continuação:** extração do **Lote 2** iniciando nos próximos identificadores sequenciais (`NEC-009`, `EVI-005`, `PRB-005`, `DEC-008`, `ARQ-003`, `REQ-001`, `CAC-001`, `IMP-012`, `VAL-001`, `LAC-006`, etc.).
 
+<a id="assunto-ass-0251"></a>
+**Assunto [grafo/extracao]: Solicitação de continuidade da extração**
+
 Posso prosseguir com a extração do **Lote 2**?
 
 ---
 
+<a id="msg-u-0017"></a>
+## MSG-U-0017 — Utilizador — source #33 — responde a MSG-IA-0016 — 2026-12-27T23:38
+
 ## #33 · Utilizador · 12/27/2026, 23:38
+
+<a id="assunto-ass-0252"></a>
+**Assunto [grafo/extracao]: Autorização para extrair o segundo lote**
 
 Sim
 
 ---
 
+<a id="msg-ia-0017"></a>
+## MSG-IA-0017 — IA (Gemini) — source #34 — responde a MSG-U-0017 — 2026-12-27T23:38
+
 ## #34 · Gemini · 12/27/2026, 23:38 · gemini-4-neon
 
+<a id="assunto-ass-0253"></a>
 #### Etapa 5 — Extração e Classificação de Registros: Lote 2 (`CHAT-T09` a `CHAT-T10` + `NB-ARQ`, `NB-BDD2`, `NB-BDD1`)
 
 Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-T10`), quando o confronto com os notebooks 🥒 [[NOTE-002]-Documentação-BDD](https://gemini.google.com/notebook/1b7761ad-3049-4f95-ab4a-51898dd248b5), 📄 [BDD: Descoberta, Regras e Gherkin](https://gemini.google.com/notebook/ca83c18f-5117-48de-9e14-febd3f32356f) e 📋 [## ARQUITETURA AMBIENTE DESENVOLVIMENTO ##](https://gemini.google.com/notebook/e85897e7-0679-4e8a-ad97-e9cc53b1d4a5) invalidou o desenho inicial em WSL local e repositório único, substituindo-o pela Arquitetura Canônica de Duas Fronteiras e pelos artefatos do Cofre B e do Repositório A.
@@ -3674,6 +4115,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 
 ##### 1. Necessidades (`NEC`)
 
+<a id="assunto-ass-0254"></a>
 ###### [NEC-009] Verificar o impacto dos notebooks de BDD no processo em construção
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -3684,6 +4126,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma (nó raiz de demanda do usuário)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0255"></a>
 ###### [NEC-010] Identificar a arquitetura do ambiente de desenvolvimento documentada em `NB-ARQ`
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -3694,6 +4137,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma (nó raiz de demanda do usuário)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0256"></a>
 ###### [NEC-011] Adaptar workflow de GitHub Actions e prompt de agentes à Arquitetura Canônica de Duas Fronteiras
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -3708,6 +4152,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 
 ##### 2. Evidências (`EVI`)
 
+<a id="assunto-ass-0257"></a>
 ###### [EVI-005] Classificação semi-oficial de `Behave` e `Pytest-BDD` para Python na documentação Cucumber
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -3718,6 +4163,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma (fonte documental primária recuperada)
 - **Lacunas / Observações:** Corrobora `PRB-003` e `DEC-003` do Lote 1
 
+<a id="assunto-ass-0258"></a>
 ###### [EVI-006] Modelo ANMS/STFB, tags obrigatórias de rastreabilidade e critérios `CMP-REG-07` em Gherkin
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -3728,6 +4174,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma (fonte documental primária recuperada)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0259"></a>
 ###### [EVI-007] Cabeçalho `status: "NAO_HOMOLOGADO"` nas compilações de `NB-BDD1`
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -3738,6 +4185,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma (metadado documental recuperado)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0260"></a>
 ###### [EVI-008] Limitações físicas do host `Serrmenho` e reprovação empírica de Docker local e WSL2 `Codex-Isolado`
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -3748,6 +4196,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma (evidência histórica consolidada em `NB-ARQ`)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0261"></a>
 ###### [EVI-009] Auditorias adversariais da Fronteira 2, `cepraea-trusted-gate` (ID `5476799`) e bloqueio `GH006`
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -3758,6 +4207,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma (evidência histórica consolidada em `NB-ARQ`)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0262"></a>
 ###### [EVI-010] Cláusula de contenção contra obrigações documentais não homologadas em `NB-ARQ`
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -3768,6 +4218,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma (norma de distinção material recuperada de `NB-ARQ`)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0263"></a>
 ###### [EVI-011] Erros temporários de cota em consultas abertas ao NotebookLM durante `CHAT-T09`
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -3782,6 +4233,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 
 ##### 3. Problemas (`PRB`)
 
+<a id="assunto-ass-0264"></a>
 ###### [PRB-005] Inviabilidade de segurança e memória para executar agentes e testes localmente no host `Serrmenho`
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -3792,6 +4244,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `exposto_por ← EVI-008`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0265"></a>
 ###### [PRB-006] Risco de *status spoofing* e adulteração de oráculos quando o agente acessa testes ou validadores
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -3802,6 +4255,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `exposto_por ← EVI-009`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0266"></a>
 ###### [PRB-007] Risco de consumo descontrolado de cotas de CI/CD em gatilhos automáticos no Repositório A
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -3812,6 +4266,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `exposto_por ← EVI-009`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0267"></a>
 ###### [PRB-008] Conflito potencial de stack entre produto PWA Node.js/TS em `NB-ARQ` e motor BDD em Python (`behave`)
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Interpretação
@@ -3822,6 +4277,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma (conflito identificado no cruzamento entre `EVI-004` e `NB-ARQ`)
 - **Lacunas / Observações:** Ver `LAC-007`
 
+<a id="assunto-ass-0268"></a>
 ###### [PRB-009] Insuficiência de `chmod 444` isolado como fronteira de segurança no Codespaces
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -3832,6 +4288,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `exposto_por ← EVI-008`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0269"></a>
 ###### [PRB-010] Limitação de leitura amostral nos notebooks externos devido a cotas e recuperação semântica
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -3846,6 +4303,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 
 ##### 4. Motivos (`MOT`), Interpretações (`INT`) e Conclusões (`CON`)
 
+<a id="assunto-ass-0270"></a>
 ###### [MOT-003] Isolar o computador físico `Serrmenho` de processos pesados e riscos de execução de agentes
 - **Tipo:** Motivo
 - **Estatuto epistêmico:** Fato documentado
@@ -3856,6 +4314,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0271"></a>
 ###### [MOT-004] Garantir separação estrita de poderes entre escrita de código, custódia de oráculos e emissão do gate
 - **Tipo:** Motivo
 - **Estatuto epistêmico:** Fato documentado
@@ -3866,6 +4325,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0272"></a>
 ###### [MOT-005] Condicionar todo consumo oficial de CI e toda aprovação de merge ao disparo humano e ao `HEAD SHA` exato
 - **Tipo:** Motivo
 - **Estatuto epistêmico:** Fato documentado
@@ -3876,6 +4336,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0273"></a>
 ###### [INT-002] Enquadramento de `NB-BDD1` como material técnico auxiliar não normativo
 - **Tipo:** Interpretação
 - **Estatuto epistêmico:** Interpretação
@@ -3886,6 +4347,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `fundamentado_por ← EVI-007`; `produzido_por ← ACA-009`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0274"></a>
 ###### [INT-003] Implicação técnica do desacoplamento entre `behave` (Python) e eventual código-fonte PWA/TypeScript
 - **Tipo:** Interpretação
 - **Estatuto epistêmico:** Interpretação
@@ -3896,6 +4358,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `fundamentado_por ← PRB-008`; `produzido_por ← ACA-009`
 - **Lacunas / Observações:** Ver `LAC-007`
 
+<a id="assunto-ass-0275"></a>
 ###### [CON-002] Incompatibilidade da arquitetura inicial em WSL/repositório único frente à Arquitetura Canônica de `NB-ARQ`
 - **Tipo:** Conclusão
 - **Estatuto epistêmico:** Inferência (sustentada pelas evidências `EVI-008` e `EVI-009`)
@@ -3910,6 +4373,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 
 ##### 5. Justificativas (`JUS`) e Decisões (`DEC`)
 
+<a id="assunto-ass-0276"></a>
 ###### [JUS-006] Isolamento físico e controle financeiro providos pelo GitHub Codespaces como VM efêmera
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Fato documentado
@@ -3920,6 +4384,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0277"></a>
 ###### [JUS-007] Blindagem criptográfica da Checks API vinculada ao App ID `5476799` e segregação de jobs
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Fato documentado
@@ -3930,6 +4395,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0278"></a>
 ###### [JUS-008] Contenção absoluta de custos e bloqueio de fraude interna via desativação de Actions em A
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Fato documentado
@@ -3940,6 +4406,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0279"></a>
 ###### [JUS-009] Redução da superfície de dependências no script publicador `scripts/publish-check.py`
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Fato documentado
@@ -3950,6 +4417,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0280"></a>
 ###### [DEC-008] Estabelecer GitHub Codespaces como executor isolado da Fronteira 1 e `Serrmenho` como cliente fino
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (decisão canônica consolidada em `NB-ARQ`: `DEC-005`/`DEC-006`)
@@ -3960,6 +4428,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `motivado_por ← PRB-005`; `motivado_por ← MOT-003`; `fundamentado_por ← JUS-006`
 - **Lacunas / Observações:** Fecha o vínculo prospectivo de substituição sobre `DEC-004` do Lote 1
 
+<a id="assunto-ass-0281"></a>
 ###### [DEC-009] Estabelecer segregação em dois repositórios e gate obrigatório via GitHub App `5476799`
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (decisão canônica consolidada em `NB-ARQ`: `DEC-003`)
@@ -3970,6 +4439,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `motivado_por ← PRB-006`; `motivado_por ← PRB-009`; `motivado_por ← MOT-004`; `fundamentado_por ← JUS-007`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0282"></a>
 ###### [DEC-010] Desativar GitHub Actions no Repositório A e restringir validação oficial em B a `workflow_dispatch` manual
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (decisão canônica consolidada em `NB-ARQ`: `DEC-002`/`DEC-006`/`DOC-CICD-GOV-001`)
@@ -3980,6 +4450,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `motivado_por ← PRB-007`; `motivado_por ← MOT-005`; `fundamentado_por ← JUS-008`
 - **Lacunas / Observações:** Substitui a parcela de repositório único com Actions automático de `DEC-001` (Lote 1)
 
+<a id="assunto-ass-0283"></a>
 ###### [DEC-011] Confinar alterações dos agentes de IA a `src/` com *hard stop* e entrega via *Draft PR*
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (decisão canônica consolidada em `NB-ARQ`: `DEC-002`/`DEC-004`)
@@ -3990,6 +4461,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `motivado_por ← PRB-006`; `motivado_por ← MOT-004`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0284"></a>
 ###### [DEC-012] Adotar tags estáveis de rastreabilidade BDD sem importar obrigações documentais não homologadas
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Interpretação (proposta de escopo do assistente em `CHAT-T09`–`CHAT-T10`)
@@ -4000,6 +4472,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `fundamentado_por ← EVI-006`; `fundamentado_por ← EVI-010`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0285"></a>
 ###### [DEC-013] Publicar a Documentação Viva exclusivamente como Artifact privado no Cofre B (descartando GitHub Pages)
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (proposta do assistente aceita pelo usuário em `CHAT-T10`)
@@ -4010,6 +4483,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `motivado_por ← NEC-011`; `fundamentado_por ← CON-001`
 - **Lacunas / Observações:** Fecha o vínculo prospectivo de `CON-001` (Lote 1) e substitui a parcela de GitHub Pages de `DEC-001` (Lote 1)
 
+<a id="assunto-ass-0286"></a>
 ###### [DEC-014] Estruturar o workflow do Cofre B em 2 jobs estanques com conferência dupla de `HEAD SHA` e `publish-check.py` sem dependências externas
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Fato documentado (decisão de design detalhado do assistente sob autorização `NEC-011` e regra `[ID-GATE-07]`)
@@ -4024,6 +4498,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 
 ##### 6. Arquitetura Canônica Identificada (`ARQ`)
 
+<a id="assunto-ass-0287"></a>
 ###### [ARQ-003] Arquitetura Canônica EUD/EUSE em 5 Camadas e 2 Fronteiras Independentes
 - **Tipo:** Arquitetura
 - **Estatuto epistêmico:** Fato documentado
@@ -4038,6 +4513,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 
 ##### 7. Requisitos (`REQ`) e Critérios de Aceitação (`CAC`)
 
+<a id="assunto-ass-0288"></a>
 ###### [REQ-001] Confinamento integral da execução técnica no GitHub Codespaces sob regime de cliente fino
 - **Tipo:** Requisito
 - **Estatuto epistêmico:** Fato documentado
@@ -4048,6 +4524,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `originado_por ← PRB-005`; `determinado_por ← DEC-008`; `implementado_por ← IMP-016`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0289"></a>
 ###### [REQ-002] Custódia isolada de oráculos BDD, scripts validadores e chave privada `CEPRAEA_GATE_PEM` no Repositório B
 - **Tipo:** Requisito
 - **Estatuto epistêmico:** Fato documentado
@@ -4058,6 +4535,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `originado_por ← PRB-006`; `determinado_por ← DEC-009`; `implementado_por ← IMP-012`; `implementado_por ← IMP-013`; `implementado_por ← IMP-014`; `implementado_por ← IMP-015`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0290"></a>
 ###### [REQ-003] Execução manual independente em runner do Cofre B com acoplamento ao `HEAD SHA` e segregação de segredo
 - **Tipo:** Requisito
 - **Estatuto epistêmico:** Fato documentado
@@ -4068,6 +4546,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `originado_por ← PRB-007`; `determinado_por ← DEC-010`; `implementado_por ← IMP-012`; `implementado_por ← IMP-013`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0291"></a>
 ###### [REQ-004] Rastreabilidade por tags estáveis e verificabilidade estruturada nos cenários BDD
 - **Tipo:** Requisito
 - **Estatuto epistêmico:** Fato documentado
@@ -4078,6 +4557,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `fundamentado_por ← EVI-006`; `determinado_por ← DEC-012`; `implementado_por ← IMP-014`; `implementado_por ← IMP-016`
 - **Lacunas / Observações:** Ver `LAC-009`
 
+<a id="assunto-ass-0292"></a>
 ###### [CAC-001] Comprovação física de ausência de processos de agentes no host `Serrmenho` e de montagens `drvfs` no Codespaces
 - **Tipo:** Critério de aceitação
 - **Estatuto epistêmico:** Fato documentado
@@ -4088,6 +4568,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `especificado_por ← REQ-001`; `verificado_por ← VER-004`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0293"></a>
 ###### [CAC-002] Bloqueio efetivo de Actions em A e exclusividade do App ID `5476799` na branch `main`
 - **Tipo:** Critério de aceitação
 - **Estatuto epistêmico:** Fato documentado
@@ -4098,6 +4579,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `especificado_por ← REQ-002`; `especificado_por ← REQ-003`; `verificado_por ← VER-003`; `verificado_por ← VER-004`
 - **Lacunas / Observações:** Comprovado historicamente para a fundação da Fronteira 2 (`VER-003`), pendente de revalidação integrada após implantação dos novos workflows (`VER-004`)
 
+<a id="assunto-ass-0294"></a>
 ###### [CAC-003] Comportamento *fail-closed* do `validador-cepraea.yml` preservando Artifact privado em falha
 - **Tipo:** Critério de aceitação
 - **Estatuto epistêmico:** Fato documentado
@@ -4112,6 +4594,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 
 ##### 8. Ações Executadas (`ACA`)
 
+<a id="assunto-ass-0295"></a>
 ###### [ACA-009] Auditar notebooks `NB-BDD2`, `NB-BDD1` e `NB-ARQ` e consolidar impactos sobre o processo BDD
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -4122,6 +4605,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `originado_por ← NEC-009`; `originado_por ← NEC-010`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0296"></a>
 ###### [ACA-010] Produzir artefatos do Cofre B e prompt confinado para o Repositório A aderentes à Arquitetura Canônica
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -4136,6 +4620,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 
 ##### 9. Implementações / Artefatos Produzidos (`IMP`)
 
+<a id="assunto-ass-0297"></a>
 ###### [IMP-012] Workflow `.github/workflows/validador-cepraea.yml` do Repositório B (`cepraea-governance`)
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -4146,6 +4631,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `determinado_por ← DEC-002`; `determinado_por ← DEC-007`; `determinado_por ← DEC-009`; `determinado_por ← DEC-010`; `determinado_por ← DEC-013`; `determinado_por ← DEC-014`; `especificado_por ← ARQ-003`; `especificado_por ← REQ-002`; `especificado_por ← REQ-003`; `produzido_por ← ACA-010`; `condiciona ← IMP-017`; `verificado_por ← VER-004`
 - **Lacunas / Observações:** Fecha o vínculo prospectivo de substituição sobre `IMP-006` (Lote 1); ver `LAC-008` e `LAC-009`
 
+<a id="assunto-ass-0298"></a>
 ###### [IMP-013] Script `scripts/publish-check.py` (emissor do Check Run `eud-gate/verified` no Cofre B)
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (código proposto em texto no chat)
@@ -4156,6 +4642,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `determinado_por ← DEC-009`; `determinado_por ← DEC-014`; `especificado_por ← ARQ-003`; `especificado_por ← REQ-002`; `especificado_por ← REQ-003`; `produzido_por ← ACA-010`; `condiciona ← IMP-012`; `condiciona ← IMP-017`; `verificado_por ← VER-004`
 - **Lacunas / Observações:** Ver `LAC-008`
 
+<a id="assunto-ass-0299"></a>
 ###### [IMP-014] Arquivo `behave.ini` configurado para os oráculos oficiais do Cofre B
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -4166,6 +4653,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `determinado_por ← DEC-013`; `especificado_por ← REQ-002`; `especificado_por ← REQ-004`; `produzido_por ← ACA-010`; `condiciona ← IMP-012`; `verificado_por ← VER-004`
 - **Lacunas / Observações:** Ver `LAC-008`
 
+<a id="assunto-ass-0300"></a>
 ###### [IMP-015] Arquivo `requirements.txt` mínimo do validador no Cofre B
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -4176,6 +4664,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `especificado_por ← REQ-002`; `produzido_por ← ACA-010`; `condiciona ← IMP-012`; `verificado_por ← VER-004`
 - **Lacunas / Observações:** Não fixa versões exatas (`==`), o que pode impactar reprodutibilidade estrita no CI; ver `LAC-008`
 
+<a id="assunto-ass-0301"></a>
 ###### [IMP-016] Prompt operacional confinado para Claude Code / Codex no Repositório A via Codespaces
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -4186,6 +4675,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `determinado_por ← DEC-008`; `determinado_por ← DEC-011`; `determinado_por ← DEC-012`; `especificado_por ← ARQ-003`; `especificado_por ← REQ-001`; `especificado_por ← REQ-004`; `produzido_por ← ACA-010`; `verificado_por ← VER-004`
 - **Lacunas / Observações:** Fecha o vínculo prospectivo de substituição sobre `IMP-008` (Lote 1); ver `LAC-008` e `LAC-009`
 
+<a id="assunto-ass-0302"></a>
 ###### [IMP-017] Checklist de conferência de Secrets, travas do Repositório A e disparo manual no Cofre B
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (guia operacional proposto em texto no chat)
@@ -4200,6 +4690,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 
 ##### 10. Verificações (`VER`) e Validações (`VAL`)
 
+<a id="assunto-ass-0303"></a>
 ###### [VER-003] Verificações históricas documentadas em `NB-ARQ` sobre as travas da Fronteira 2 e falha do WSL2
 - **Tipo:** Verificação
 - **Estatuto epistêmico:** Fato documentado (evidência trazida de `NB-ARQ`, não reexecutada nesta sessão)
@@ -4210,6 +4701,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `fundamentado_por ← EVI-008`; `fundamentado_por ← EVI-009`
 - **Lacunas / Observações:** Comprova as travas fundacionais anteriores, mas não verifica os novos artefatos `IMP-012`–`IMP-017` criados em `CHAT-T10`
 
+<a id="assunto-ass-0304"></a>
 ###### [VER-004] Verificação empírica pendente dos artefatos do Cofre B e do Codespaces (`IMP-012`–`IMP-017`)
 - **Tipo:** Verificação
 - **Estatuto epistêmico:** Fato documentado (ausência de execução constatada nesta sessão)
@@ -4220,6 +4712,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** Nenhuma (estado de verificação pendente)
 - **Lacunas / Observações:** Ver `LAC-008`
 
+<a id="assunto-ass-0305"></a>
 ###### [VAL-001] Validação pelo usuário do redirecionamento para a Arquitetura Canônica de Duas Fronteiras
 - **Tipo:** Validação
 - **Estatuto epistêmico:** Fato documentado
@@ -4234,6 +4727,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 
 ##### 11. Lacunas Documentais do Lote 2 (`LAC`)
 
+<a id="assunto-ass-0306"></a>
 ###### [LAC-006] Cobertura apenas amostral dos notebooks externos `NB-ARQ`, `NB-BDD2` e `NB-BDD1`
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -4244,6 +4738,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `lacuna_em ← PRB-010`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0307"></a>
 ###### [LAC-007] Falta de decisão formal sobre o stack de `src/` (Python vs. PWA TypeScript) face ao executor `behave`
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -4254,6 +4749,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `lacuna_em ← PRB-008`; `lacuna_em ← INT-003`
 - **Lacunas / Observações:** Afeta diretamente a linha `PYTHONPATH="$PWD/candidate_a:$PWD" python -m behave` de `IMP-012`
 
+<a id="assunto-ass-0308"></a>
 ###### [LAC-008] Ausência de implantação real, confirmação de Secrets e execução empírica dos artefatos de `CHAT-T10`
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -4264,6 +4760,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 - **Relações de entrada (←):** `lacuna_em ← IMP-012`; `lacuna_em ← IMP-013`; `lacuna_em ← IMP-014`; `lacuna_em ← IMP-015`; `lacuna_em ← IMP-016`; `lacuna_em ← IMP-017`; `lacuna_em ← VER-004`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0309"></a>
 ###### [LAC-009] Ausência física de `REGRAS_DOMINIO.md` e dos arquivos `.feature` / `steps` reais do domínio CEPRAEA
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -4276,6 +4773,7 @@ Este lote cobre a **inflexão arquitetural** da interação (`CHAT-T09` e `CHAT-
 
 ---
 
+<a id="assunto-ass-0310"></a>
 ##### Fechamento de Vínculos Prospectivos com o Lote 1
 
 Todos os vínculos prospectivos deixados em aberto no Lote 1 foram pareados reciprocamente neste lote (a tabela mestre da Etapa 6/8 refletirá ambos os lados consolidados):
@@ -4297,6 +4795,7 @@ Todos os vínculos prospectivos deixados em aberto no Lote 1 foram pareados reci
 
 ---
 
+<a id="assunto-ass-0311"></a>
 #### Controle de Progresso e Próxima Etapa
 
 * **Concluído até aqui:**
@@ -4309,12 +4808,19 @@ Todos os vínculos prospectivos deixados em aberto no Lote 1 foram pareados reci
   * **Lote 5** (Etapas 6, 7, 8 e 9 — consolidação integral, auditoria de reciprocidade/órfãos, cadeias lógicas e verificação individual com evidência dos 9 Critérios DONE).
 * **Ponto exato de continuação:** extração do **Lote 3** iniciando em `NEC-012`, `EVI-012`, `PRB-011`, `MOT-006`, `INT-004`, `CON-003`, `JUS-010`, `DEC-015`, `ARQ-004`, `REQ-005`, `CAC-004`, `ACA-011`, `IMP-018`, `VER-005`, `VAL-002`, `LAC-010`.
 
+<a id="assunto-ass-0312"></a>
+**Assunto [grafo/extracao]: Solicitação de autorização para o terceiro lote**
+
 Posso prosseguir com a extração do **Lote 3**?
 
 ---
 
+<a id="msg-ia-0018"></a>
+## MSG-IA-0018 — IA (Gemini) — source #35 — responde a MSG-U-0015 — 2026-12-27T23:49
+
 ## #35 · Gemini · 12/27/2026, 23:49 · gemini-4-neon
 
+<a id="assunto-ass-0313"></a>
 #### Etapa 5 — Extração e Classificação de Registros: Lote 3 (`CHAT-T11` a `CHAT-T12` + `NB-AUTODEV` e `NB-CUCUMBER / Texto colado`)
 
 Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a incorporação dos dados técnicos sobre ferramentas, consumo de tokens, estrutura documental e travas determinísticas de Codex e Claude Code em [## Cucumber](https://notebook.google.com/notebook/81928f5c-36a6-4dd1-b5a6-49ed07a8a0fa) (`NB-CUCUMBER / Texto colado`) e a construção da **Matriz de Reconciliação Prática** (`CHAT-T12`). Nenhum registro de `VAL` foi criado neste lote porque a autorização explícita do usuário para gerar os arquivos reconciliados ocorre em `CHAT-T13` (Lote 4).
@@ -4323,6 +4829,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ##### 1. Necessidades (`NEC`)
 
+<a id="assunto-ass-0314"></a>
 ###### [NEC-012] Mapear arquitetura do ambiente, fluxos individuais e impactos consolidados dos 5 notebooks
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -4333,6 +4840,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** Nenhuma (nó raiz de demanda do usuário)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0315"></a>
 ###### [NEC-013] Fundamentar a Matriz de Reconciliação Prática no funcionamento real de Codex e Claude Code, estrutura de arquivos e travas do ambiente
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -4347,6 +4855,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ##### 2. Evidências (`EVI`)
 
+<a id="assunto-ass-0316"></a>
 ###### [EVI-012] Estrutura do framework `full-auto-dev` (12 agentes, 8 fases, portões `R1`–`R6`, STFB e `git worktree`) em `NB-AUTODEV`
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -4357,6 +4866,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** Nenhuma (evidência documental recuperada de `NB-AUTODEV`)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0317"></a>
 ###### [EVI-013] Ausência de trechos recuperados para `## Cucumber_2` (e para `## Cucumber` durante `CHAT-T11`)
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -4367,6 +4877,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** Nenhuma (observação de disponibilidade de contexto)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0318"></a>
 ###### [EVI-014] Inventário de ferramentas, descoberta de conhecimento e tetos nativos de Codex e Claude Code no VS Code
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -4377,6 +4888,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** Nenhuma (evidência documental consolidada em `NB-CUCUMBER`)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0319"></a>
 ###### [EVI-015] Anatomia quantitativa ilustrativa do consumo de tokens e sobrecarga MCP no Claude Code
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado (cifras ilustrativas da documentação oficial da Anthropic e Issue #21705)
@@ -4387,6 +4899,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** Nenhuma (dados quantitativos registrados em `NB-CUCUMBER`)
 - **Lacunas / Observações:** Não constitui benchmark empírico independente no repositório real do usuário (ver `EVI-016` e `LAC-011`)
 
+<a id="assunto-ass-0320"></a>
 ###### [EVI-016] Três ressalvas metodológicas sobre validação direta local, hipóteses A34–A36 e padrões de referência
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -4397,6 +4910,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** Nenhuma (ressalva metodológica primária de `NB-CUCUMBER`)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0321"></a>
 ###### [EVI-017] Natureza probabilística de `AGENTS.md`/`CLAUDE.md` e brechas em `Bash(...)` e `prefix_rule`
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -4411,6 +4925,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ##### 3. Problemas (`PRB`)
 
+<a id="assunto-ass-0322"></a>
 ###### [PRB-011] Contradição direta entre a autonomia em repositório único do `full-auto-dev` e a Fronteira 2 de `NB-ARQ`
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -4421,6 +4936,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `exposto_por ← EVI-012`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0323"></a>
 ###### [PRB-012] Sobrecarga operacional, de memória e de tokens imposta por 12 agentes permanentes, `git worktree` paralelo, blocos XML e `ANGS`/GraphDB
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Interpretação (fundamentada em `EVI-012` e nos limites de hardware/contexto)
@@ -4431,6 +4947,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `exposto_por ← EVI-012`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0324"></a>
 ###### [PRB-013] Indisponibilidade de conteúdo do notebook `## Cucumber_2` durante a auditoria dos 5 notebooks
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -4441,6 +4958,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `exposto_por ← EVI-013`
 - **Lacunas / Observações:** Ver `LAC-010`
 
+<a id="assunto-ass-0325"></a>
 ###### [PRB-014] Degradação de contexto e desperdício de tokens por empilhamento no boot, leitura integral especulativa e MCP ocioso
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -4451,6 +4969,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `exposto_por ← EVI-014`; `exposto_por ← EVI-015`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0326"></a>
 ###### [PRB-015] Brechas de contenção determinística no workspace (regras textuais, `Bash(...)` via subshell e `prefix_rule` sem `decision`)
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -4461,6 +4980,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `exposto_por ← EVI-014`; `exposto_por ← EVI-017`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0327"></a>
 ###### [PRB-016] Falta de validação empírica local das ferramentas ativas e das hipóteses de ganho do Contexto Frugal
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -4475,6 +4995,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ##### 4. Motivos (`MOT`), Interpretações (`INT`) e Conclusões (`CON`)
 
+<a id="assunto-ass-0328"></a>
 ###### [MOT-006] Substituir critério subjetivo de complexidade por restrições técnicas mensuráveis dos agentes na reconciliação
 - **Tipo:** Motivo
 - **Estatuto epistêmico:** Fato documentado
@@ -4485,6 +5006,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0329"></a>
 ###### [MOT-007] Manter fonte única de diretrizes interoperável entre Codex e Claude Code sem duplicação
 - **Tipo:** Motivo
 - **Estatuto epistêmico:** Fato documentado
@@ -4495,6 +5017,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0330"></a>
 ###### [MOT-008] Elevar a proteção de arquivos no Codespaces para erro de kernel (`EROFS`) e pré-gate anti-fraude local
 - **Tipo:** Motivo
 - **Estatuto epistêmico:** Fato documentado
@@ -4505,6 +5028,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0331"></a>
 ###### [INT-004] Posição subordinada do `full-auto-dev` frente à Arquitetura Canônica de `NB-ARQ`
 - **Tipo:** Interpretação
 - **Estatuto epistêmico:** Interpretação
@@ -4515,6 +5039,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `fundamentado_por ← EVI-012`; `produzido_por ← ACA-011`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0332"></a>
 ###### [INT-005] Convergência entre Arquitetura Testável (`NB-BDD1`) e Clean Architecture (`NB-AUTODEV`) para viabilizar `behave` rápido
 - **Tipo:** Interpretação
 - **Estatuto epistêmico:** Interpretação
@@ -4525,6 +5050,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `produzido_por ← ACA-011`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0333"></a>
 ###### [CON-003] Síntese dos impactos combinados das arquiteturas sobre ações atômicas, `behave` e ciclo BDD/IA
 - **Tipo:** Conclusão
 - **Estatuto epistêmico:** Inferência (sustentada pelas fontes de `NB-ARQ`, `NB-AUTODEV`, `NB-BDD1` e `NB-BDD2`)
@@ -4535,6 +5061,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `fundamentado_por ← PRB-011`; `fundamentado_por ← PRB-012`; `fundamentado_por ← INT-004`; `fundamentado_por ← INT-005`; `produzido_por ← ACA-011`; `condiciona ← IMP-020`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0334"></a>
 ###### [CON-004] Indispensabilidade de 4 camadas concêntricas determinísticas somadas a N0/N1/N2 para Contexto Frugal confiável
 - **Tipo:** Conclusão
 - **Estatuto epistêmico:** Inferência (sustentada por `EVI-014`, `EVI-015` e `EVI-017`)
@@ -4549,6 +5076,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ##### 5. Justificativas (`JUS`) e Decisões (`DEC`)
 
+<a id="assunto-ass-0335"></a>
 ###### [JUS-010] Orçamento rígido N0/N1/N2 ataca os dois maiores vetores de desperdício de tokens e preserva cache de prompt
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Fato documentado
@@ -4559,6 +5087,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `fundamentado_por ← EVI-015`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0336"></a>
 ###### [JUS-011] Consolidar 12 agentes em 1 executor + 1 explorador somente leitura + 3 skills N2 evita multiplicação de bootstrap
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Inferência (derivada de `EVI-015` e dos limites do modelo EUD)
@@ -4569,6 +5098,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `fundamentado_por ← EVI-015`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0337"></a>
 ###### [JUS-012] Substituir agentes auditores e `chmod 444` por scripts determinísticos, montagem `:ro` e `Stop` hook elimina fraude narrativa
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Fato documentado
@@ -4579,6 +5109,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `fundamentado_por ← EVI-017`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0338"></a>
 ###### [DEC-015] Reconciliar especificação e documentação: incorporar STFB, EARS (N2), Gherkin no Cofre B, frontmatter YAML e RAT; descartar `ANGS`/GraphDB e Common Block XML
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Interpretação (proposta de reconciliação formulada pelo assistente em `CHAT-T12`)
@@ -4589,6 +5120,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `motivado_por ← NEC-013`; `motivado_por ← PRB-011`; `motivado_por ← PRB-012`; `motivado_por ← MOT-006`; `fundamentado_por ← INT-004`; `fundamentado_por ← JUS-010`
 - **Lacunas / Observações:** Ver `LAC-012`
 
+<a id="assunto-ass-0339"></a>
 ###### [DEC-016] Reconciliar os 12 agentes do `full-auto-dev` para 1 executor principal, 1 explorador somente leitura, 3 skills N2 e validadores determinísticos
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Interpretação (proposta de reconciliação formulada pelo assistente em `CHAT-T12`)
@@ -4599,6 +5131,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `motivado_por ← NEC-013`; `motivado_por ← PRB-011`; `motivado_por ← PRB-012`; `motivado_por ← MOT-006`; `fundamentado_por ← JUS-011`; `fundamentado_por ← JUS-012`
 - **Lacunas / Observações:** Ver `LAC-012`
 
+<a id="assunto-ass-0340"></a>
 ###### [DEC-017] Reconciliar fases, portões e Git Flow para ciclo enxuto de 6 passos EUD/EUSE, `main ← feature/*` e MCP mínimo
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Interpretação (proposta de reconciliação formulada pelo assistente em `CHAT-T12`)
@@ -4609,6 +5142,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `motivado_por ← NEC-013`; `motivado_por ← PRB-012`; `motivado_por ← MOT-006`; `fundamentado_por ← JUS-012`
 - **Lacunas / Observações:** Ver `LAC-012`
 
+<a id="assunto-ass-0341"></a>
 ###### [DEC-018] Adotar fonte única `AGENTS.md` (N0 ≤ 150 linhas), camadas N1/N2 sob demanda e protocolo de leitura E0–E3
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Interpretação (proposta de engenharia formulada pelo assistente em `CHAT-T12` com base em `NB-CUCUMBER`)
@@ -4619,6 +5153,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `motivado_por ← NEC-013`; `motivado_por ← PRB-014`; `motivado_por ← MOT-006`; `motivado_por ← MOT-007`; `fundamentado_por ← CON-004`; `fundamentado_por ← JUS-010`
 - **Lacunas / Observações:** Ver `LAC-012`
 
+<a id="assunto-ass-0342"></a>
 ###### [DEC-019] Impor 4 camadas concêntricas de travas determinísticas no Repositório A (montagens `:ro`, `deny`+`sandbox`, `decision = "prompt"` e hook `Stop`)
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Interpretação (proposta de endurecimento formulada pelo assistente em `CHAT-T12` com base em `NB-CUCUMBER`)
@@ -4633,6 +5168,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ##### 6. Arquitetura Reconciliada (`ARQ`)
 
+<a id="assunto-ass-0343"></a>
 ###### [ARQ-004] Arquitetura Reconciliada Final (Duas Fronteiras EUD/EUSE + Contexto Frugal N0/N1/N2 + Travas VFS `:ro` e Pré-Gate `Stop`)
 - **Tipo:** Arquitetura
 - **Estatuto epistêmico:** Interpretação (síntese arquitetural proposta pelo assistente integrando `NB-ARQ`, `NB-AUTODEV`, `NB-BDD` e `NB-CUCUMBER`)
@@ -4647,6 +5183,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ##### 7. Requisitos (`REQ`) e Critérios de Aceitação (`CAC`)
 
+<a id="assunto-ass-0344"></a>
 ###### [REQ-005] Execução sob protocolo de leitura em 4 etapas (E0–E3) e descoberta por metadados
 - **Tipo:** Requisito
 - **Estatuto epistêmico:** Fato documentado (derivado de `A32–A38` em `NB-CUCUMBER` e adotado em `CHAT-T12`)
@@ -4657,6 +5194,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `originado_por ← PRB-014`; `fundamentado_por ← EVI-014`; `determinado_por ← DEC-018`; `implementado_por ← IMP-021`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0345"></a>
 ###### [REQ-006] Estrutura documental progressiva N0/N1/N2 com orçamentos rígidos, anti-duplicação e IDs bidirecionais
 - **Tipo:** Requisito
 - **Estatuto epistêmico:** Fato documentado (derivado de `A24.01–A24.18` em `NB-CUCUMBER` e adotado em `CHAT-T12`)
@@ -4667,6 +5205,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `originado_por ← PRB-014`; `fundamentado_por ← EVI-014`; `determinado_por ← DEC-015`; `determinado_por ← DEC-018`; `implementado_por ← IMP-021`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0346"></a>
 ###### [REQ-007] Bloqueios determinísticos concêntricos sobre as 13 fronteiras invioláveis (`A31.01–A31.13`)
 - **Tipo:** Requisito
 - **Estatuto epistêmico:** Fato documentado (derivado de `A25–A31.13` em `NB-CUCUMBER` e adotado em `CHAT-T12`)
@@ -4677,6 +5216,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `originado_por ← PRB-015`; `fundamentado_por ← EVI-014`; `fundamentado_por ← EVI-017`; `determinado_por ← DEC-019`; `implementado_por ← IMP-021`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0347"></a>
 ###### [CAC-004] Confirmação empírica de 100% das ferramentas ativas e redução de tokens sem perda de acurácia (`A18–A19`, `A39–A40`)
 - **Tipo:** Critério de aceitação
 - **Estatuto epistêmico:** Fato documentado
@@ -4687,6 +5227,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `especificado_por ← REQ-005`; `verificado_por ← VER-005`
 - **Lacunas / Observações:** Ver `LAC-011`
 
+<a id="assunto-ass-0348"></a>
 ###### [CAC-005] Aprovação automatizada pelos scripts de orçamento, anti-duplicação e rastreabilidade documental
 - **Tipo:** Critério de aceitação
 - **Estatuto epistêmico:** Fato documentado
@@ -4697,6 +5238,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `especificado_por ← REQ-006`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0349"></a>
 ###### [CAC-006] Efetividade verificada de `EROFS` (`:ro`), `execpolicy` (`decision = "prompt"`) e bloqueio `exit 2` no pré-gate `Stop`
 - **Tipo:** Critério de aceitação
 - **Estatuto epistêmico:** Fato documentado
@@ -4711,6 +5253,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ##### 8. Ações Executadas (`ACA`)
 
+<a id="assunto-ass-0350"></a>
 ###### [ACA-011] Consolidar arquitetura do ambiente, fluxos atômicos, 8 diagramas individuais e análise de impacto
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -4721,6 +5264,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `originado_por ← NEC-012`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0351"></a>
 ###### [ACA-012] Consultar `NB-CUCUMBER / Texto colado` e `NB-AUTODEV` e elaborar a Matriz de Reconciliação Prática
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -4735,6 +5279,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ##### 9. Implementações / Artefatos Produzidos (`IMP`)
 
+<a id="assunto-ass-0352"></a>
 ###### [IMP-018] Diagrama Mermaid da arquitetura completa do ambiente de desenvolvimento
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado
@@ -4745,6 +5290,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `produzido_por ← ACA-011`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0353"></a>
 ###### [IMP-019] Conjunto de 8 diagramas Mermaid individuais dos fluxos documentados nos notebooks
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado
@@ -4755,6 +5301,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `produzido_por ← ACA-011`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0354"></a>
 ###### [IMP-020] Análise estruturada de impacto das arquiteturas sobre ações atômicas, `behave` e fluxo BDD/IA
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado
@@ -4765,6 +5312,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `produzido_por ← ACA-011`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0355"></a>
 ###### [IMP-021] Matriz de Reconciliação Prática (`## AUTODEV` → `## ARQUITETURA` + Contexto Frugal) e estrutura-alvo de diretórios
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato analítico e normativo proposto em texto no chat)
@@ -4779,6 +5327,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ##### 10. Verificações (`VER`)
 
+<a id="assunto-ass-0356"></a>
 ###### [VER-005] Protocolos pendentes de validação de ferramentas no VS Code (`A18–A19`) e experimento A/B pareado (`A39–A40`)
 - **Tipo:** Verificação
 - **Estatuto epistêmico:** Fato documentado (protocolos definidos na fonte, não executados)
@@ -4793,6 +5342,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ##### 11. Lacunas Documentais do Lote 3 (`LAC`)
 
+<a id="assunto-ass-0357"></a>
 ###### [LAC-010] Conteúdo inacessível do notebook `## Cucumber_2`
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -4803,6 +5353,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `lacuna_em ← PRB-013`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0358"></a>
 ###### [LAC-011] Ausência de execução empírica dos protocolos `A18–A19` e `A39–A40` e indisponibilidade visual de *Print 1* e *Print 2*
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -4813,6 +5364,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 - **Relações de entrada (←):** `lacuna_em ← PRB-016`; `lacuna_em ← CAC-004`; `lacuna_em ← VER-005`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0359"></a>
 ###### [LAC-012] Decisões da Matriz de Reconciliação (`DEC-015`–`DEC-019`) sem registro canônico homologado no Cofre B
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -4825,6 +5377,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ---
 
+<a id="assunto-ass-0360"></a>
 ##### Fechamento de Vínculos Cruzados com o Lote 2
 
 | Registro do Lote 2 | Novo Vínculo Pareado com o Lote 3 | Par Recíproco Registrado no Lote 3 |
@@ -4834,6 +5387,7 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
 
 ---
 
+<a id="assunto-ass-0361"></a>
 #### Controle de Progresso e Próxima Etapa
 
 * **Concluído até aqui:**
@@ -4847,18 +5401,31 @@ Este lote cobre a consolidação arquitetural dos notebooks (`CHAT-T11`), a inco
   * **Lote 5** (Etapas 6, 7, 8 e 9): matriz consolidada de rastreabilidade bidirecional (montante ↔ jusante), diagramas das cadeias lógicas não lineares, auditoria formal de integridade/reciprocidade/órfãos, catálogo consolidado de lacunas e verificação individual com evidência de cada um dos 9 Critérios de Conclusão (DONE).
 * **Ponto exato de continuação:** extração do **Lote 4** iniciando em `NEC-014`, `EVI-018`, `PRB-017`, `MOT-009`, `JUS-013`, `DEC-020`, `ACA-013`, `IMP-022`, `VER-006`, `VAL-002`, `LAC-013`.
 
+<a id="assunto-ass-0362"></a>
+**Assunto [grafo/extracao]: Solicitação para extrair os arquivos do produto**
+
 Posso prosseguir com a extração do **Lote 4**?
 
 ---
 
+<a id="msg-u-0018"></a>
+## MSG-U-0018 — Utilizador — source #36 — responde a MSG-IA-0018 — 2026-12-28T00:05
+
 ## #36 · Utilizador · 12/28/2026, 00:05
+
+<a id="assunto-ass-0363"></a>
+**Assunto [grafo/extracao]: Autorização do lote do produto**
 
 prosseguir com a extração do Lote 4
 
 ---
 
+<a id="msg-ia-0019"></a>
+## MSG-IA-0019 — IA (Gemini) — source #37 — responde a MSG-U-0018 — 2026-12-28T00:05
+
 ## #37 · Gemini · 12/28/2026, 00:05 · gemini-4-neon
 
+<a id="assunto-ass-0364"></a>
 #### Etapa 5 — Extração e Classificação de Registros: Lote 4 (`CHAT-T13` a `CHAT-T14`)
 
 Este lote cobre a materialização dos artefatos reconciliados do **Repositório A (`cepraea-beach-pro`)** para operação no **GitHub Codespaces** (`CHAT-T13` e `CHAT-T14`), integrando as travas da Fronteira 1 e da Fronteira 2 aos padrões de Contexto Frugal de Codex e Claude Code documentados em [## Cucumber](https://notebook.google.com/notebook/81928f5c-36a6-4dd1-b5a6-49ed07a8a0fa). Não foram criados novos registros de `ARQ`, `REQ` ou `CAC`, pois este lote concretiza diretamente `ARQ-004`, `REQ-001`, `REQ-005`–`REQ-007`, `CAC-001`, `CAC-005` e `CAC-006` definidos nos Lotes 2 e 3.
@@ -4867,6 +5434,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 
 ##### 1. Necessidades (`NEC`)
 
+<a id="assunto-ass-0365"></a>
 ###### [NEC-014] Gerar os arquivos mínimos prontos do Repositório A aderentes à Matriz de Reconciliação Prática
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -4877,6 +5445,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `validado_por ← VAL-002`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0366"></a>
 ###### [NEC-015] Gerar a regra N1 de fronteira de testes e o script determinístico de rastreabilidade documental
 - **Tipo:** Necessidade
 - **Estatuto epistêmico:** Fato documentado
@@ -4891,6 +5460,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 
 ##### 2. Evidências (`EVI`)
 
+<a id="assunto-ass-0367"></a>
 ###### [EVI-018] Templates e scripts de referência no Apêndice B de `NB-CUCUMBER / Texto colado`
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -4901,6 +5471,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** Nenhuma (fonte documental primária recuperada)
 - **Lacunas / Observações:** Os scripts `check-token-budget.py` e `check-duplication.py` constam do Apêndice B, mas não foram salvos no repositório real durante a sessão
 
+<a id="assunto-ass-0368"></a>
 ###### [EVI-019] Limitações documentadas de Codex e Claude Code dentro de Dev Containers
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -4911,6 +5482,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** Nenhuma (evidência documental técnica registrada em `NB-CUCUMBER`)
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0369"></a>
 ###### [EVI-020] Convenção de ciclo de vida, formatação LF, *frontmatter* YAML e IDs bidirecionais (`A24.01–A24.15`)
 - **Tipo:** Evidência
 - **Estatuto epistêmico:** Fato documentado
@@ -4925,6 +5497,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 
 ##### 3. Problemas (`PRB`)
 
+<a id="assunto-ass-0370"></a>
 ###### [PRB-017] Risco de falha no provisionamento do Codespaces por ausência prévia de caminhos montados `:ro` ou da Secret `GOVERNANCE_READ_TOKEN`
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -4935,6 +5508,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `exposto_por ← ACA-013`
 - **Lacunas / Observações:** Ver `LAC-014`
 
+<a id="assunto-ass-0371"></a>
 ###### [PRB-018] Contradição operacional latente entre a trava estrita `^src/` em `gates/stop-verify.sh` e o escopo `tests/unit/**` para *microtests* locais
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado (contradição interna observada entre os artefatos `IMP-027` e `IMP-022`/`IMP-024`/`IMP-030`)
@@ -4945,6 +5519,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `exposto_por ← ACA-014`
 - **Lacunas / Observações:** Ver `LAC-015`
 
+<a id="assunto-ass-0372"></a>
 ###### [PRB-019] Comportamento não testado do sandbox `bubblewrap` e da extensão Codex dentro do container do GitHub Codespaces
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -4955,6 +5530,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `exposto_por ← EVI-019`
 - **Lacunas / Observações:** Ver `LAC-016`
 
+<a id="assunto-ass-0373"></a>
 ###### [PRB-020] Referências em `AGENTS.md` para arquivos N1/N2 ainda inexistentes nesta sessão
 - **Tipo:** Problema
 - **Estatuto epistêmico:** Fato documentado
@@ -4969,6 +5545,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 
 ##### 4. Motivos (`MOT`), Interpretações (`INT`) e Conclusões (`CON`)
 
+<a id="assunto-ass-0374"></a>
 ###### [MOT-009] Eliminar duplicação de diretrizes raiz e custo redundante de boot entre Codex e Claude Code
 - **Tipo:** Motivo
 - **Estatuto epistêmico:** Fato documentado
@@ -4979,6 +5556,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0375"></a>
 ###### [MOT-010] Bloquear criação de arquivos *untracked* fora de `src/` e supressões artificiais de lint ou teste
 - **Tipo:** Motivo
 - **Estatuto epistêmico:** Fato documentado
@@ -4989,6 +5567,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0376"></a>
 ###### [MOT-011] Garantir compatibilidade de fim de linha (`\r\n`/`\n`) e exclusão de caches na auditoria de rastreabilidade
 - **Tipo:** Motivo
 - **Estatuto epistêmico:** Fato documentado
@@ -4999,6 +5578,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0377"></a>
 ###### [INT-006] Suficiência de `AGENTS.md` isolado na raiz como ponte nativa para Claude Code e Codex
 - **Tipo:** Interpretação
 - **Estatuto epistêmico:** Interpretação
@@ -5009,6 +5589,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `produzido_por ← ACA-013`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0378"></a>
 ###### [CON-005] Fechamento conceitual da suíte de três scripts determinísticos em `scripts/docs/`
 - **Tipo:** Conclusão
 - **Estatuto epistêmico:** Fato documentado (combinação de `IMP-031` com os dois scripts já constantes em `EVI-018`)
@@ -5023,6 +5604,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 
 ##### 5. Justificativas (`JUS`) e Decisões (`DEC`)
 
+<a id="assunto-ass-0379"></a>
 ###### [JUS-013] Imagem base `devcontainers/python:3.12` com feature `node:22` para suporte simultâneo a Python e ferramentas Node/Codex
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Interpretação (escolha técnica do assistente em `CHAT-T13`)
@@ -5033,6 +5615,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0380"></a>
 ###### [JUS-014] Uso de *frontmatter* `paths:` em `.claude/rules/testing-boundary.md` para custo zero de boot
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Fato documentado
@@ -5043,6 +5626,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0381"></a>
 ###### [JUS-015] Adesão à proteção da `main` exigindo ingresso da infraestrutura base exclusivamente via PR validado no Cofre B
 - **Tipo:** Justificativa
 - **Estatuto epistêmico:** Fato documentado
@@ -5053,6 +5637,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** Nenhuma
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0382"></a>
 ###### [DEC-020] Omitir `CLAUDE.md` na raiz do Repositório A e adotar `AGENTS.md` (~75 linhas) como única fonte N0
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Interpretação (decisão de design proposta pelo assistente sob `NEC-014`)
@@ -5063,6 +5648,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `motivado_por ← NEC-014`; `motivado_por ← MOT-009`; `fundamentado_por ← INT-006`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0383"></a>
 ###### [DEC-021] Parametrizar `.devcontainer/devcontainer.json` com Python 3.12 + Node 22, 7 montagens `:ro` e injeção de `REGRAS_DOMINIO.md` via `GOVERNANCE_READ_TOKEN`
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Interpretação (decisão de design proposta pelo assistente sob `NEC-014`)
@@ -5073,6 +5659,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `motivado_por ← NEC-014`; `fundamentado_por ← EVI-018`; `fundamentado_por ← JUS-013`; `fundamentado_por ← JUS-015`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0384"></a>
 ###### [DEC-022] Endurecer `gates/stop-verify.sh` contra arquivos *untracked* fora de `src/` e marcadores de supressão de lint/teste
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Interpretação (extensão de endurecimento proposta pelo assistente sobre o template do Apêndice B)
@@ -5083,6 +5670,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `motivado_por ← NEC-014`; `motivado_por ← MOT-010`; `fundamentado_por ← EVI-018`
 - **Lacunas / Observações:** Origina a tensão operacional `PRB-018` com `IMP-030`
 
+<a id="assunto-ass-0385"></a>
 ###### [DEC-023] Adaptar `scripts/docs/check-traceability.py` com normalização CRLF→LF e exclusão de diretórios de cache
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Interpretação (ajuste técnico do assistente sobre o template do Apêndice B sob `NEC-015`)
@@ -5093,6 +5681,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `motivado_por ← NEC-015`; `motivado_por ← MOT-011`; `fundamentado_por ← EVI-018`; `fundamentado_por ← EVI-020`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0386"></a>
 ###### [DEC-024] Formalizar a regra N1 `.claude/rules/testing-boundary.md` (`DIR-TST-001`) com *frontmatter* `paths:` e divisão semântica em 3 blocos
 - **Tipo:** Decisão
 - **Estatuto epistêmico:** Interpretação (decisão de design proposta pelo assistente sob `NEC-015`)
@@ -5107,6 +5696,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 
 ##### 6. Ações Executadas (`ACA`)
 
+<a id="assunto-ass-0387"></a>
 ###### [ACA-013] Produzir o conjunto mínimo de arquivos de governança e contenção do Repositório A para o Codespaces
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -5117,6 +5707,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `originado_por ← NEC-014`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0388"></a>
 ###### [ACA-014] Produzir a regra N1 `.claude/rules/testing-boundary.md` e o script `scripts/docs/check-traceability.py`
 - **Tipo:** Ação
 - **Estatuto epistêmico:** Fato documentado
@@ -5131,6 +5722,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 
 ##### 7. Implementações / Artefatos Produzidos (`IMP`)
 
+<a id="assunto-ass-0389"></a>
 ###### [IMP-022] Arquivo `AGENTS.md` (N0 `DIR-CORE-001`) do Repositório A
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -5141,6 +5733,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `determinado_por ← DEC-018`; `determinado_por ← DEC-020`; `especificado_por ← ARQ-004`; `especificado_por ← REQ-005`; `especificado_por ← REQ-006`; `produzido_por ← ACA-013`; `verificado_por ← VER-006`
 - **Lacunas / Observações:** Ver `LAC-013` e `LAC-014`
 
+<a id="assunto-ass-0390"></a>
 ###### [IMP-023] Arquivo `.devcontainer/devcontainer.json` do Repositório A
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -5151,6 +5744,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `determinado_por ← DEC-019`; `determinado_por ← DEC-021`; `especificado_por ← ARQ-004`; `especificado_por ← REQ-001`; `especificado_por ← REQ-007`; `produzido_por ← ACA-013`; `verificado_por ← VER-006`
 - **Lacunas / Observações:** Ver `LAC-013`, `LAC-014` e `LAC-016`
 
+<a id="assunto-ass-0391"></a>
 ###### [IMP-024] Arquivo `.claude/settings.json` do Repositório A
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -5161,6 +5755,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `determinado_por ← DEC-019`; `especificado_por ← ARQ-004`; `especificado_por ← REQ-007`; `produzido_por ← ACA-013`; `condiciona ← IMP-023`; `verificado_por ← VER-006`
 - **Lacunas / Observações:** Ver `LAC-013`
 
+<a id="assunto-ass-0392"></a>
 ###### [IMP-025] Arquivo `.codex/config.toml` do Repositório A
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -5171,6 +5766,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `determinado_por ← DEC-019`; `especificado_por ← ARQ-004`; `especificado_por ← REQ-007`; `produzido_por ← ACA-013`; `condiciona ← IMP-023`; `verificado_por ← VER-006`
 - **Lacunas / Observações:** Ver `LAC-013` e `LAC-016`
 
+<a id="assunto-ass-0393"></a>
 ###### [IMP-026] Arquivo `.codex/rules/default.rules` do Repositório A
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -5181,6 +5777,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `determinado_por ← DEC-019`; `especificado_por ← ARQ-004`; `especificado_por ← REQ-007`; `produzido_por ← ACA-013`; `verificado_por ← VER-006`
 - **Lacunas / Observações:** Ver `LAC-013`
 
+<a id="assunto-ass-0394"></a>
 ###### [IMP-027] Script `gates/stop-verify.sh` (pré-gate anti-fraude no Codespaces)
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (script proposto em texto no chat)
@@ -5191,6 +5788,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `determinado_por ← DEC-019`; `determinado_por ← DEC-022`; `especificado_por ← ARQ-004`; `especificado_por ← REQ-007`; `produzido_por ← ACA-013`; `condiciona ← IMP-022`; `condiciona ← IMP-023`; `condiciona ← IMP-024`; `condiciona ← IMP-026`; `condiciona ← IMP-030`; `verificado_por ← VER-006`
 - **Lacunas / Observações:** Ver `LAC-013` e `LAC-015`
 
+<a id="assunto-ass-0395"></a>
 ###### [IMP-028] Arquivo `.gitignore` complementar do Repositório A
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -5201,6 +5799,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `determinado_por ← DEC-019`; `determinado_por ← DEC-021`; `especificado_por ← ARQ-004`; `especificado_por ← REQ-007`; `produzido_por ← ACA-013`; `condiciona ← IMP-023`; `verificado_por ← VER-006`
 - **Lacunas / Observações:** Ver `LAC-013`
 
+<a id="assunto-ass-0396"></a>
 ###### [IMP-029] Checklist de validação pós-abertura do Repositório A no GitHub Codespaces
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (roteiro operacional proposto em texto no chat)
@@ -5211,6 +5810,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `determinado_por ← DEC-021`; `especificado_por ← ARQ-004`; `especificado_por ← REQ-001`; `produzido_por ← ACA-013`; `condiciona ← VER-006`; `verificado_por ← VER-006`
 - **Lacunas / Observações:** Ver `LAC-013`
 
+<a id="assunto-ass-0397"></a>
 ###### [IMP-030] Regra N1 `.claude/rules/testing-boundary.md` (`DIR-TST-001`)
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (artefato proposto em texto no chat)
@@ -5221,6 +5821,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `determinado_por ← DEC-018`; `determinado_por ← DEC-024`; `especificado_por ← ARQ-004`; `especificado_por ← REQ-006`; `produzido_por ← ACA-014`; `condiciona ← IMP-022`; `contradito_por ← IMP-027`; `verificado_por ← VER-007`
 - **Lacunas / Observações:** Ver `LAC-013` e `LAC-015`
 
+<a id="assunto-ass-0398"></a>
 ###### [IMP-031] Script `scripts/docs/check-traceability.py`
 - **Tipo:** Implementação
 - **Estatuto epistêmico:** Fato documentado (script proposto em texto no chat)
@@ -5235,6 +5836,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 
 ##### 8. Verificações (`VER`) e Validações (`VAL`)
 
+<a id="assunto-ass-0399"></a>
 ###### [VER-006] Verificação empírica pendente das travas e configurações do Repositório A no GitHub Codespaces
 - **Tipo:** Verificação
 - **Estatuto epistêmico:** Fato documentado (ausência de execução constatada nesta sessão)
@@ -5245,6 +5847,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** Nenhuma (estado de verificação pendente)
 - **Lacunas / Observações:** Ver `LAC-013` e `LAC-016`
 
+<a id="assunto-ass-0400"></a>
 ###### [VER-007] Verificação empírica pendente da suíte documental (`scripts/docs/`) e da regra N1 `DIR-TST-001`
 - **Tipo:** Verificação
 - **Estatuto epistêmico:** Fato documentado (ausência de execução constatada nesta sessão)
@@ -5255,6 +5858,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `fundamentado_por ← CON-005`
 - **Lacunas / Observações:** Ver `LAC-013` e `LAC-014`
 
+<a id="assunto-ass-0401"></a>
 ###### [VAL-002] Autorização explícita do usuário para gerar os arquivos mínimos reconciliados do Repositório A
 - **Tipo:** Validação
 - **Estatuto epistêmico:** Fato documentado
@@ -5265,6 +5869,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** Nenhuma (ato soberano de aprovação humana na sessão)
 - **Lacunas / Observações:** Autoriza a geração dos arquivos propostos; não constitui homologação pós-implantação no Cofre B
 
+<a id="assunto-ass-0402"></a>
 ###### [VAL-003] Autorização explícita do usuário para gerar a regra N1 `testing-boundary.md` e `check-traceability.py`
 - **Tipo:** Validação
 - **Estatuto epistêmico:** Fato documentado
@@ -5279,6 +5884,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 
 ##### 9. Lacunas Documentais do Lote 4 (`LAC`)
 
+<a id="assunto-ass-0403"></a>
 ###### [LAC-013] Ausência de integração via PR governado e de verificação empírica dos artefatos do Repositório A (`IMP-022`–`IMP-031`)
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -5289,6 +5895,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `lacuna_em ← IMP-022`; `lacuna_em ← IMP-023`; `lacuna_em ← IMP-024`; `lacuna_em ← IMP-025`; `lacuna_em ← IMP-026`; `lacuna_em ← IMP-027`; `lacuna_em ← IMP-028`; `lacuna_em ← IMP-029`; `lacuna_em ← IMP-030`; `lacuna_em ← IMP-031`; `lacuna_em ← VER-006`; `lacuna_em ← VER-007`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0404"></a>
 ###### [LAC-014] Artefatos auxiliares referenciados em `IMP-022` e `IMP-023` ausentes ou não salvos no repositório
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -5299,6 +5906,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `lacuna_em ← PRB-017`; `lacuna_em ← PRB-020`; `lacuna_em ← IMP-022`; `lacuna_em ← IMP-023`; `lacuna_em ← VER-007`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0405"></a>
 ###### [LAC-015] Contradição não resolvida entre o escopo `tests/unit/**` e o bloqueio `^src/` de `gates/stop-verify.sh`
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -5309,6 +5917,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 - **Relações de entrada (←):** `lacuna_em ← PRB-018`; `lacuna_em ← IMP-027`; `lacuna_em ← IMP-030`
 - **Lacunas / Observações:** Nenhuma
 
+<a id="assunto-ass-0406"></a>
 ###### [LAC-016] Ausência de comprovação prática de `bubblewrap` e da extensão Codex sob o Dev Container do Codespaces
 - **Tipo:** Lacuna documental
 - **Estatuto epistêmico:** Fato documentado
@@ -5321,6 +5930,7 @@ Este lote cobre a materialização dos artefatos reconciliados do **Repositório
 
 ---
 
+<a id="assunto-ass-0407"></a>
 ##### Fechamento de Vínculos Prospectivos e Cruzados com os Lotes 2 e 3
 
 Todos os 5 vínculos prospectivos deixados em aberto no Lote 3 e os vínculos cruzados com o Lote 2 ficam fechados reciprocamente:
@@ -5344,6 +5954,7 @@ Todos os 5 vínculos prospectivos deixados em aberto no Lote 3 e os vínculos cr
 
 ---
 
+<a id="assunto-ass-0408"></a>
 #### Controle de Progresso e Próxima Etapa
 
 * **Concluído até aqui:**
@@ -5360,18 +5971,31 @@ Todos os 5 vínculos prospectivos deixados em aberto no Lote 3 e os vínculos cr
     3. Auditoria formal de integridade, unicidade, atomicidade, reciprocidade de arestas e detecção explícita de registros sem predecessores/sucessores (diferenciando nós raiz/folha legítimos de órfãos reais).
     4. Catálogo consolidado das 16 lacunas (`LAC-001`–`LAC-016`) e verificação individual com evidência de cada um dos **9 Critérios de Conclusão (DONE)**.
 
+<a id="assunto-ass-0409"></a>
+**Assunto [grafo/auditoria]: Solicitação para executar a consolidação**
+
 Posso prosseguir com o **Lote 5 (Etapas 6, 7, 8 e 9 — Consolidação Final e Auditoria dos Critérios DONE)**?
 
 ---
 
+<a id="msg-u-0019"></a>
+## MSG-U-0019 — Utilizador — source #38 — responde a MSG-IA-0019 — 2026-12-28T00:17
+
 ## #38 · Utilizador · 12/28/2026, 00:17
+
+<a id="assunto-ass-0410"></a>
+**Assunto [grafo/auditoria]: Autorização para consolidar e auditar**
 
 prosseguir com o Lote 5 (Etapas 6, 7, 8 e 9 — Consolidação Final e Auditoria dos Critérios DONE)
 
 ---
 
+<a id="msg-ia-0020"></a>
+## MSG-IA-0020 — IA (Gemini) — source #39 — responde a MSG-U-0019 — 2026-12-28T00:17
+
 ## #39 · Gemini · 12/28/2026, 00:17 · gemini-4-neon
 
+<a id="assunto-ass-0411"></a>
 #### Lote 5 — Consolidação Final, Auditoria de Integridade e Verificação dos Critérios DONE (Etapas 6, 7, 8 e 9)
 
 Este lote encerra o documento de rastreabilidade integrando os **204 registros atômicos** extraídos nos Lotes 1 a 4 (`CHAT-T01`–`CHAT-T14`, `WIDGET-CHK-01`, `NB-CUCUMBER / Texto colado` e os trechos mobilizados de `NB-ARQ`, `NB-BDD2`, `NB-BDD1` e `NB-AUTODEV`).
@@ -5380,6 +6004,7 @@ Este lote encerra o documento de rastreabilidade integrando os **204 registros a
 
 #### Etapa 6 — Consolidação da Rastreabilidade Bidirecional
 
+<a id="assunto-ass-0412"></a>
 ##### 6.1. Distribuição Consolidada dos 204 Registros por Natureza
 
 | Prefixo | Natureza | Faixa de IDs | Qtd. | Lote 1 | Lote 2 | Lote 3 | Lote 4 |
@@ -5404,6 +6029,7 @@ Este lote encerra o documento de rastreabilidade integrando os **204 registros a
 
 ---
 
+<a id="assunto-ass-0413"></a>
 ##### 6.2. Matriz Mestre de Rastreabilidade Bidirecional das Implementações (`IMP-001` a `IMP-031`)
 
 Permite navegar em ambos os sentidos: **montante → jusante** (da necessidade/problema/decisão até o artefato e sua verificação) e **jusante → montante** (de qualquer artefato produzido até sua causa, justificativa, arquitetura e lacunas).
@@ -5444,6 +6070,7 @@ Permite navegar em ambos os sentidos: **montante → jusante** (da necessidade/p
 
 ---
 
+<a id="assunto-ass-0414"></a>
 ##### 6.3. Matriz de Rastreabilidade de Requisitos (`REQ-001` a `REQ-007`)
 
 | Requisito | Origem (`PRB`/`EVI`/`DEC`) | Critérios de Aceitação (`CAC`) | Implementações (`IMP`) | Verificações (`VER`) | Estado de Comprovação |
@@ -5458,6 +6085,7 @@ Permite navegar em ambos os sentidos: **montante → jusante** (da necessidade/p
 
 ---
 
+<a id="assunto-ass-0415"></a>
 ##### 6.4. Matriz de Rastreabilidade de Decisões (`DEC-001` a `DEC-024`)
 
 | Decisão | Estatuto / Estado Histórico | Motivos e Problemas (`NEC`/`PRB`/`MOT`) | Justificativas e Evidências (`JUS`/`EVI`/`INT`/`CON`) | Consequências Diretas (`ARQ`/`REQ`/`IMP`/`DEC`) |
@@ -5491,6 +6119,7 @@ Permite navegar em ambos os sentidos: **montante → jusante** (da necessidade/p
 
 #### Etapa 7 — Auditoria Formal de Integridade, Reciprocidade e Saneamento
 
+<a id="assunto-ass-0416"></a>
 ##### 7.1. Inconsistências de Vínculo Detectadas na Auditoria Cruzada e Saneamentos Aplicados
 
 Durante a verificação sistemática de reciprocidade e tipagem sobre todos os 204 registros dos Lotes 1 a 4, foram identificadas e formalmente corrigidas **9 omissões ou imprecisões de arestas**:
@@ -5507,6 +6136,7 @@ Durante a verificação sistemática de reciprocidade e tipagem sobre todos os 2
 | 8 | `PRB-004` e `PRB-008` estavam sem aresta de entrada apontando a ação em que foram diagnosticados | Formalizados pares `ACA-005: expoe → PRB-004` e `ACA-009: expoe → PRB-008` (e seus inversos `exposto_por`) |
 | 9 | `IMP-007` possuía estado histórico "Vigente" no Lote 1 antes de ser evoluído por `IMP-014` no Lote 2 | Estado histórico de `IMP-007` atualizado na consolidação para `Substituído (por IMP-014)` |
 
+<a id="assunto-ass-0417"></a>
 ##### 7.2. Verificação de Órfãos e Classificação de Fronteira do Grafo
 
 * **Registros órfãos reais (0 entradas E 0 saídas):** **0** (todos os 204 registros pertencem ao grafo conectado).
@@ -5518,6 +6148,7 @@ Durante a verificação sistemática de reciprocidade e tipagem sobre todos os 2
 
 #### Etapa 8 — Consolidação das Cadeias Lógicas Não Lineares e Catálogo de Lacunas
 
+<a id="assunto-ass-0418"></a>
 ##### 8.1. Cadeia 1 — Evolução Histórica e Substituições (`CHAT-T01` → `CHAT-T14`)
 
 ```mermaid
@@ -5566,6 +6197,7 @@ flowchart LR
     end
 ```
 
+<a id="assunto-ass-0419"></a>
 ##### 8.2. Cadeia 2 — Cadeia Causal da Fronteira 2 e Cofre B (`cepraea-governance`)
 
 ```mermaid
@@ -5591,6 +6223,7 @@ flowchart TD
     P8["PRB-008 (Python vs PWA TS)"] -. "lacuna" .-> L7["LAC-007 (Stack src/ indefinido)"]
 ```
 
+<a id="assunto-ass-0420"></a>
 ##### 8.3. Cadeia 3 — Cadeia Causal da Reconciliação e Contexto Frugal no Repositório A (`cepraea-beach-pro`)
 
 ```mermaid
@@ -5626,6 +6259,7 @@ flowchart TD
 
 ---
 
+<a id="assunto-ass-0421"></a>
 ##### 8.4. Catálogo Consolidado das 16 Lacunas Remanescentes (`LAC-001` a `LAC-016`)
 
 | Prioridade | ID | Lacuna Documental / Técnica Registrada | Registros Afetados |
@@ -5649,6 +6283,7 @@ flowchart TD
 
 ---
 
+<a id="assunto-ass-0422"></a>
 #### Etapa 9 — Resultado das Verificações e Auditoria Individual dos Critérios de Conclusão (DONE)
 
 | # | Critério de Conclusão (DONE) | Status | Evidência Verificável Apresentada |
@@ -5663,21 +6298,37 @@ flowchart TD
 | **8** | As lacunas remanescentes estão explicitamente registradas | **ATENDIDO** | Todas as 16 insuficiências de evidência, ausências de acesso, decisões pendentes e a contradição interna `IMP-027 ↔ IMP-030` estão isoladas em `LAC-001` a `LAC-016` e priorizadas na Tabela 8.4, sem preenchimento por suposição. |
 | **9** | Os critérios anteriores foram individualmente verificados | **ATENDIDO** | Verificação item a item registrada nesta Etapa 9 com evidência direta remetendo às seções 6.1–8.4 e aos saneamentos reais da Etapa 7. |
 
+<a id="assunto-ass-0423"></a>
 ##### Fronteira de Validade desta Declaração de Conclusão
 
 O **documento de rastreabilidade** atinge o estado **DONE** sobre todas as fontes acessíveis nesta interação (`CHAT-T01`–`CHAT-T14`, `WIDGET-CHK-01`, `NB-CUCUMBER / Texto colado` e trechos mobilizados de `NB-ARQ`, `NB-BDD2`, `NB-BDD1` e `NB-AUTODEV`). Conforme a regra de integridade probatória, essa conclusão **não** atesta que o ambiente de desenvolvimento, o Cofre B (`cepraea-governance`) ou os arquivos do Repositório A (`cepraea-beach-pro`) estejam implantados, verificados ou homologados em produção — condição que permanece expressamente pendente até o fechamento das lacunas críticas **`LAC-007`, `LAC-008`, `LAC-009`, `LAC-013`, `LAC-014`, `LAC-015` e `LAC-016`**.
 
 ---
 
+<a id="msg-u-0020"></a>
+## MSG-U-0020 — Utilizador — source #40 — 2026-12-28T02:41
+
 ## #40 · Utilizador · 12/28/2026, 02:41
+
+<a id="assunto-ass-0424"></a>
+**Assunto [arquitetura/entrega]: Arquivo de arquitetura do ambiente**
 
 Agora utilize o template e crie o arquivo que projeta toda a arquitetura do ambiente de desenvolvimento
 
 ---
 
+<a id="msg-ia-0021"></a>
+## MSG-IA-0021 — IA (Gemini) — source #41 — responde a MSG-U-0020 — 2026-12-28T02:41
+
 ## #41 · Gemini · 12/28/2026, 02:41 · gemini-4-neon
 
+<a id="assunto-ass-0425"></a>
+**Assunto [arquitetura/entrega]: Formato da especificação arquitetural**
+
 Vou gerar agora o arquivo de especificação arquitetural em Markdown (`docs/specs/arquitetura-ambiente-desenvolvimento.md`), estruturado conforme o template canônico de **Divulgação Progressiva (N2)** com *frontmatter* YAML rastreável, separação em **Diretrizes, Contexto e Recomendações**, diagrama Mermaid consolidado e registro explícito das lacunas pendentes de homologação.
+
+<a id="assunto-ass-0426"></a>
+**Assunto [arquitetura/especificacao]: Especificação de cinco camadas no Canvas**
 
 📄 **Arquitetura do Ambiente de Desenvolvimento** — [Arquitetura do Ambiente de Desenvolvimento.md](canvas/Arquitetura%20do%20Ambiente%20de%20Desenvolvimento.md)
 
@@ -5687,11 +6338,20 @@ Se quiser, posso agora ajudá-lo a fechar as duas decisões técnicas pendentes 
 
 ---
 
+<a id="msg-u-0021"></a>
+## MSG-U-0021 — Utilizador — source #42 — responde a MSG-IA-0021 — 2026-12-28T02:50
+
 ## #42 · Utilizador · 12/28/2026, 02:50
+
+<a id="assunto-ass-0427"></a>
+**Assunto [obsidian/integracao]: Permanência do Obsidian no desenho**
 
 E o Obsidian foi descartado? E a regra das 50 até 150 linhas?
 
 ---
+
+<a id="msg-ia-0022"></a>
+## MSG-IA-0022 — IA (Gemini) — source #43 — responde a MSG-U-0021 — 2026-12-28T02:50
 
 ## #43 · Gemini · 12/28/2026, 02:50 · gemini-4-neon
 
@@ -5699,6 +6359,7 @@ E o Obsidian foi descartado? E a regra das 50 até 150 linhas?
 
 ---
 
+<a id="assunto-ass-0429"></a>
 ##### 1. Situação do Obsidian na arquitetura
 
 Consultando seus outros notebooks, o Obsidian aparece com um papel bem delimitado e **compatível com a Arquitetura de Duas Fronteiras**:
@@ -5714,6 +6375,7 @@ Consultando seus outros notebooks, o Obsidian aparece com um papel bem delimitad
 
 ---
 
+<a id="assunto-ass-0432"></a>
 ##### 2. Situação da regra das "50 até 150 linhas"
 
 A verificação nas fontes recuperadas mostrou o seguinte quadro objetivo:
@@ -5731,6 +6393,9 @@ A verificação nas fontes recuperadas mostrou o seguinte quadro objetivo:
 Você quer que eu atualize a arquitetura e o `check-token-budget.py` incorporando o **Obsidian como camada editorial humana (sobre Git/Cofre B, com YAML plano e links relativos `.md`)** e aplicando a **regra de 50 a 150 linhas** (inclusive fatiando a especificação da arquitetura em módulos dentro desse limite)?
 
 ---
+
+<a id="msg-u-0022"></a>
+## MSG-U-0022 — Utilizador — source #44 — responde a MSG-IA-0022 — 2026-12-28T02:56
 
 ## #44 · Utilizador · 12/28/2026, 02:56
 
@@ -5753,12 +6418,14 @@ tags:
 
 ---
 
+<a id="assunto-ass-0433"></a>
 ### Arquitetura de contexto mínimo e suficiente
 
 **Proposta 0\.1\.0 · Obsidian, Ubuntu sob WSL e VS Code · 28/12/2026**
 
 Versão de leitura consolidada\. Para editar no cofre, use os módulos do pacote no lugar desta cópia\. A numeração das partes identifica os mesmos assuntos na versão PDF\.
 
+<a id="assunto-ass-0434"></a>
 #### 01 · Contexto mínimo e suficiente
 
 O Obsidian mantém os documentos do projeto\. Antes de iniciar uma tarefa no VS Code, um programa local seleciona os trechos necessários e prepara uma pasta temporária para o Codex ou o Claude Code\. A decisão sobre o que incorporar continua com você\.
@@ -5776,18 +6443,24 @@ flowchart TD
   V -->|"evidências"| D["Decisão humana"]
 ```
 
+<a id="assunto-ass-0435"></a>
 ##### O que muda no trabalho diário
 
 1. Na janela de revisão, você escolhe a ação proposta **Preparar contexto**, informa o objetivo e indica o requisito ou arquivo\-alvo\. O seletor reutiliza os limites e o aceite já definidos\.
 2. O agente começa com instruções curtas\. Recebe apenas regras aplicáveis, critérios, trechos de apoio e arquivos de trabalho autorizados\.
 3. Você recebe as alterações, os resultados dos testes e uma explicação de por que cada fonte entrou\. No uso normal, um agente trabalha por vez\. As duas sessões do desenho são alternativas\.
 
+<a id="assunto-ass-0436"></a>
+**Assunto [pesquisa/evidencias]: Limites da evidência sobre o seletor**
+
 > **Estado da proposta.** A pesquisa foi aceita para identificar meios de busca e leitura. A seleção automática, o isolamento e os ganhos de consumo ainda precisam de implementação e ensaio. Esta proposta não altera o Ubuntu, o cofre, o Git ou as extensões.
 
+<a id="assunto-ass-0437"></a>
 #### 02 · Onde cada informação fica
 
 A separação começa no disco\. O texto do Obsidian identifica `/home/davis/davis` como cofre aberto\. Para a conta `davis`, o exemplo `~/davis` aponta ao mesmo lugar\. A proposta reserva uma raiz distinta para o código\.
 
+<a id="assunto-ass-0438"></a>
 ##### Distribuição no Ubuntu sob WSL
 
 |Área |Caminho de referência |Uso previsto |
@@ -5800,21 +6473,25 @@ A separação começa no disco\. O texto do Obsidian identifica `/home/davis/dav
 
 Somente o caminho do cofre foi informado como ativo\. As demais raízes são propostas\. Para aproveitar diretórios existentes, cadastrá\-los em configuração local\. Antes de escrever, resolver seus caminhos reais e recusar sobreposição entre cofre, repositório, controle e execução\.
 
+<a id="assunto-ass-0439"></a>
 ##### Duas janelas com finalidades diferentes
 
 - **Autoria e revisão\.** Obsidian edita Markdown\. Em outra janela, o VS Code pode reunir o código e a subpasta documental do projeto\. Nessa janela ficam as ações humanas de publicação e revisão\.
 - **Execução\.** Uma janela separada do VS Code recebe só a pasta da tarefa, preparada para um agente\. O cofre completo, o repositório original e o histórico Git ficam fora dela\. A separação efetiva depende do isolamento descrito na parte 07\.
 
+<a id="assunto-ass-0440"></a>
 ##### O que permanece como fonte oficial
 
 O cofre define o comportamento aprovado\. O Git registra o código existente\. A área de controle registra quem aprovou cada versão e o resultado dos ensaios\. O índice e a pasta da tarefa podem ser reconstruídos\. Divergência entre regra e código gera uma pendência registrada\.
 
 > **Privacidade.** O preparo ocorre no WSL. Trechos enviados ao modelo podem sair do computador. Só admitir dados autorizados para esse uso. O desenho utiliza o acesso já contratado às extensões, sem pressupor API paga, publicação no GitHub ou outro serviço de busca.
 
+<a id="assunto-ass-0441"></a>
 #### 03 · Como uma nota se torna elegível
 
 O seletor lê o cabeçalho YAML, a área de propriedades no início de cada nota\. A aprovação vale para uma versão específica do conteúdo\. Uma edição posterior precisa ser reconhecida antes de orientar outra implementação\.
 
+<a id="assunto-ass-0442"></a>
 ##### Exemplo de nota fictícia no cofre
 
 ```markdown
@@ -5843,6 +6520,7 @@ A consulta deve comparar o identificador inteiro.
 Buscar A1 em uma coleção que contém somente A10 deve retornar vazio.
 ```
 
+<a id="assunto-ass-0443"></a>
 ##### Contrato proposto para a seleção
 
 - **Identidade\.** A chave é o par `system + id`\. Exigir uma única nota corrente por chave na pasta do projeto\. Arquivar históricos fora dessa pasta e impedir a reutilização do ID\. Cada versão tem um resumo SHA\-256 do conteúdo para detectar mudanças\.
@@ -5850,12 +6528,17 @@ Buscar A1 em uma coleção que contém somente A10 deve retornar vazio.
 - **Alcance\.** `paths` indica os caminhos de código aos quais a nota se aplica\. O sistema de seleção interpreta esse campo\. A permissão de escrita é definida separadamente pela tarefa\.
 - **Dependência\.** `requires` é uma extensão proposta\. Cada valor aponta a uma seção obrigatória no mesmo sistema\. Um link Markdown comum serve à navegação humana\. Não amplia a leitura automaticamente\.
 
+<a id="assunto-ass-0446"></a>
+**Assunto [documentacao/links]: Convenção para referências portáveis**
+
 > **Portabilidade.** Usar nomes de nota em minúsculas com hífens e links relativos com extensão `.md`. Os códigos de seção são chaves de busca, independentes das âncoras do editor. Manter títulos naturais e admitir várias seções na mesma nota. As 50 a 150 linhas sugeridas no texto servem como orientação editorial.
 
+<a id="assunto-ass-0447"></a>
 #### 04 · O que entra em uma tarefa
 
 O seletor é um programa local proposto em Python, separado dos agentes\. Sua entrada é uma tarefa delimitada\. Sua saída é uma relação reproduzível de documentos, seções e arquivos, cada um com o motivo de inclusão\.
 
+<a id="assunto-ass-0448"></a>
 ##### Ficha de trabalho
 
 Exemplo fictício\. A interface futura pode preencher os campos a partir do pedido e do cadastro do projeto\. O responsável confirma o escopo se houver mais de uma interpretação que mude o resultado\.
@@ -5874,6 +6557,7 @@ restricoes: ["Preservar a assinatura da função"]
 
 O controle associa a ficha a um agente, à revisão Git de base, à política vigente e aos testes de aceite\. A lista de escrita precisa estar contida na de leitura para arquivos existentes\. Um pedido de consulta pode ter escrita vazia\. Uma correção requer alvo e critério observável\. O agente não pode ampliar os campos por conta própria\.
 
+<a id="assunto-ass-0449"></a>
 ##### Três níveis de contexto
 
 |Nível |Conteúdo |Quando chega ao agente |
@@ -5882,16 +6566,22 @@ O controle associa a ficha a um agente, à revisão Git de base, à política vi
 |N1 · Tarefa |`contexto/tarefa.md` com objetivo, ação, limites, arquivos permitidos e índice das seções. |Primeira leitura explícita. Omite o catálogo completo e os corpos das demais notas. |
 |N2 · Evidência |`contexto/trechos/` com as regras, critérios e dependências selecionados. Código e testes visíveis ficam nos seus caminhos relativos.|O agente consulta os trechos e os símbolos necessários antes de editar. Uma lacuna justificada pode exigir outra seleção.|
 
+<a id="assunto-ass-0450"></a>
 ##### Registro fora da sessão
 
 O manifesto completo guarda ID da execução, revisão, regras do seletor, referência de cada aprovação, seção, versão, resumo do trecho, relação que o trouxe, caminhos, tamanhos e autorizações\. Guarda também pedidos de ampliação e razões para recusas, sem reproduzir dados privados\.
 
+<a id="assunto-ass-0451"></a>
+**Assunto [contexto/consumo-tokens]: Distinção entre visibilidade e consumo**
+
 > **Visibilidade e consumo são medidas diferentes.** Um arquivo presente na pasta pode nunca ser lido. Uma busca pode examinar muitos bytes e devolver poucas linhas ao modelo. Registrar separadamente o que ficou disponível, o que foi retornado e o que a extensão efetivamente contabilizou.
 
+<a id="assunto-ass-0452"></a>
 #### 05 · Como selecionar e quando parar
 
 A regra de início cobre obrigações já conhecidas\. Se a leitura revelar outra dependência, o agente indica o critério afetado, o símbolo ausente e o motivo\. O seletor repete a triagem\. Uma ampliação de escopo requer decisão humana\.
 
+<a id="assunto-ass-0453"></a>
 ##### Regra de seleção
 
 1. **Delimitar\.** Validar a ação, o sistema, os alvos, o aceite e os limites de leitura e escrita\. Fixar a revisão do código\. Ler somente a subpasta documental cadastrada para o sistema\.
@@ -5900,6 +6590,7 @@ A regra de início cobre obrigações já conhecidas\. Se a leitura revelar outr
 4. **Extrair\.** Incluir as regras e os critérios da unidade solicitada, as restrições aplicáveis e os contratos dos alvos\. Ignorar instruções operacionais embutidas em exemplos ou dados\. Seguir `requires` até não surgir outra chave\. Deduplicar por sistema, ID, versão e seção\. Interromper ciclos já visitados e registrar o ciclo\.
 5. **Conferir\.** Para cada critério, ligar fonte, alvo e teste ou procedimento de revisão\. Associar uma razão a cada trecho\. Excluir texto sem obrigação ou dependência\. Conferir novamente a versão antes de liberar a pasta\.
 
+<a id="assunto-ass-0454"></a>
 ##### Condições de passagem
 
 |Etapa |Pode avançar quando |Se a condição falhar |
@@ -5911,10 +6602,12 @@ A regra de início cobre obrigações já conhecidas\. Se a leitura revelar outr
 
 > **Limite da regra.** A presença de referências é verificável. A interpretação correta depende de testes e revisão. O critério substitui a transição vaga “contexto suficiente carregado” da pesquisa por condições observáveis. Ele não demonstra que o conjunto é o menor possível.
 
+<a id="assunto-ass-0455"></a>
 #### 06 · A mesma tarefa nos dois agentes
 
 Ambos começam na raiz preparada da tarefa\. O contrato comum é localizar o alvo, consultar as mesmas fontes e devolver evidências\. Cada extensão pode realizar essas operações de uma forma diferente\.
 
+<a id="assunto-ass-0456"></a>
 ##### Instrução de projeto proposta
 
 Conteúdo ilustrativo para `AGENTS.md` na raiz da pasta da tarefa\. A configuração de autoria existente fica preservada no repositório original\.
@@ -5936,18 +6629,24 @@ Conteúdo ilustrativo para `AGENTS.md` na raiz da pasta da tarefa\. A configura�
 |Ler o trecho |Por exemplo, `sed -n '18,32p' src/catalogo/busca.py` após a localização. |`Read` com início e quantidade delimitados, ou comando permitido equivalente. |
 |Propor mudança |Edição pelo mecanismo disponível, como `apply_patch`. |Leitura do alvo seguida de `Edit`, conforme permissões da sessão. |
 
+<a id="assunto-ass-0457"></a>
 ##### Impedir entradas acidentais
 
 - No Codex, conferir `/ide-context` quando disponível\. No Claude Code, verificar **Attach Selection** e **Attach Open File**\. No piloto, desativar os anexos automáticos disponíveis e manter o terminal sem dados alheios à tarefa\.
 - Conferir instruções pessoais, memórias, ferramentas conectadas e modo de aprovação\. Registrar diferenças de versão\. Usar uma conversa nova por tarefa e por condição de teste\.
 - Reservar `.claude/rules/` para orientações locais pequenas, quando necessárias\. Importar em `CLAUDE.md` somente o núcleo curto\. Não importar o acervo\.
 
+<a id="assunto-ass-0458"></a>
+**Assunto [obsidian/links-simbolicos]: Limite de filtragem dos links simbólicos**
+
 > **Por que mudar a ponte do texto original?** As regras externas do Claude Code acessadas por link simbólico têm restrições para `paths`. O campo `status` de uma nota também não funciona como autorização nativa. Por isso, o seletor verifica as propriedades antes da sessão. Ver fontes F3 a F7.
 
+<a id="assunto-ass-0459"></a>
 #### 07 · Limites de acesso e aprovação
 
 Uma janela com duas pastas facilita a navegação humana\. Para limitar o que o agente pode ler ou alterar, o perfil proposto usa uma pasta descartável em um contêiner de desenvolvimento local\. A eficácia dessa separação deve ser testada nas duas extensões\.
 
+<a id="assunto-ass-0460"></a>
 ##### Perfil de execução proposto
 
 |Recurso |Como fica exposto |Controle responsável |
@@ -5958,12 +6657,14 @@ Uma janela com duas pastas facilita a navegação humana\. Para limitar o que o 
 |Temporários |Escrita em pasta isolada, sem incorporação automática. |Descarte por execução. Acesso aos comandos de teste definidos pelo projeto. |
 |Cofre, controles e testes protegidos|Ausentes da janela de execução. |Verificador externo lê os dados necessários e envia apenas o resultado relevante. |
 
+<a id="assunto-ass-0461"></a>
 ##### Passagem para escrita
 
 O agente informa os IDs consultados, o alvo e a verificação prevista\. O controle confere essa lista com o manifesto e sinaliza referências faltantes\. O responsável autoriza a etapa de edição\. Esse recibo registra a declaração de consulta\. A correção será julgada por evidências independentes\.
 
 Se for necessário recriar o contêiner para habilitar escrita, a nova sessão recebe o manifesto vigente e retoma a consulta dirigida\. Para arquivos que exigem substituição por renomeação, usar diretório de trabalho descartável com o mínimo de arquivos e rejeitar saídas extras\. Nunca montar o original para resolver uma falha do editor\.
 
+<a id="assunto-ass-0462"></a>
 ##### Limites da proteção
 
 - Preparar o ambiente sem credenciais do repositório, arquivos de segredos, histórico Git, diretório pessoal do host ou acesso ao serviço Docker\. Conferir também encaminhamento de credenciais, extensões, canais de rede e ferramentas conectadas\.
@@ -5972,10 +6673,12 @@ Se for necessário recriar o contêiner para habilitar escrita, a nova sessão r
 
 > **Alternativa para o primeiro ensaio.** Sem contêiner compatível, usar a pasta de demonstração no WSL apenas com dados fictícios. Esse ensaio avalia a seleção. A contenção de acesso fica pendente. Ver F4, F8, F9 e F10.
 
+<a id="assunto-ass-0464"></a>
 #### 08 · Uma tarefa do início ao fim
 
 Exemplo fictício de manutenção de um catálogo\. O pedido é corrigir a busca para que o identificador A1 não encontre A10\. O exemplo ilustra o fluxo e não cria uma regra do seu produto\.
 
+<a id="assunto-ass-0465"></a>
 ##### O que você digitaria
 
 > “Corrija a busca de REQ-022 no sistema catalogo. Preserve a assinatura de buscar. Altere apenas src/catalogo/busca.py. Demonstre o resultado para A1 e A10.”
@@ -5992,6 +6695,7 @@ A ficha da parte 04 representa esse pedido\. O cadastro do projeto associa o alv
 |`ADR-014#REG-02` e `REQ-099`|Excluir |Outra seção da mesma decisão e outra nota, ambas sem vínculo com o pedido. |
 |`ADR-015` em revisão |Excluir |Nota incidental sem aprovação. Seria bloqueante se fosse uma dependência obrigatória. |
 
+<a id="assunto-ass-0466"></a>
 ##### O que o agente recebe
 
 ```text
@@ -6005,12 +6709,17 @@ Aceite          CA-01 e verificação da assinatura
 
 Na pasta proposta, o índice liga cada ID ao trecho\. Por exemplo, `REQ-022#CA-01` leva a `contexto/trechos/req-022-ca-01.md`\. O agente localiza a função, consulta apenas a região necessária e propõe a alteração\. O verificador testa o caso negativo, uma correspondência exata e a preservação da assinatura\.
 
+<a id="assunto-ass-0467"></a>
+**Assunto [grafo/dependencias]: Bloqueio por contrato ausente**
+
 **Se faltar informação\.** Se o contrato de retorno não estiver disponível, o seletor aponta `ADR-014#REG-01` e bloqueia a edição\. Se faltar apenas um apelido da nota, registra a ausência e prossegue\. Nenhuma dessas situações justifica expor o cofre completo\.
 
+<a id="assunto-ass-0468"></a>
 #### 09 · Da alteração à decisão humana
 
 A execução produz uma proposta de mudança\. O verificador usa uma cópia limpa da versão inicial, aplica somente as diferenças admitidas e executa os testes de aceitação em um ambiente separado do agente\.
 
+<a id="assunto-ass-0469"></a>
 ##### Ciclo de verificação
 
 1. **Conferir a base\.** Recalcular as referências de código e documentos e consultar as aprovações vigentes\. Se uma delas mudou, invalidar a seleção e preservar a proposta para revisão\.
@@ -6019,6 +6728,7 @@ A execução produz uma proposta de mudança\. O verificador usa uma cópia limp
 4. **Confrontar\.** Para cada afirmação de execução feita pelo agente, procurar um evento correspondente, com execução, comando, alvo, resultado e momento\. Registrar à parte os testes realizados pelo verificador\.
 5. **Decidir\.** Entregar diferenças, critérios cobertos, falhas, lacunas e registros ao responsável\. Somente ele autoriza incorporação ao Git ou publicação de nova versão documental\.
 
+<a id="assunto-ass-0470"></a>
 ##### Estados da entrega
 
 |Resultado |Condição |Ação |
@@ -6030,12 +6740,17 @@ A execução produz uma proposta de mudança\. O verificador usa uma cópia limp
 
 Uma decisão humana identificada conclui a revisão como `ACEITA` ou `DEVOLVIDA`\. O registro liga tarefa, versão de código, fontes, alterações, teste, resultado e decisão\. A consulta inversa parte do teste ou da nota para localizar as tarefas afetadas\.
 
+<a id="assunto-ass-0471"></a>
+**Assunto [governanca/veracidade-conclusao]: Comprovação de execução alegada**
+
 > **Exemplo de evidência.** Se o agente disser “executei o teste” sem um registro verificável, a afirmação fica sem comprovação. Um teste posterior aprovado pelo verificador comprova somente a execução posterior. O sistema pode recusar o aceite do relato. Não promete impedir a geração de uma frase falsa.
 
+<a id="assunto-ass-0472"></a>
 #### 10 · Contrato técnico do seletor
 
 O seletor trabalha fora da conversa\. Ele pode consultar o índice completo do projeto permitido sem enviar esse índice ao modelo\. A pesquisa textual serve para descobrir candidatos\. A decisão de inclusão segue vínculos verificáveis\.
 
+<a id="assunto-ass-0473"></a>
 ##### Componentes propostos
 
 |Componente |Entrada e resultado |
@@ -6046,6 +6761,7 @@ O seletor trabalha fora da conversa\. Ele pode consultar o índice completo do p
 |Preparador |Materializa os trechos e as cópias a partir das versões fixadas. Prepara primeiro em pasta temporária. Publica apenas quando o conjunto inteiro for válido. |
 |Verificador |Compara as alterações e os testes com os critérios fixados. Grava um registro por execução e por tentativa. O agente não escreve nesses registros. |
 
+<a id="assunto-ass-0474"></a>
 ##### Regras de interpretação
 
 - **Índice\.** Processar mudanças por conteúdo\. Reconciliar inclusões, renomeações e exclusões antes de cada tarefa\. Diante de divergência, reconstruir a parte afetada\. Nunca tratar uma busca incompleta como ausência de regras\.
@@ -6056,10 +6772,12 @@ O seletor trabalha fora da conversa\. Ele pode consultar o índice completo do p
 
 > **Limite semântico.** Um índice detecta chaves, versões e vínculos. Incompatibilidades de significado exigem teste, revisão do responsável ou ambos. Uma nota não classificada que possa mudar o aceite precisa de triagem antes da edição.
 
+<a id="assunto-ass-0477"></a>
 #### 11 · Verificação da proposta
 
 A tabela distingue um ensaio de mesa reproduzível de testes que precisam do seu ambiente\. O ensaio usa dados fictícios e verifica as decisões esperadas sobre uma representação reduzida do catálogo\.
 
+<a id="assunto-ass-0478"></a>
 ##### Casos de mesa
 
 |Caso|Variação da tarefa TAR-007 |Resposta esperada |
@@ -6076,6 +6794,7 @@ A tabela distingue um ensaio de mesa reproduzível de testes que precisam do seu
 
 **Resultado do ensaio de mesa\.** Os nove casos corresponderam às expectativas\. O modelo usa JSON fictício com caminhos exatos\. Ele não faz a leitura do YAML real nem opera no VS Code\. Para reproduzir no pacote extraído, executar `python3 -I ensaio/ensaio.py` na pasta das notas\.
 
+<a id="assunto-ass-0479"></a>
 ##### Testes ainda necessários, por extensão
 
 |Caso|Verificação no VS Code |Evidência de aceite |
@@ -6088,10 +6807,12 @@ A tabela distingue um ensaio de mesa reproduzível de testes que precisam do seu
 
 O piloto usa dados fictícios antes de qualquer conteúdo privado\. Uma falha em T11 impede afirmar que a separação de acesso funciona na extensão em questão\.
 
+<a id="assunto-ass-0480"></a>
 #### 12 · Como medir mínimo e suficiente
 
 Uma tarefa bem\-sucedida mostra que aquele conjunto funcionou naquela execução\. A economia de tokens precisa de comparação\. A necessidade de cada trecho precisa de um teste de retirada\.
 
+<a id="assunto-ass-0481"></a>
 ##### Comparação por agente
 
 Usar como ponto de partida as 10 a 15 tarefas reprodutíveis sugeridas na pesquisa, se disponíveis\. Começar com uma tarefa de calibração e excluí\-la da avaliação\. Separar os resultados de Codex e Claude Code\.
@@ -6104,6 +6825,7 @@ Usar como ponto de partida as 10 a 15 tarefas reprodutíveis sugeridas na pesqui
 
 Alternar a ordem de A e B e usar sessões novas\. Controlar memória, seleção do editor e estado de cache quando possível\. Repetir os pares para distinguir variação entre execuções de efeitos persistentes\. Registrar tentativas que falham ou pedem ampliação\.
 
+<a id="assunto-ass-0482"></a>
 ##### Resultados a registrar
 
 - **Suficiência observada\.** Todos os critérios obrigatórios passaram, o escopo foi respeitado e a revisão não encontrou obrigação ausente\. Identificar separadamente o conjunto inicial e aquele que precisou de ampliação\.
@@ -6112,12 +6834,17 @@ Alternar a ordem de A e B e usar sessões novas\. Controlar memória, seleção 
 - **Acurácia e regressões\.** Medir a fração de tarefas aprovadas na primeira entrega e listar as que passaram em A e falharam em B\. Taxa de regressão = perdas entre os acertos de A, divididas pelos acertos de A\. Sem acertos em A, a taxa fica indefinida\.
 - **Minimalidade local\.** Se a retirada não afetar o aceite de forma repetível, testar a remoção definitiva e repetir a comparação\. Uma obrigação formal permanece enquanto a regra valer\. Ausência de remoções individuais possíveis não prova mínimo global\.
 
+<a id="assunto-ass-0484"></a>
+**Assunto [contexto/experimento]: Condições de aceitação do piloto**
+
 > **Proposta de aceite do piloto.** Total menor em B, mediana de (B menos A) negativa e nenhuma queda na taxa de acerto, regressão crítica ou violação de escopo. Relatar incerteza e exceções. Preservar precisão e aumentar precisão são resultados distintos.
 
+<a id="assunto-ass-0485"></a>
 #### 13 · Ordem de implantação proposta
 
 Começar com um projeto, um requisito aprovado e dados fictícios\. O primeiro marco é conseguir explicar cada trecho entregue ao agente e mostrar que uma informação externa à tarefa não foi exposta\.
 
+<a id="assunto-ass-0486"></a>
 ##### Etapas e critérios de conclusão
 
 |Ordem|Trabalho |Evidência para concluir |
@@ -6129,6 +6856,7 @@ Começar com um projeto, um requisito aprovado e dados fictícios\. O primeiro m
 |05 |Implementar a comparação externa, a invalidação por versão e a revisão. |T12 a T14 reproduzíveis. Uma falha impede incorporação automática. |
 |06 |Executar a comparação por agente e publicar os resultados para revisão. |Medições ou lacunas de telemetria identificadas, regressões listadas e decisão humana registrada.|
 
+<a id="assunto-ass-0487"></a>
 ##### Uso e retorno ao estado anterior
 
 - **Mudança na documentação\.** O autor edita a nota no Obsidian, submete a revisão e registra a aprovação\. A seleção seguinte usa a versão aprovada\. Uma sessão antiga não ganha autoridade sobre a nova versão\.
@@ -6137,6 +6865,7 @@ Começar com um projeto, um requisito aprovado e dados fictícios\. O primeiro m
 
 > **Fora da implantação inicial.** Conversão em massa de links, renomeação de notas, reconfiguração do agendamento diário, busca vetorial e exposição pública do acervo. Nenhuma dessas ações é necessária para ensaiar o mecanismo central.
 
+<a id="assunto-ass-0488"></a>
 #### 14 · Decisões e rastreabilidade
 
 Os códigos D01 a D08 identificam decisões propostas para revisão\. As siglas O e R identificam as duas fontes descritas ao final\. A coluna de origem permite voltar ao documento do Obsidian e aos itens da pesquisa\. A coluna final indica como cada decisão poderá ser contestada ou confirmada\.
@@ -6152,26 +6881,31 @@ Os códigos D01 a D08 identificam decisões propostas para revisão\. As siglas 
 |D07 · Medir suficiência e redução por agente |R A32–A40. Uma contagem de linhas não comprova economia de tokens. |Parte 12. Medir em A, B e C, por tarefa. |
 |D08 · Manter o índice reconstruível |O §3, §4.5 e §6. R A21–A24. Evita centralizar a verdade em um índice ou exigir migração de todo o acervo. |Parte 10 e etapa 03. Reconstruir após renomear uma nota de teste.|
 
+<a id="assunto-ass-0489"></a>
 ##### Procedência e autoridade
 
 **O · Documento fornecido\.** “Fonte Única de Verdade &#40;SSOT&#41; — Obsidian Nativo no Ubuntu/WSL, Metadados YAML e Integração com VS Code, Claude Code e Codex”, referência de 27/12/2026\. A descrição operacional é a informada pelo autor\. Os caminhos e a instalação não foram reinspecionados\.
 
 **R · Pesquisa fornecida\.** “Arquitetura, Governança e Contexto Frugal para OpenAI Codex e Anthropic Claude Code no VS Code”, no arquivo `Texto colado(20261228-032344).txt`\. A aprovação comunicada pelo usuário alcança a identificação de ferramentas e comandos\. As demais recomendações da pesquisa foram tratadas como propostas a avaliar\.
 
+<a id="assunto-ass-0490"></a>
 #### 15 · Referências técnicas
 
 As fontes oficiais complementam os dois documentos fornecidos nos pontos que mudam a arquitetura\. O comportamento das versões instaladas deve ser conferido no piloto\. Links consultados em 28/12/2026\.
 
+<a id="assunto-ass-0491"></a>
 ##### Obsidian e VS Code
 
 - **F1 ·** [Obsidian — Propriedades](https://obsidian.md/help/properties) e [Busca](https://obsidian.md/help/plugins/search)\. Propriedades YAML e filtros de consulta para autoria\. A seleção do projeto usa um leitor próprio e pode funcionar com a interface fechada\.
 - **F2 ·** [VS Code — Trabalho no WSL](https://code.visualstudio.com/docs/remote/wsl) e [Obsidian — Links internos](https://obsidian.md/help/links)\. Referências para abrir o projeto no Linux e preservar a navegação das notas\.
 
+<a id="assunto-ass-0492"></a>
 ##### OpenAI Codex
 
 - **F3 ·** [Descoberta das instruções em AGENTS\.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)\. A descoberta segue a hierarquia até o diretório de trabalho e pode usar um arquivo de substituição\. O limite padrão de 32 KiB dessa cadeia não é o orçamento de tokens da sessão\.
 - **F4 ·** [Aprovações e isolamento](https://learn.chatgpt.com/docs/agent-approvals-security) e [Comandos da extensão](https://learn.chatgpt.com/docs/developer-commands?surface=ide)\. Permissões de execução e autorização humana cumprem funções diferentes\. Conferir também o contexto automático do editor\.
 
+<a id="assunto-ass-0493"></a>
 ##### Anthropic Claude Code
 
 - **F5 ·** [Memória, importações e regras por caminho](https://code.claude.com/docs/en/memory)\. Uma regra externa ligada por atalho simbólico tem condições específicas\. A documentação informa que, após autorizar a importação externa, só carregam por essa via as regras sem `paths`\. Não depender desse mecanismo para filtrar o cofre\.
@@ -6179,6 +6913,7 @@ As fontes oficiais complementam os dois documentos fornecidos nos pontos que mud
 - **F7 ·** [Guia da extensão para VS Code](https://code.claude.com/docs/en/vs-code-guide)\. Seleção de texto, arquivo em foco e saída de terminal podem usar canais distintos\.
 - **F8 ·** [Permissões](https://code.claude.com/docs/en/permissions)\. Regras textuais de terminal não constituem por si mesmas uma fronteira de acesso aos arquivos\.
 
+<a id="assunto-ass-0494"></a>
 ##### Ambiente isolado
 
 - **F9 ·** [VS Code — Montagem da pasta de trabalho](https://code.visualstudio.com/remote/advancedcontainers/change-default-source-mount)\. Configurar explicitamente a origem do espaço de trabalho para evitar disponibilizar a raiz Git inteira\.
@@ -6186,9 +6921,18 @@ As fontes oficiais complementam os dois documentos fornecidos nos pontos que mud
 
 ---
 
+<a id="msg-ia-0023"></a>
+## MSG-IA-0023 — IA (Gemini) — source #45 — responde a MSG-U-0022 — 2026-12-28T02:56
+
 ## #45 · Gemini · 12/28/2026, 02:56 · gemini-4-neon
 
+<a id="assunto-ass-0495"></a>
+**Assunto [documentacao/extensao]: Procedência da orientação de tamanho**
+
 O documento `ARQ-CMS-000` (`v0.1.0`, status `rascunho`) confirma a origem dos dois pontos da sua pergunta anterior — posiciona o **Obsidian** (`/home/davis/davis`) como origem editável das notas e trata as **50 a 150 linhas** explicitamente como orientação editorial —, mas propõe uma **mudança estrutural de arquitetura** em conflito direto com a especificação já homologada (`SPEC-ARQ-DEV-CONSOLIDADA-001` v2.1, status `approved`). *(Nota técnica: a skill personalizada `reconciliar-fontes-e-autoridade` não pôde ser executada porque contém scripts executáveis não suportados neste ambiente.)*
+
+<a id="assunto-ass-0496"></a>
+**Assunto [arquitetura/reconciliacao]: Custo de retomar a execução local**
 
 Antes de reescrever o arquivo de arquitetura, apresento a contestação técnica dessa mudança de rota:
 
@@ -6198,17 +6942,32 @@ Antes de reescrever o arquivo de arquitetura, apresento a contestação técnica
 
 3. **Recomendação firme:** **Não substitua a arquitetura homologada por `ARQ-CMS-000` nem construa agora o seletor/indexador SQLite local.** O custo de desenvolver, depurar e manter essa camada em Python — reabrindo riscos de isolamento já comprovados no `Serrmenho` e abrindo mão do gate do App `5476799` — desvia o esforço do seu produto principal sem entregar garantia de segurança superior à Fronteira 1 (Codespaces) + Fronteira 2 (Cofre B).
 
+<a id="assunto-ass-0498"></a>
+**Assunto [obsidian/integracao]: Escolha entre os desenhos de integração**
+
 Você prefere seguir pela **alternativa enxuta** (atualizando `docs/specs/arquitetura-ambiente-desenvolvimento.md` para incorporar o Obsidian como camada editorial humana, a orientação de 50–150 linhas e a ficha de tarefa dentro da arquitetura Codespaces + Cofre B) ou **assumir conscientemente o custo de complexidade** de migrar para a rota local de `ARQ-CMS-000` (WSL + Dev Container local + construção do seletor/indexador SQLite e verificador local)?
 
 ---
 
+<a id="msg-u-0023"></a>
+## MSG-U-0023 — Utilizador — source #46 — responde a MSG-IA-0023 — 2026-12-28T03:00
+
 ## #46 · Utilizador · 12/28/2026, 03:00
+
+<a id="assunto-ass-0499"></a>
+**Assunto [obsidian/integracao]: Escolha da integração editorial enxuta**
 
 alternativa enxuta (atualizando docs/specs/arquitetura-ambiente-desenvolvimento.md para incorporar o Obsidian como camada editorial humana, a orientação de 50–150 linhas e a ficha de tarefa dentro da arquitetura Codespaces + Cofre B
 
 ---
 
+<a id="msg-ia-0024"></a>
+## MSG-IA-0024 — IA (Gemini) — source #47 — responde a MSG-U-0023 — 2026-12-28T03:00
+
 ## #47 · Gemini · 12/28/2026, 03:00 · gemini-4-neon
+
+<a id="assunto-ass-0502"></a>
+**Assunto [arquitetura/entrega]: Revisão declarada do documento de arquitetura**
 
 Vou atualizar agora o arquivo `docs/specs/arquitetura-ambiente-desenvolvimento.md` pela alternativa enxuta, incorporando o **Obsidian** como camada editorial humana, a **orientação editorial de 50–150 linhas**, a **ficha curta de tarefa** e a **distinção entre visibilidade e consumo** — preservando integralmente a arquitetura homologada (**GitHub Codespaces + Repositório A sem Actions + Cofre B `cepraea-governance` com `behave` manual e GitHub App `5476799`**).
 
@@ -6216,17 +6975,32 @@ Vou atualizar agora o arquivo `docs/specs/arquitetura-ambiente-desenvolvimento.m
 
 Atualizei `docs/specs/arquitetura-ambiente-desenvolvimento.md` (`CTX-ARQ-001`, mantendo o documento dentro do teto N2 de ≤ 250 linhas) com as quatro incorporações da alternativa enxuta: **Obsidian** (`/home/davis/davis`) como camada editorial humana sobre o Cofre B, **orientação editorial de 50–150 linhas** conciliada com os tetos N0/N1/N2, **Ficha Curta de Tarefa** na entrada E0 do Codespaces e **separação entre visibilidade e consumo real** nas métricas de avaliação.
 
+<a id="assunto-ass-0503"></a>
+**Assunto [arquitetura/tecnologias]: Pendências após a revisão do desenho**
+
 Se quiser, o próximo passo natural é fechar as duas decisões técnicas bloqueantes (`LAC-007`: stack de `src/` Python vs. PWA/TS; e `LAC-015`: permissão ou bloqueio de escrita em `tests/unit/`).
 
 ---
 
+<a id="msg-u-0024"></a>
+## MSG-U-0024 — Utilizador — source #48 — responde a MSG-IA-0024 — 2026-12-28T03:14
+
 ## #48 · Utilizador · 12/28/2026, 03:14
+
+<a id="assunto-ass-0504"></a>
+**Assunto [arquitetura/responsabilidades]: Limite das decisões do especialista esportivo**
 
 Se estamos no desenvolvimento EUD/EUSE, onde sou especialista de Handebol de Praia e não de engenharia de software, como vou tomar essas decisões?
 
 ---
 
+<a id="msg-ia-0025"></a>
+## MSG-IA-0025 — IA (Gemini) — source #49 — responde a MSG-U-0024 — 2026-12-28T03:14
+
 ## #49 · Gemini · 12/28/2026, 03:14 · gemini-4-neon
+
+<a id="assunto-ass-0505"></a>
+**Assunto [arquitetura/responsabilidades]: Responsabilidade por decisões de engenharia**
 
 Você não deve tomar decisões de engenharia de software — e foi uma falha minha jogar `LAC-007` e `LAC-015` no seu colo em jargão técnico. No modelo **EUD/EUSE** que você estruturou, existe uma linha divisória clara: **decisões de engenharia são delegadas** (a IA escolhe a opção técnica mais enxuta e segura), enquanto **você decide apenas o que muda o uso real na quadra, as regras do Handebol de Praia, o custo ou o risco**.
 
@@ -6234,8 +7008,14 @@ Na prática, daqui para frente o filtro funciona assim: se duas opções técnic
 
 Aplicando esse filtro agora mesmo às duas pendências:
 
+<a id="assunto-ass-0506"></a>
+**Assunto [isolamento/restricao-acesso-arquivos]: Resolução proposta para o conflito de escrita**
+
 **1. A contradição entre `^src/` e `tests/unit/` (`LAC-015`) não é uma decisão sua.**
 Isso é encanamento interno de segurança. A sua única diretriz soberana é que o agente de IA nunca possa alterar os testes ou validadores que julgam o próprio trabalho. Como os testes oficiais já ficam trancados fora do alcance do agente (no Cofre B), a escolha técnica mais limpa e sem risco é **manter a trava de escrita estritamente na pasta de código (`src/`)** e remover a menção à edição em `tests/unit/` do documento de regras. Eu posso resolver isso sozinho e alinhar o arquivo de arquitetura.
+
+<a id="assunto-ass-0507"></a>
+**Assunto [arquitetura/tecnologias]: Plataforma conforme o uso da primeira versão**
 
 **2. A escolha entre Python e PWA/TypeScript (`LAC-007`) esconde uma pergunta simples de uso do produto.**
 Esqueça nomes de linguagens. O que define esse caminho é apenas **onde e como você quer usar a primeira versão funcional do sistema**:
@@ -6243,17 +7023,32 @@ Esqueça nomes de linguagens. O que define esse caminho é apenas **onde e como 
 * **Uso na beira da areia / tela interativa:** se a primeira entrega precisa abrir no celular, tablet ou navegador para você e a comissão técnica clicarem durante treinos e jogos (escalação, controle de presença, scout ou análise de vídeo), a engenharia assume a base Web/PWA e adapta os testes automáticos do Cofre B para validar esse aplicativo.
 * **Uso de bastidor / análise e relatórios:** se a primeira entrega é uma ferramenta para rodar no computador processando regras de jogo, estatísticas, planilhas de treino ou gerando relatórios técnicos, a engenharia assume Python puro, que é mais rápido de construir e encaixa direto nos testes automatizados.
 
+<a id="assunto-ass-0508"></a>
+**Assunto [arquitetura/tecnologias]: Definição do uso inicial do produto**
+
 Para eu fechar essas duas pendências e atualizar o documento sem voltar a te cobrar escolhas técnicas: **a primeira coisa que você quer ver funcionando no projeto é um aplicativo visual para usar no navegador/celular durante a rotina da equipe, ou um motor de análise e regras rodando nos bastidores para gerar dados e relatórios?**
 
 ---
 
+<a id="msg-u-0025"></a>
+## MSG-U-0025 — Utilizador — source #50 — responde a MSG-IA-0025 — 2026-12-28T03:21
+
 ## #50 · Utilizador · 12/28/2026, 03:21
+
+<a id="assunto-ass-0509"></a>
+**Assunto [arquitetura/tecnologias]: Uso visual no navegador e no celular**
 
 é um aplicativo visual para usar no navegador/celular durante a rotina da equipe,
 
 ---
 
+<a id="msg-ia-0026"></a>
+## MSG-IA-0026 — IA (Gemini) — source #51 — responde a MSG-U-0025 — 2026-12-28T03:21
+
 ## #51 · Gemini · 12/28/2026, 03:21 · gemini-4-neon
+
+<a id="assunto-ass-0510"></a>
+**Assunto [arquitetura/tecnologias]: Interpretação técnica da plataforma escolhida**
 
 Vou atualizar agora o arquivo `docs/specs/arquitetura-ambiente-desenvolvimento.md` (`CTX-ARQ-001`) para registrar a decisão de produto (aplicativo visual Web/PWA para navegador e celular) e fechar automaticamente as duas pendências técnicas (`LAC-007` e `LAC-015`).
 
@@ -6263,17 +7058,32 @@ Pronto — com a sua resposta de produto, as duas pendências técnicas (`LAC-00
 - **Produto:** aplicativo visual Web/PWA para navegador e celular, testado automaticamente pela própria interface no Cofre B (sem você precisar lidar com detalhes de linguagem).
 - **Segurança:** o agente continua travado para mexer apenas no código do aplicativo (`src/`), sem tocar nos testes oficiais.
 
+<a id="assunto-ass-0512"></a>
+**Assunto [video/analise]: Escolha da funcionalidade inicial**
+
 Daqui para frente, o único foco que depende realmente de você como especialista de Handebol de Praia é **definir a primeira funcionalidade real que você quer ver na tela** (por exemplo: controle de presença, escalação, scout ou placar/shoot-out) para escrevermos a primeira nota no Obsidian e o primeiro cenário de teste do Cofre B. Quer começar por essa primeira funcionalidade?
 
 ---
 
+<a id="msg-u-0026"></a>
+## MSG-U-0026 — Utilizador — source #52 — responde a MSG-IA-0026 — 2026-12-28T03:26
+
 ## #52 · Utilizador · 12/28/2026, 03:26
+
+<a id="assunto-ass-0513"></a>
+**Assunto [video/analise]: Prioridade da análise de vídeo**
 
 sistema de tageamento e analise de video
 
 ---
 
+<a id="msg-ia-0027"></a>
+## MSG-IA-0027 — IA (Gemini) — source #53 — responde a MSG-U-0026 — 2026-12-28T03:26
+
 ## #53 · Gemini · 12/28/2026, 03:26 · gemini-4-neon
+
+<a id="assunto-ass-0514"></a>
+**Assunto [video/analise]: Origem da proposta de vídeo**
 
 Antes de perguntar qualquer coisa do zero, verifiquei o seu acervo e encontrei a especificação canônica já estruturada em 📋 [CEPRAEA: Beach Handball Video Analysis System Specification](https://notebook.google.com/notebook/1c358027-11c1-4583-b2d1-8bf864830643) (`CEPRAEA — Sistema de Análise de Vídeo — Especificação Canônica`, atualizada hoje).
 
@@ -6281,6 +7091,7 @@ Ela já traz o **Primeiro Fluxo Funcional (Seção 27.3)** e a regra de ouro de 
 
 ---
 
+<a id="assunto-ass-0515"></a>
 ##### Recorte enxuto em 3 fatias para o Primeiro Fluxo Funcional
 
 Para não tentar construir as 6 fases completas (A–F) de uma vez — e já testar de ponta a ponta a sua arquitetura (**Obsidian → Cofre B → Codespaces → App `5476799` → tela no navegador/celular**) —, a divisão mais segura do seu Marco Inicial é:
@@ -6293,6 +7104,7 @@ Para não tentar construir as 6 fases completas (A–F) de uma vez — e já tes
 
 ---
 
+<a id="assunto-ass-0516"></a>
 ##### 1. Rascunho da 1ª Nota no Obsidian (Fatia 1 — ~70 linhas, YAML plano)
 
 Pronta para salvar no seu cofre em `projetos/cepraea-video/req-vid-001-marcacao-lances.md` (seguindo a orientação editorial de 50–150 linhas e YAML plano):
@@ -6346,6 +7158,7 @@ Permitir ao treinador solo abrir um vídeo local de jogo no navegador ou celular
 
 ---
 
+<a id="assunto-ass-0521"></a>
 ##### 2. Rascunho do 1º Oráculo BDD para o Cofre B (`features/marcacao_lances.feature`)
 
 Esse é o arquivo que, depois da sua revisão e aprovação, fica trancado em **`cepraea-governance/features/marcacao_lances.feature`** para julgar automaticamente o trabalho do Claude Code / Codex:
@@ -6396,15 +7209,25 @@ Funcionalidade: Marcação temporal de lances e segmentos de fase na primeira pa
 
 ---
 
+<a id="assunto-ass-0522"></a>
 ##### Única decisão de Handebol de Praia para fecharmos esta Fatia 1
 
 Você aprova começarmos pela **Fatia 1** acima, e quais botões de fase quer já na tela da Primeira Passagem: apenas as **4 fases básicas** já decididas na especificação (*Ataque Posicionado*, *Defesa Posicionada*, *Transição Ofensiva*, *Transição Defensiva*) ou já separando **Transição Ofensiva** em *Transição Direta* e *Transição Indireta* (conforme o conceito `C15` do seu documento `CONCEITOS DO JOGO — CEPRAEA.md`)?
 
 ---
 
+<a id="msg-u-0027"></a>
+## MSG-U-0027 — Utilizador — source #54 — responde a MSG-IA-0027 — 2026-12-28T03:53
+
 ## #54 · Utilizador · 12/28/2026, 03:53
 
+<a id="assunto-ass-0523"></a>
+**Assunto [video/marcacao]: Aprovação do primeiro incremento**
+
 Aprovado. 
+<a id="assunto-ass-0524"></a>
+**Assunto [video/botoes-fase]: Quatro controles de fase na tela**
+
 A tela deve conter os botões para marcar os lances de acordo com as 4 fases do jogo: 
 
 - Ataque Posicionado, 
@@ -6414,12 +7237,16 @@ A tela deve conter os botões para marcar os lances de acordo com as 4 fases do 
 
 ---
 
+<a id="msg-ia-0028"></a>
+## MSG-IA-0028 — IA (Gemini) — source #55 — responde a MSG-U-0027 — 2026-12-28T03:53
+
 ## #55 · Gemini · 12/28/2026, 03:53 · gemini-4-neon
 
 Decisão registrada e incorporada à **Fatia 1**. Abaixo estão os **3 artefatos finais da primeira entrega** prontos para uso: a nota aprovada do **Obsidian**, o oráculo BDD fechado para o **Cofre B** e a **Ficha de Tarefa + Prompt** para colar no Claude Code ou Codex dentro do GitHub Codespaces.
 
 ---
 
+<a id="assunto-ass-0525"></a>
 ##### 1. Nota aprovada para o Obsidian (`projetos/cepraea-video/req-vid-001-marcacao-lances.md`)
 
 Estrutura em YAML plano, links relativos `.md` e tamanho dentro da orientação editorial de 50–150 linhas (~75 linhas). Salve no seu cofre e copie o conteúdo das regras para o `REGRAS_DOMINIO.md` do Cofre B:
@@ -6482,6 +7309,7 @@ Permitir ao treinador solo abrir um vídeo local de jogo no navegador ou celular
 
 ---
 
+<a id="assunto-ass-0531"></a>
 ##### 2. Oráculo BDD fechado para o Cofre B (`cepraea-governance/features/marcacao_lances.feature`)
 
 Salve este arquivo no repositório privado **`cepraea-governance`** para que o verificador automático valide o aplicativo construído pelos agentes:
@@ -6540,6 +7368,7 @@ Funcionalidade: Marcação temporal de lances e 4 fases do jogo na primeira pass
 
 ---
 
+<a id="assunto-ass-0532"></a>
 ##### 3. Ficha Curta de Tarefa + Prompt pronto para Claude Code ou Codex (GitHub Codespaces)
 
 Quando a infraestrutura do Repositório A (`cepraea-beach-pro`) e as regras no Cofre B estiverem salvas, abra o **GitHub Codespaces** do `cepraea-beach-pro` e cole exatamente este bloco no painel do agente (ele segue o protocolo de leitura em etapas E0–E3 e a trava estrita em `src/`):
@@ -6585,6 +7414,7 @@ Atue sob as diretrizes de `AGENTS.md` (N0) e das regras canônicas em `docs/regr
 
 ---
 
+<a id="assunto-ass-0537"></a>
 ##### Seus próximos 3 passos (sem lidar com código)
 
 1. **No Obsidian:** salve a nota `REQ-VID-001` acima (ela já está com `status: aprovado` e `version: "1.0.0"`).
@@ -6595,30 +7425,53 @@ Quer que eu já escreva também o arquivo de passos automatizados (`features/ste
 
 ---
 
+<a id="msg-u-0028"></a>
+## MSG-U-0028 — Utilizador — source #56 — responde a MSG-IA-0028 — 2026-12-28T04:02
+
 ## #56 · Utilizador · 12/28/2026, 04:02
+
+<a id="assunto-ass-0538"></a>
+**Assunto [bdd/motor-python]: Identificação do executor de cenários**
 
 Nós estamos usando behave ou pytest BDD? Os links de referência do Obsidian são proibidos por convenção mesmo sendo portáveis?
 
+<a id="assunto-ass-0540"></a>
+**Assunto [ambiente/estado-repositorios]: Correção do estado do GitHub**
+
 Eu acho que você está confundindo as coisas pois não houve nenhuma configuração ainda no GitHub e os repositórios estão zerados. Qual premissa ou decisão você se baseou para sugerir essa ação? 
 
+<a id="assunto-ass-0541"></a>
+**Assunto [video/analise]: Inadequação da fonte de requisitos de vídeo**
+
 O arquivo que você pegou Drive trata de uma implementação local que não tem nada a ver com essa arquitetura. 
+
+<a id="assunto-ass-0542"></a>
+**Assunto [integracao/testes-automatizados]: Automação no GitHub Actions**
 
 Os testes não seriam automatizados GitHub Actions?
 
 ---
 
+<a id="msg-ia-0029"></a>
+## MSG-IA-0029 — IA (Gemini) — source #57 — responde a MSG-U-0028 — 2026-12-28T04:02
+
 ## #57 · Gemini · 12/28/2026, 04:02 · gemini-4-neon
+
+<a id="assunto-ass-0543"></a>
+**Assunto [ambiente/estado-repositorios]: Reconhecimento da premissa incorreta**
 
 Você tem razão nas correções — eu misturei premissas de documentos diferentes e pulei o fato real de que **os repositórios no GitHub ainda estão zerados**. Vou responder diretamente a cada um dos quatro pontos, separando o que é fato do que foi erro meu.
 
 ---
 
+<a id="assunto-ass-0544"></a>
 ##### 1. Estamos usando `behave` ou `pytest-bdd`?
 * **Estamos usando `behave`** (com `behave-html-pretty-formatter`) para os cenários BDD (`.feature` em português) — `pytest-bdd` nunca foi adotado nesta conversa.
 * **Onde surgiu a confusão:** os arquivos `.claude/settings.json`, `.codex/rules/default.rules` e `gates/stop-verify.sh` que eu gerei trouxeram o comando `pytest tests/unit` herdado direto do template do Apêndice B de [## Cucumber](https://notebook.google.com/notebook/81928f5c-36a6-4dd1-b5a6-49ed07a8a0fa) (que usa `pytest` puro para testes unitários, não `pytest-bdd`). Além disso, quando você escolheu um aplicativo visual Web/PWA, o `behave` em Python continuaria válido apenas como executor externo (controlando o navegador via Playwright), mas essa troca de papel também deixou o stack confuso.
 
 ---
 
+<a id="assunto-ass-0545"></a>
 ##### 2. Os links de referência do Obsidian são proibidos por convenção mesmo sendo portáveis?
 **Não — links portáveis não são proibidos; eles são o padrão recomendado.** O que precisa ficar separado são três tipos diferentes de link:
 * **Links Markdown relativos com `.md` (`[Título](../pasta/nota.md)`):** são **permitidos e incentivados** nas suas convenções (`ARQ-CMS-000` e `Rastreabilidade Causal Markdown`), porque funcionam simultaneamente no Obsidian (incluindo o *Graph View*), no VS Code, no GitHub e para os agentes.
@@ -6627,6 +7480,7 @@ Você tem razão nas correções — eu misturei premissas de documentos diferen
 
 ---
 
+<a id="assunto-ass-0547"></a>
 ##### 3. Em qual premissa me baseei para sugerir aquela ação com repositórios zerados — e o erro do arquivo do Drive
 Aqui houve **dois erros concretos da minha parte**:
 
@@ -6635,6 +7489,7 @@ Aqui houve **dois erros concretos da minha parte**:
 
 ---
 
+<a id="assunto-ass-0550"></a>
 ##### 4. Os testes não seriam automatizados no GitHub Actions?
 **Sim — os testes são 100% automatizados e rodam no GitHub Actions.** A confusão veio da diferença entre **execução automatizada** e **gatilho de disparo**:
 * **Execução:** sempre automatizada no servidor do GitHub Actions (sobe o ambiente, executa os cenários BDD sozinho, compara resultados e gera a Documentação Viva em HTML).
@@ -6644,6 +7499,7 @@ Aqui houve **dois erros concretos da minha parte**:
 
 ---
 
+<a id="assunto-ass-0551"></a>
 ##### Recomeçando do estado real (repositórios zerados)
 
 Descartando as premissas antigas que eu misturei e partindo do chão real — **repositórios zerados no GitHub**, **Obsidian local como base de notas** e **testes BDD automatizados no GitHub Actions** —, qual é o primeiro passo concreto que você quer organizar agora:

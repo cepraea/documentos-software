@@ -8,7 +8,11 @@ Mais do que um manual passivo de onboarding, ela funciona como contexto operacio
 
 Atue como um Engenheiro de Contexto e Arquiteto de Documentação de software, para elabor artefatos textuais, estruturados e versionados que servem como base de conhecimento, contexto e regras de operação para agentes de IA durante o ciclo de desenvolvimento de software, no desenvolvimento assistido por IA.
 
-Para criação dos artefatos, utilize [docs.md](docs.md)
+## Validação de Históricos Conversacionais (`contexto-ia/`)
+
+- Para registrar os históricos, siga estritamente as intruções em [GUIA-001](/contexto-ia/GUIA-001-diretrizes_para_registro_granular_de_assuntos_drtz_01.md) e [GUIA-002](/contexto-ia/GUIA-002-conven_o_para_registro_de_hist_ricos_de_mensagens_drtz_02.md)
+- Ao criar ou alterar qualquer histórico em `contexto-ia/`, execute obrigatoriamente `python3 ./contexto-ia/validar_registros.py "<caminho/registro-historico-mensagens.yml>"` e siga integralmente o protocolo de validação, autocorreção controlada (máx. 3 ciclos) e parada obrigatória da **`REG-20` (`GUIA-002`)** antes de encerrar.
+- Nunca altere `validar_registros.py`, [GUIA-001](/contexto-ia/GUIA-001-diretrizes_para_registro_granular_de_assuntos_drtz_01.md), [GUIA-002](/contexto-ia/GUIA-002-conven_o_para_registro_de_hist_ricos_de_mensagens_drtz_02.md), o texto original dos Markdowns nem IDs já publicados para forçar aprovação; históricos fora do escopo da tarefa atual que falharem na checagem devem ser apenas reportados para autorização humana.
 
 ## [RULE-001]
 

@@ -1,0 +1,598 @@
+# Index des auteurs cités
+
+p. 459-461
+
+---
+## A
+
+AJURIAGUERRA (J de) – _282_
+
+AL KHWARISMI – _39_
+
+AMOROS (F.) – _126, 367_
+
+ANZIEU (D.) – _174, 176_
+
+APFELBAUM (E.) – _424_
+
+ARIEL (G.) – _367_
+
+ARIÈS (Ph.) – _145, 148, 198, 199, 201_
+
+ARNAUD (P.) – _97_
+
+AUCOUTURIER (B.) – _282, 285, 286_
+
+AZÉMAR (G.) – _453_
+
+---
+
+## B
+
+BACHELARD (G.) – _135, 137_
+
+BARBUT (M.) – _200, 201, 217, 222, 257, 265, 267, 425, 434, 437, 439, 451_
+
+BARTHES (R.) – _174, 175, 176, 239, 249, 322, 323, 351, 355, 419, 423_
+
+BATESON (G.) – _131, 192, 193, 194, 232, 235, 239, 247, 249_
+
+BAUDOUIN (Ch.) – _235, 265, 266, 267_
+
+BAVELAS (A.) – _301_
+
+BÉART (Ch.) – _200, 201_
+
+BELBENOIT (G.) – _453_
+
+BERGE (C.) – _158_
+
+BERNARD (M.-P.) – _453_
+
+BERNOULLI (J.) – _265, 423, 424, 425_
+
+BERNOULLI (N.) – _265, 425_
+
+BERNSTEIN (B.) – _147_
+
+BERTHOZ (A.) – _319, 321_
+
+BERTIN (J.) – _322_
+
+BEYER (E.) – _453_
+
+BINET (A.) – _94_
+
+BIRDWHISTELL (R.) – _322_
+
+BOLTANSKI (L.) – _161, 164_
+
+BONNET– _83_
+
+BONNIER– _317_
+
+BOREL (E.) – _265, 423_
+
+BOUDON (R.) – _84, 88, 129, 131, 132, 219, 222, 233, 235, 267, 425, 449, 450, 451_
+
+BOUET (M.) – _62, 378_
+
+BOULOGNE (A.) – _212_
+
+BOURDIEU (P.) – _145, 147, 148, 159, 160, 164, 203_
+
+BRAUDEL (F.) – _415, 416, 421, 423_
+
+BREMOND (C.) – _437, 451_
+
+BRESSON (F.) – _424_
+
+BRUEGEL (P.) – _141, 199, 315_
+
+BUSS (A.) – _127_
+
+---
+
+## C
+
+CAILLOIS (R.) – _141, 144, 198, 200, 201, 222, 228, 230, 231, 232, 235, 287, 288, 289, 318, 321, 361, 427_
+
+CALVET (L.-J.) – _200, 201, 361, 378_
+
+CARON (J.) – _453_
+
+CARROLL (L.) – _233, 240, 415, 423_
+
+CARTWRIGHT (D.) – _446_
+
+CHATEAU (J.) – _118, 119, 287, 289, 427_
+
+CHAUVIER (R.) – _454_
+
+CHEVALLARD (Y.) – _97_
+
+CHOMSKY (N.) – _432, 435, 451_
+
+CLAPARÈDE (R.) – _427_
+
+CODOL (J.-P.) – _425_
+
+CONDORCET (A.) – _265, 448_
+
+CONQUET (P.) – _271_
+
+CONRAD (K.) – _317_
+
+CORRAZE (J.) – _317, 321_
+
+COSTE (J.-C.) – _286_
+
+COUBERTIN (P. de) – _360, 378_
+
+CROZIER (M.) – _129_
+
+CUVIER (G.) – _47_
+
+---
+
+## D
+
+DANSE (P.) – _454_
+
+DARWIN (Ch.) – _432_
+
+DAVAL (R.) – _265, 266, 267, 425_
+
+DAVAL (S.) – _267_
+
+DAVIS (M.) – _424, 425_
+
+DEFRANCE (J.) – _161, 164, 379, 391_
+
+DELAUNAY (M.) – _181, 183_
+
+DEMENY (G.) – _97, 366, 367, 370, 378, 393_
+
+DESCARTES (R.) – _365, 366, 367, 378_
+
+DOGSON (C.) – _233_
+
+DEVALUEZ (J.) – _453_
+
+DRANSART (G.) – _454_
+
+DUGAS (E.) – _144_
+
+DUNNING (E.) – _144, 391, 423_
+
+DUPRÉ (E.) – _282_
+
+DURING (B) – _123_
+
+DURKHEIM (E.) – _129_
+
+---
+
+## E
+
+EIBL-EIBESFELDT (I.) – _432, 451_
+
+ELIAS (N.) – _100, 141, 143, 144, 145, 148, 351, 352, 355, 379, 382, 383, 384, 391, 420, 423_
+
+ENAULT (G.) – _62_
+
+ENGHEHARD (J.-L.) – _62_
+
+ESCHER (M.) – _240, 249_
+
+ESPINAS (A.) – _264, 265_
+
+EUCLIDE– _265_
+
+EULER (L.) – _158_
+
+---
+
+## F1
+
+FAUCHEUX (C.) – _424_
+
+FERMAT – _265, 424_
+
+FISCH (R.) – _194, 249_
+
+FLAMENT (C.) – _301, 302, 446, 451_
+
+FLORÈS (C.) – _277_
+
+FLOURENS – _278, 318_
+
+FOURÈS – _378_
+
+FRAISSE (P.) – _277_
+
+FRANCO (J.) – _378_
+
+FREUD (S.) – _174, 175, 176, 265_
+
+FRIEDMANN (G.) – _364, 366, 378_
+
+FROISSART – _141. 196_
+
+---
+
+## G
+
+GARRIGOU (A.) – _379, 391_
+
+GAUSS (C.-F.) – _265_
+
+GEOFFROY-SAINT-HILAIRE (E.) – _47_
+
+GILLE (B.) – _364, 378_
+
+GILLOT (G.) – _454_
+
+GOFFMAN (E.) – _314_
+
+GRANDJOUAN (J.-O.) – _198, 201, 361_
+
+GRANGE (J.) – _198, 201_
+
+GRÉCO (P.) – _182, 314_
+
+GRÉMY (J.-P) – _437, 451_
+
+GREY WALTER (W.) – _367_
+
+GRIAULE (M.) – _148, 206, 212_
+
+GUILBAUD (G.-Th.) – _114, 423, 425, 426, 444, 448_
+
+GUILLEMAIN (B.) – _351, 355, 357, 378_
+
+GUILLEMARD (G.) – _212_
+
+---
+
+## H
+
+HALL (E.) – _277, 278, 279, 321_
+
+HARARY (F.) – _446_
+
+HEAD – _317_
+
+HÉBERT (G.) – _46, 97, 366, 378_
+
+HEIDER (F.) – _446_
+
+HELMICK-BEAVIN (J.) – _194, 249_
+
+HENRIOT (J.) – _235, 361, 427_
+
+HOC (J.-M.) – 77, _83_
+
+HOLMES_–317_
+
+HUIZINGA (J.) – _141, 144, 198, 199, 201, 225, 226, 235, 383, 384, 391, 415, 423, 427_
+
+HURTIG (M.) – _69, 72_
+
+HURTIG (M.-Cl.) – _69, 72_
+
+HUYGHENS (C.) – _196, 424_
+
+---
+
+## I
+
+IRLINGER (P.) – _454_
+
+---
+
+## J
+
+JAKOBSON (R.) – _150. 152, 153, 238, 249, 432, 451_
+
+JAKSON (D.) – _194, 249_
+
+JANET (P) – _265_
+
+JEU (B.) – _351, 355_
+
+JUSSERAND (J.-J.) – _146, 148_
+
+---
+
+## K
+
+KLEIN (M.) – _174, 176_
+
+KLEIST (K.) – _282_
+
+---
+
+## L
+
+LA FONTAINE (J de) – _119, 226_
+
+LABORIT (H.) – _364_
+
+LABOV (W.) – _147_
+
+LACROIX (B.) – _391_
+
+LADRIÈRE (J.) – _378_
+
+LAMARCK (J.-B.) – _47_
+
+LAPIERRE (A.) – _282, 285, 286_
+
+LAPLACE (P–S.) – _265_
+
+LAPLANCHE (J.) – _173_
+
+LAURIÈRE (J.-L.) – _83_
+
+LE BE (G.) – _141_
+
+LE BOULCH (J.) – _46, 97, 126, 279, 280, 285, 319, 321_
+
+LE LIONNAIS (F.) – _362, 379_
+
+LE MOAN (M.-J.) – _437, 451_
+
+LE NY (J.-F.) – _277_
+
+LEAVITT (H.-J.) – _301, 302_
+
+LEIBNIZ (G.-W.) – _196, 423_
+
+LETESSIER (J.) – _125_
+
+LÉVI-STRAUSS (C.) – _148, 362, 379, 435_
+
+LEWIN (K.) – _121, 301_
+
+LING (P.-H.) – _255_
+
+LINNÉ (C.) – _47_
+
+LINTON (R.) – _314, 316_
+
+LITTRÉ (E.) – _349, 357, 358_
+
+LORIN (A.) – _62_
+
+LOUVEAU (C.) –
+
+LUCE (D.) – _424_
+
+---
+
+## M
+
+MAGNANE (G.) – _138, 139_
+
+MAHLO (F.) – _209, 210, 211, 212_
+
+MARCHAL (J.-C.) – _212_
+
+MARTINET (A.) – _259, 322_
+
+MARTINET (J.) – _322_
+
+MARX (K.) – _129_
+
+MAUSS (M.) – _138, 145, 148, 159, 164, 193, 194, 321, 322, 383, 392_
+
+MAYO (E.) – _121_
+
+MEAD (G.-H.) – _314_
+
+MERTON (R.) – _129, 132_
+
+METZ (C.) – _322_
+
+MEYNARD (R.) – _213_
+
+MILGRAM (S.) – _127_
+
+MONJARDET (B.) – _257_
+
+MONTAGNER (H.) – _455_
+
+MONTMORT (R de) – _424_
+
+MONTPELLIER (G. de) – _277_
+
+MORA (M.) – _378_
+
+MORENO (J.-L.) – _121, 314, 316_
+
+MORGAN (W.) – _380_
+
+MORGENSTERN (O.) – _424, 426_
+
+MORIN (E.) – _364_
+
+MOSCOVICI (S.) – _424_
+
+MOUNIN (G.) – _178, 179, 264, 322_
+
+MUCCHIELLI (R.) – _319_
+
+MURCIA (R.) – _455_
+
+---
+
+## N
+
+NAISMITH (G.) – _388_
+
+NEUMANN (J. von) – _424, 426, 427_
+
+NEWCOMB (T.M.) – _314_
+
+---
+
+## O
+
+OLERON (G.) – 277
+
+---
+
+## P
+
+PAILLARD (C.) – _69, 72_
+
+PARETO (V.) – _265_
+
+PARIS (B.) – _455_
+
+PARLEBAS (P.) – _97, 144, 249, 277, 289, 302, 379, 392, 405_
+
+PARSONS (T.) – _265_
+
+PASCAL (B.) – _196, 265, 266, 267, 423_
+
+PEIRCE (C.S.) – _322_
+
+PELCHAT (C.) – _453_
+
+PERRAULT (Ch.) – _119_
+
+PFISTER (R.) – _127_
+
+PIAGET (J.) – _43, 87, 88, 137, 153, 154, 171, 175, 176, 181, 182, 268, 277, 282, 287, 329, 330, 331, 335, 361, 427, 438, 439, 451_
+
+PICK – 317
+
+PIRANDELLO (L.) – _240_
+
+PLATON – _431_
+
+POCIELLO (Ch.) – _161, 164_
+
+POISSON (D.) – _265_
+
+PONTALIS (J.-B.) – _173, 176_
+
+PORPHYRE– _47_
+
+PRIETO (L.) – _178, 179, 322_
+
+PROPP (V.) – _435, 436, 437, 438, 451_
+
+PUJADE-RENAUD (C.) – _153_
+
+---
+
+## R
+
+RABELAIS (F.) – _199, 315_
+
+RAÏFFA (H.) – _226, 405, 424, 426_
+
+RAPOPORT (A.) – _424, 426_
+
+RIBOT (T.) – _265_
+
+RICHARD (J.-F.) – _83_
+
+ROCHEBLAVE-SPENLÉ (A.-M.) – _314, 316_
+
+ROUSSEAU (J.-J.) – _84, 87, 88, 129, 225_
+
+ROY (B.) – _158_
+
+---
+
+## S
+
+SACHE (A.) – _158_
+
+SAUSSURE (F de) – _322, 323, 335, 336, 348_
+
+_349, 350, 393, 394_
+
+SCARPA – _318_
+
+SCHILDER – _317, 321, 322_
+
+SCHMITT (A.) – _207, 208, 212_
+
+SEIDLER (E.) – _357, 379_
+
+SERRES (M.) – _364_
+
+SEURIN (P.) – _455_
+
+SHÉRIF (M.) – _121_
+
+SHERRINGTON– _318_
+
+SHILL (E.) – _265_
+
+SHUBIK (M.) – _424_
+
+SOUBIRAN (G.-B.) – _286_
+
+STELLA (J.) – _141_
+
+---
+
+## T
+
+TERRAY (L.) – _175, 176_
+
+THIBAULT (J.) – _455_
+
+THILL (E.) – _455_
+
+THOMAS (R.) – _455_
+
+TIBERGHIEN (G.) – _83_
+
+TOCQUEVILLE (A.) – _129_
+
+TOURAINE (A.) – _265_
+
+TREMAUD (H.) – _290, 292, 414_
+
+TURING – _81_
+
+---
+
+## U
+
+ULMANN (J.) – _119, 123, 356, 357, 358, 366, 379_
+
+---
+
+## V
+
+VANDERSCHMITT (G.) – _62_
+
+VIAL (M.) – _281, 286_
+
+VIGARELLO (G.) – _454_
+
+VIVES (J.) – _277_
+
+---
+
+## W
+
+WALLON (H.) – _79, 282_
+
+WATZLAWICK (P.) – _194, 249_
+
+WEAKLAND (J.) – _194, 249_
+
+WERNICKE (C.) – _282_
+
+WINGFIELD (W.) – _386, 415_
+
+---

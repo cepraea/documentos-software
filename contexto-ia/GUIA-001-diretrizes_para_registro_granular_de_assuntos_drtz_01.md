@@ -3,7 +3,7 @@ id: DOC-004
 title: Diretrizes para Registro Granular de Assuntos
 type: guia
 status: rascunho
-version: 0.4.0
+version: 0.5.0
 system: validacao-textual
 owner: "[DEFINIR: responsável pela manutenção]"
 paths:
@@ -181,7 +181,15 @@ O campo `source_ref.locator` DEVE apontar para título, subtítulo ou outro marc
 4. O responsável DEVE extrair para cada unidade a `subject_key`, o `semantic_title` (sem cópia mecânica de cabeçalhos numerados ou genéricos), o `claim`, o `epistemic_role`, o `epistemic_status` e os vínculos concretos em `sustains` (sem copiar definições do catálogo).
 5. O responsável DEVE registrar em `relations` apenas vínculos lógicos direcionados (`detalha`, `fundamenta`, `contesta`, `revisa`, `substitui`, `evidencia`, `valida`, `depende_de`), deixando o agrupamento por assunto exclusivamente no catálogo.
 6. O responsável DEVE atribuir IDs novos sem alterar IDs já publicados, inserir a marcação no Markdown e criar a entrada YAML com o mesmo ID.
-7. O responsável DEVE executar o validador automatizado (`validar_registros.py`) para comprovar a conformidade de âncoras, schema fechado, catálogo canônico, relações e destinos antes de declarar a catalogação concluída.
+7. O responsável DEVE executar o validador automatizado (`validar_registros.py`) sobre o índice produzido e, caso receba `RESULTADO: REPROVADO`, seguir integralmente o ciclo fechado de autocorreção controlada e parada obrigatória definido em **`REG-20` (`GUIA-002`)** até obter `RESULTADO: APROVADO (0 erros)`.
+
+### 4.1. Tratamento obrigatório de erros `[ASS-*]` retornados pelo validador
+
+| Código de erro | Natureza | Ação obrigatória no histórico da tarefa |
+| --- | --- | --- |
+| `ASS-005`, `ASS-007`, `ASS-018`, `ASS-019` | Marcação/âncora no Markdown ou vínculo YAML↔âncora | **Autocorrigir:** mover âncora para linha própria fora de bloco de código, eliminar empilhamento ou sincronizar `topics` sem alterar o texto original. |
+| `ASS-008`, `ASS-013`, `ASS-014`, `ASS-016`, `ASS-017`, `ASS-020` | Tipagem de `timestamp`, título mecânico/genérico, `subject_key`, `sustains` copiando `definition`, `mesmo_assunto` ou schema fechado | **Autocorrigir no YAML:** aplicar aspas em `timestamp`, reescrever `semantic_title` pelo domínio, ajustar `subject_key` em `kebab-case`, apontar `sustains` para ID/objeto concreto, remover `mesmo_assunto` e remover chaves não autorizadas. |
+| `ASS-004` (ID duplicado já publicado) ou `ASS-012` (ambiguidade que altera sentido) | Risco de corrupção de identidade ou interpretação sem base | **Parada obrigatória (*hard stop*):** não renumerar IDs publicados nem inventar classificação; registrar `[DEFINIR: motivo]` e reportar ao utilizador. |
 
 ## 5. Critérios de aceitação
 
