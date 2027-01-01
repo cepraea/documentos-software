@@ -1,7 +1,18 @@
 ---
+id: DOC-006
+type: guia
+status: em-revisao
+version: 1.0.0
+system: validacao-textual
+owner: "[DEFINIR: responsável pela manutenção]"
+tags:
+  - historico-conversacional
+  - rastreabilidade
+aliases: []
 title: "Governança de Grafos"
 created: 2026-12-29T13:31:28.000Z
-updated: 2026-12-29T21:33:44.000Z
+updated: 2026-12-31
+source_updated: 2026-12-29T21:33:44.000Z
 exported: 2026-12-31T07:17:49.335Z
 models: ["gemini-4-neon"]
 source: "https://gemini.google.com/app/4bdc7fb26c5ab9f5"
@@ -10,15 +21,29 @@ platform: "Gemini"
 
 # Governança de Grafos
 
+> Navegação analítica: [Registro de mensagens](./registro-historico-mensagens.yml) · [Catálogo de assuntos](../catalogo-assuntos-canonicos.yml)
+
 ---
 
+<a id="msg-u-0001"></a>
+## MSG-U-0001 — Utilizador — source #1 — 2026-12-29T10:31
+
 ## #1 · Utilizador · 12/29/2026, 10:31
+
+<a id="assunto-ass-0001"></a>
+**Assunto [grafo/rastreabilidade]: Justificação das afirmações**
 
 Explique detalhadamente, justificando as afirmações
 
 ---
 
+<a id="msg-ia-0001"></a>
+## MSG-IA-0001 — IA (Gemini) — source #2 — responde a MSG-U-0001 — 2026-12-29T10:31
+
 ## #2 · Gemini · 12/29/2026, 10:31 · gemini-4-neon
+
+<a id="assunto-ass-0002"></a>
+**Assunto [grafo/rastreabilidade]: Origem do diagnóstico de rastreabilidade**
 
 O [trecho selecionado](../arquitetura-chatgpt/analise-validacao-textual.md#parecer_técnico_análise_do_diagrama_de_rastreabilidade_bidirecional) sintetiza o diagnóstico central do parecer: o diagrama atual é uma boa fundação conceitual para rastreabilidade, mas ainda é **insuficiente como especificação normativa** porque deixa margem para ambiguidade interpretativa, falhas silenciosas de integridade e explosão de contexto nos agentes de IA.
 
@@ -26,8 +51,10 @@ Abaixo está o detalhamento de cada afirmação e as justificativas técnicas qu
 
 ---
 
+<a id="assunto-ass-0003"></a>
 #### Por que os cinco componentes são prioritários
 
+<a id="assunto-ass-0004"></a>
 ##### 1. Dicionário semântico dos registros e relacionamentos
 **O que define:** o significado normativo, o escopo e as fronteiras exatas de cada um dos 15 tipos de registro (`NEC`, `PRB`, `MOT`, `EVI`, `JUS`, `REQ`, `DEC`, `ARQ`, `CON`, `INT`, `CAC`, `ACA`, `IMP`, `VER`, `VAL`) e dos 14 pares de relacionamentos (28 denominações diretas e inversas).
 
@@ -37,34 +64,53 @@ Abaixo está o detalhamento de cada afirmação e as justificativas técnicas qu
 
 ---
 
+<a id="assunto-ass-0005"></a>
 ##### 2. Matriz normativa das combinações permitidas e suas cardinalidades
 **O que define:** quais triplas exatas `(Origem, Predicado, Destino)` são válidas (e seus inversos) e quais são as quantidades mínimas e máximas de vínculos exigidos por tipo de registro (cardinalidade).
 
 **Justificativa:**
 * **Ambiguidade de nós agrupados:** no diagrama, origens e destinos convergem em nós intermediários de relacionamento, o que gera **44 combinações diretas** (88 contando os inversos) por combinação cruzada. O próprio diagrama precisou criar uma exceção explícita para bloquear `PRB → origina → ACA`, evidenciando que a leitura visual por si só não garante quais cruzamentos são realmente normativos.
 * **Múltiplos predicados entre o mesmo par de tipos:** dois pares aceitam mais de uma relação direta — `NEC` para `ACA` (`origina` ou `motiva`) e `ARQ` para `IMP` (`especifica` ou `determina`). Por isso, validar apenas se um ID aponta para outro não basta; a regra precisa operar sobre a tripla completa.
+
+<a id="assunto-ass-0006"></a>
+**Assunto [grafo/cardinalidade]: Ausência de mínimos por tipo**
+
 * **Vazio de obrigatoriedade (cardinalidade):** o diagrama não define regras mínimas de existência — por exemplo, se todo `REQ` aprovado exige uma origem (`NEC`/`PRB`), se toda `IMP` precisa apontar para `REQ`/`DEC`, se uma `DEC` pode existir sem fundamentação ou se uma lacuna (`LAC`) aberta bloqueia a implementação. Sem isso, o agente decide por conta própria o que vincular.
 
 ---
 
+<a id="assunto-ass-0007"></a>
 ##### 3. Contrato de auditoria da Etapa 7
 **O que define:** o conjunto formal de regras verificáveis que a Etapa 7 deve executar para aprovar ou reprovar o grafo, expandindo a checagem de simples reciprocidade para um pacote de integridade completo (como os controles propostos `AUD-01` a `AUD-14`).
 
 **Justificativa:**
+
+<a id="assunto-ass-0008"></a>
+**Assunto [grafo/reciprocidade]: Falhas que escapam à reciprocidade**
+
 * **Ambiguidade formal na reciprocidade:** escrever `A → B` e `B ← A` sem o nome da relação representa a mesma orientação, não duas declarações distintas. A integridade precisa ser formalizada com predicados explícitos: $(A, r, B) \iff (B, r^{-1}, A)$, garantindo que o inverso $r^{-1}$ seja o par exato de $r$.
 * **Reciprocidade isolada falha em 50% dos cenários críticos:** na simulação de 8 cenários da análise, a regra de reciprocidade sozinha **aprovou indevidamente 4 casos problemáticos**:
   * Vínculo simétrico entre tipos incompatíveis;
   * Registro completamente isolado (órfão, sem nenhum vínculo);
   * Subgrafo fechado entre si, mas desconectado de qualquer origem legítima;
   * Cadeia formalmente conectada, porém sem evidência real de execução.
+
+<a id="assunto-ass-0009"></a>
+**Assunto [grafo/ciclos]: Distinção entre ciclos semânticos e de dependência**
+
 * **Existência de ciclos diretos:** 7 tipos (`PRB`, `ACA`, `EVI`, `DEC`, `ARQ`, `REQ`, `IMP`) formam ciclos mesmo olhando apenas arestas diretas. O contrato de auditoria precisa separar **ciclos semânticos aceitáveis** (grafo de conhecimento) de **ciclos bloqueantes** (grafo de dependências e fluxo de execução), impedindo travamentos ou precedências impossíveis.
 
 ---
 
+<a id="assunto-ass-0010"></a>
 ##### 4. Política de recuperação seletiva por natureza da tarefa
 **O que define:** regras determinísticas indicando, conforme o tipo de tarefa solicitada ao agente, quais tipos de registro, relações, estados, versões e profundidade de navegação entram no contexto inicial — e quando é permitido expandir esse conjunto (divulgação progressiva).
 
 **Justificativa:**
+
+<a id="assunto-ass-0011"></a>
+**Assunto [grafo/alcance]: Expansão a partir de um requisito**
+
 * **Risco de explosão de contexto em 2 saltos:** a simulação estrutural a partir de um único requisito (`REQ`) mostrou que a navegação bidirecional irrestrita atinge rapidamente todo o modelo:
 
 | Profundidade | Cobertura dos tipos da cadeia |
@@ -73,19 +119,28 @@ Abaixo está o detalhamento de cada afirmação e as justificativas técnicas qu
 | **1 passo** | 8 tipos acumulados — **53,3%** |
 | **2 passos** | 15 tipos acumulados — **100%** |
 
+<a id="assunto-ass-0012"></a>
+**Assunto [grafo/ciclos]: Prevenção de releituras no grafo**
+
 * **Proteção contra loops e excesso de tokens:** além da rápida expansão de tipos, a presença de ciclos exige rastreamento de nós já visitados para evitar releituras redundantes. Sem uma política por tarefa, o agente puxa contexto irrelevante, eleva custo/latência e viola as decisões de seleção determinística (**D02**), divulgação progressiva (**D03**) e restrição de acesso (**D05**).
 
 ---
 
+<a id="assunto-ass-0013"></a>
 ##### 5. Contrato de produção, armazenamento e verificação das evidências
 **O que define:** o que conta como evidência válida (`EVI`), como ela deve ser produzida e armazenada, e como se vincula obrigatoriamente às verificações (`VER`) e validações (`VAL`).
 
 **Justificativa:**
 * **Quebra na cadeia de comprovação:** no diagrama atual, uma ação (`ACA`) pode produzir uma evidência (`EVI`), mas **não existe vínculo direto** conectando `VER` (verificação) ou `VAL` (validação) a `EVI`.
+
+<a id="assunto-ass-0014"></a>
+**Assunto [governanca/veracidade-conclusao]: Risco de declarar conclusão sem prova**
+
 * **Vulnerabilidade a falsas conclusões por IA:** essa lacuna permite que um agente registre que uma verificação ou validação foi concluída sem apontar qual artefato concreto comprova a execução. Isso compromete diretamente o requisito **A31.13** (prevenção de falsas declarações de conclusão) e o princípio de verificação independente (**D06**).
 
 ---
 
+<a id="assunto-ass-0015"></a>
 #### A tese central: rastreabilidade abrangente vs. recuperação seletiva
 
 > *"A rastreabilidade deve ser abrangente, enquanto a recuperação do conhecimento deve ser seletiva."*
@@ -93,19 +148,38 @@ Abaixo está o detalhamento de cada afirmação e as justificativas técnicas qu
 Essa conclusão resolve uma tensão estrutural da arquitetura de **Contexto Mínimo e Suficiente**:
 
 * **Por que a rastreabilidade precisa ser abrangente:** o cofre de conhecimento funciona como memória institucional e trilha de auditoria. Ele precisa registrar toda a cadeia causal (necessidades, decisões, versões substituídas, contradições, lacunas e evidências) para permitir reconstruir o porquê de qualquer escolha técnica, inclusive anos depois. Se a gravação for rasa, a governança se perde.
+
+<a id="assunto-ass-0016"></a>
+**Assunto [contexto/efeito-tokens-acuracia]: Atribuição inicial de ganho de eficiência**
+
 * **Por que a recuperação precisa ser seletiva:** o modelo de linguagem não precisa — e não deve — enxergar o grafo inteiro para executar uma tarefa pontual. Como o grafo alcança 100% dos tipos de registro em apenas dois saltos bidirecionais, entregar tudo o que está conectado sobrecarrega a janela de contexto, aumenta o consumo de tokens (conflitando com o ganho de eficiência observado na análise anterior do próprio parecer) e dilui o foco do agente.
+
+<a id="assunto-ass-0017"></a>
+**Assunto [contexto/selecao]: Separação das camadas de consulta**
 
 Na prática, a arquitetura precisa separar quatro camadas distintas no uso do grafo: o que **existe** registrado (abrangente), o que é **permitido consultar**, o que é **obrigatório para aquela tarefa** e o que é **efetivamente entregue** ao agente naquele turno.
 
 ---
 
+<a id="msg-u-0002"></a>
+## MSG-U-0002 — Utilizador — source #3 — responde a MSG-IA-0001 — 2026-12-29T14:43
+
 ## #3 · Utilizador · 12/29/2026, 14:43
+
+<a id="assunto-ass-0018"></a>
+**Assunto [contexto/fontes]: Influência das sete guias compartilhadas**
 
 Analise o impacto gerado pelo conteúdo das 7 guias compartilhadas, na resposta anterior
 
 ---
 
+<a id="msg-ia-0002"></a>
+## MSG-IA-0002 — IA (Gemini) — source #4 — responde a MSG-U-0002 — 2026-12-29T14:43
+
 ## #4 · Gemini · 12/29/2026, 14:43 · gemini-4-neon
+
+<a id="assunto-ass-0019"></a>
+**Assunto [contexto/fontes]: Concentração da resposta em uma fonte**
 
 O compartilhamento simultâneo das 7 guias teve um **balanço líquido negativo de eficiência**: cerca de **85% a 90% da resposta anterior** apoiou-se exclusivamente na **Guia 1** (o parecer do ChatGPT), enquanto as outras 6 guias trouxeram contribuições apenas pontuais ou nulas, elevaram a redundância, provocaram **truncamento por tamanho em todas as 7 guias** e favoreceram um deslize sutil de atribuição entre pareceres.
 
@@ -121,21 +195,29 @@ O compartilhamento simultâneo das 7 guias teve um **balanço líquido negativo 
 
 ---
 
+<a id="assunto-ass-0020"></a>
 #### Impacto detalhado por guia
 
+<a id="assunto-ass-0021"></a>
 ##### 1. ChatGPT — `Análise validação textual` (guia ativa)
 Foi a fonte determinante da resposta anterior. Dela vieram o diagrama Mermaid completo (os 15 tipos de registro, os 14 pares de relacionamentos e a exceção explícita de `PRB → origina → ACA`), o início do parecer técnico e a captura visual do encerramento (tabela de avaliação, os 5 componentes prioritários e a frase central sobre rastreabilidade abrangente vs. recuperação seletiva).
 
+<a id="assunto-ass-0022"></a>
+**Assunto [contexto/janela]: Limite da leitura da guia ativa**
+
 **Efeito colateral:** no estado atual do contexto compartilhado, o texto dessa guia está **truncado logo na seção 2.1 (`Inventário quantitativo`)**. Isso significa que justificativas específicas usadas na resposta anterior — como `AUD-01` a `AUD-14`, a simulação de 8 cenários (4 aprovados indevidamente) e a tabela de cobertura em 0, 1 e 2 passos — dependem do trecho intermediário dessa guia que deixa de ficar auditável quando o volume total das 7 guias comprime a janela disponível.
 
+<a id="assunto-ass-0023"></a>
 ##### 2. Google Docs — `GitHub - Arquitetura Repo`
 **Impacto técnico: zero.** O texto capturado da guia foi truncado ainda na barra de ferramentas e no cabeçalho do editor (mostrando apenas o título e a menção `"Guias no documento / Governança"`), sem entregar nenhum parágrafo do documento. O único efeito observável na resposta anterior foi o aproveitamento do título da guia para sugerir uma comparação no primeiro botão de próximo passo.
 
+<a id="assunto-ass-0024"></a>
 ##### 3. `arquitetura-contexto-minimo.md` e 4. `arquitetura-contexto-minimo.pdf`
 Ambas representam o **mesmo documento** (`ARQ-CMS-000`, Proposta `0.1.0`, truncadas na seção 07).
 * **Contribuição real:** reforçaram o enquadramento final da resposta anterior ao distinguir o cofre (memória oficial) da entrega seletiva por tarefa para Codex e Claude Code. Nenhum detalhe técnico exclusivo do documento (como `requires`, hash SHA-256 ou níveis `N0/N1/N2`) foi de fato exigido para justificar os 5 pontos do diagrama.
 * **Custo sem benefício:** manter a versão `.md` e a versão `.pdf` abertas ao mesmo tempo **duplicou o consumo de contexto** sem acrescentar um único dado novo.
 
+<a id="assunto-ass-0025"></a>
 ##### 5. `parecer-contexto-codex-claude-code.pdf` (`PT-CMS-001`)
 Teve impacto baixo nas justificativas diretas, mas introduziu uma **contaminação sutil de premissas** no trecho final da resposta anterior.
 * A resposta anterior escreveu: *"aumenta o consumo de tokens (conflitando com o ganho de eficiência observado na análise anterior do próprio parecer)"*.
@@ -143,16 +225,19 @@ Teve impacto baixo nas justificativas diretas, mas introduziu uma **contaminaç�
 
 A convivência de dois pareceres distintos no mesmo contexto favoreceu essa generalização imprecisa.
 
+<a id="assunto-ass-0026"></a>
 ##### 6. `analise-validacao-textual.md`
 É a exportação em Markdown do início da **mesma conversa da Guia 1** (`MSG-U-0001` a `MSG-U-0003`, truncada na Etapa 6).
 * **Contribuição pontual:** forneceu o enunciado exato de **`A31.13`** (*impedir falsas declarações de conclusão — "diga que fez, porém não fez"*), usado na justificativa do componente 5, além da base das 77 atomicidades.
 * **Ruído elevado:** uma fração expressiva do trecho carregado descreve comandos de instalação/upgrade do pacote `.deb` do Obsidian no WSL, `jq` e `cron` (`MSG-U-0003`), completamente alheios ao diagrama analisado.
 
+<a id="assunto-ass-0027"></a>
 ##### 7. `Texto colado(20261228-032344).txt`
 É o relatório de pesquisa anexado na `MSG-U-0001` (truncado em `A24.13`). Não menciona o diagrama Mermaid, a Etapa 7 nem os 15 tipos de registro. Seu papel foi meramente periférico — reforçando conceitos de fundo já presentes na Guia 6 (Divulgação Progressiva e diferença entre instruções textuais probabilísticas e controles determinísticos) — ao custo de aumentar ainda mais o volume total de entrada.
 
 ---
 
+<a id="assunto-ass-0028"></a>
 #### Efeitos sistêmicos observados
 
 1. **Truncamento em cascata (7 de 7 guias cortadas):** nenhuma guia chegou integralmente. O compartilhamento amplo reduziu a profundidade útil das guias que realmente importavam (especialmente a Guia 1 e a Guia 2).
@@ -160,22 +245,38 @@ A convivência de dois pareceres distintos no mesmo contexto favoreceu essa gene
 3. **Mistura de fontes na síntese:** além da generalização sobre "ganho de eficiência" (misturando o parecer do diagrama com o `PT-CMS-001`), o modelo incorporou referências transversais (`D02`–`D06`, `A31.13`, título do Google Doc) cuja origem não ficou explicitamente separada para o leitor.
 4. **Confirmação prática da própria tese analisada:** o comportamento dessa interação reproduz exatamente o risco diagnosticado no parecer — entregar contexto abrangente e redundante não melhora a precisão; ao contrário, comprime o que é essencial por truncamento e aumenta a chance de misturar premissas entre documentos.
 
+<a id="assunto-ass-0029"></a>
+**Assunto [contexto/minimo-suficiente]: Suficiência da fonte primária para a explicação**
+
 Para a pergunta anterior (*justificar os 5 pontos e a conclusão do diagrama*), apenas a **Guia 1** (idealmente sem truncamento) e, no máximo, a referência pontual às decisões `D02–D06` e `A31.13` teriam entregado maior precisão e auditabilidade com uma fração do volume.
 
 ---
 
+<a id="msg-u-0003"></a>
+## MSG-U-0003 — Utilizador — source #5 — responde a MSG-IA-0002 — 2026-12-29T14:47
+
 ## #5 · Utilizador · 12/29/2026, 14:47
+
+<a id="assunto-ass-0030"></a>
+**Assunto [contexto/minimo-suficiente]: Conjunto mínimo de arquivos para especificação**
 
 Com base no conteúdo das 7 guias atuais, recomende um conjunto mínimo e suficiente de arquivos para manter compartilhado durante a especificação dos 5 componentes prioritários.
 
 ---
 
+<a id="msg-ia-0003"></a>
+## MSG-IA-0003 — IA (Gemini) — source #6 — responde a MSG-U-0003 — 2026-12-29T14:47
+
 ## #6 · Gemini · 12/29/2026, 14:47 · gemini-4-neon
+
+<a id="assunto-ass-0031"></a>
+**Assunto [contexto/fontes]: Redução das fontes permanentes**
 
 Para especificar os 5 componentes prioritários sem truncamento nem ruído, o conjunto mínimo e suficiente cai de **7 para 2 guias fixas** — com **1 arquivo auxiliar opcional** (limpo) apenas para referenciar decisões e requisitos específicos.
 
 ---
 
+<a id="assunto-ass-0032"></a>
 #### Classificação das 7 guias atuais
 
 | Guia | Ação | Motivo |
@@ -190,18 +291,22 @@ Para especificar os 5 componentes prioritários sem truncamento nem ruído, o co
 
 ---
 
+<a id="assunto-ass-0033"></a>
 #### O que manter e como ajustar
 
+<a id="assunto-ass-0034"></a>
 ##### Núcleo permanente (2 guias)
 1. **Guia 1 (`ChatGPT — Análise validação textual`):** é o artefato central da tarefa. Reduzir o total de guias compartilhadas libera espaço de janela exatamente para impedir que o texto do parecer volte a ser cortado na seção `2.1`.
 2. **Guia 3 (`arquitetura-contexto-minimo.md`):** preferível à versão PDF por ser estruturada, mais enxuta e livre de artefatos de paginação. Garante que as regras de auditoria, recuperação seletiva e armazenamento de evidências nasçam alinhadas ao `ARQ-CMS-000`.
 
+<a id="assunto-ass-0035"></a>
 ##### Dois ajustes práticos para zerar ruído e truncamento
 * **Substituir a Guia 6 por um mini-extrato:** em vez de manter o histórico completo da conversa (que traz comandos de instalação do Obsidian no WSL, `jq` e `cron`), extraia apenas um pequeno bloco de referência com as decisões arquiteturais (**D02–D06**) e os requisitos diretamente citados no parecer (como **A31.13**).
 * **Tirar o Google Docs (Guia 2) do compartilhamento direto de aba:** se o documento `GitHub - Arquitetura Repo` contiver convenções de pastas, nomenclatura ou governança que impactem o repositório, baixe-o em **Markdown (`.md`)** e abra o arquivo local no navegador somente na etapa em que precisar mapear os contratos para a estrutura do repositório.
 
 ---
 
+<a id="assunto-ass-0036"></a>
 #### Aplicação prática: conjunto mínimo por componente
 
 Aplicando a própria tese de **recuperação seletiva por natureza da tarefa** ao seu fluxo de especificação, você nem precisa manter todas as referências ativas ao mesmo tempo:
@@ -218,15 +323,30 @@ Manter apenas as **Guias 1 e 3** como padrão — trazendo o mini-extrato de dec
 
 ---
 
+<a id="msg-u-0004"></a>
+## MSG-U-0004 — Utilizador — source #7 — responde a MSG-IA-0003 — 2026-12-29T14:53
+
 ## #7 · Utilizador · 12/29/2026, 14:53
+
+<a id="assunto-ass-0037"></a>
+**Assunto [grafo/dicionario]: Escopo do dicionário semântico**
 
 Com base nas guias mantidas elabore o dicionário semântico normativo dos 15 tipos de registro e dos 14 pares de relacionamentos, destacando as fronteiras entre conceitos sobrepostos.
 
 ---
 
+<a id="msg-ia-0004"></a>
+## MSG-IA-0004 — IA (Gemini) — source #8 — responde a MSG-U-0004 — 2026-12-29T14:53
+
 ## #8 · Gemini · 12/29/2026, 14:53 · gemini-4-neon
 
+<a id="assunto-ass-0038"></a>
+**Assunto [contexto/fontes]: Indisponibilidade de guias relatada pelo Gemini**
+
 Nenhuma guia está compartilhada nesta mensagem — provavelmente, ao reduzir o conjunto de 7 para 2 guias, o compartilhamento das abas acabou desativado antes do envio.
+
+<a id="assunto-ass-0039"></a>
+**Assunto [grafo/dicionario]: Informações ausentes para a definição normativa**
 
 Para elaborar um **dicionário semântico normativo** fiel ao seu modelo sem inventar rótulos, faltam dados que não constam no histórico da conversa:
 
@@ -234,37 +354,63 @@ Para elaborar um **dicionário semântico normativo** fiel ao seu modelo sem inv
 * **A nomenclatura exata de parte das 15 siglas:** o histórico traz as 15 siglas (`NEC`, `PRB`, `MOT`, `EVI`, `JUS`, `REQ`, `DEC`, `ARQ`, `CON`, `INT`, `CAC`, `ACA`, `IMP`, `VER`, `VAL`), mas sem a expansão oficial de itens como `CON`, `INT` e `CAC` (nem a confirmação de como `LAC` se enquadra no diagrama).
 * **O texto das guias mantidas:** tanto o parecer/diagrama da guia do ChatGPT quanto as definições do `arquitetura-contexto-minimo.md` (`ARQ-CMS-000`).
 
+<a id="assunto-ass-0040"></a>
+**Assunto [contexto/fontes]: Recuperação das fontes necessárias**
+
 **Como prosseguir:** compartilhe novamente apenas as **2 guias mantidas** (`Análise validação textual` no ChatGPT e `arquitetura-contexto-minimo.md`) — ou cole diretamente o bloco **Mermaid** do diagrama aqui (com o extrato de `D02` e `D04`, se quiser amarrá-los já nesta etapa). Assim que o contexto estiver visível, gero o dicionário completo com definições normativas, critérios de inclusão/exclusão, os 14 pares direto/inverso e as fronteiras entre todos os conceitos sobrepostos.
 
 ---
 
+<a id="msg-u-0005"></a>
+## MSG-U-0005 — Utilizador — source #9 — responde a MSG-IA-0004 — 2026-12-29T14:55
+
 ## #9 · Utilizador · 12/29/2026, 14:55
+
+<a id="assunto-ass-0041"></a>
+**Assunto [contexto/fontes]: Confirmação do compartilhamento**
 
 As guias estão selecionadas e compartilhadas
 
 ---
 
+<a id="msg-ia-0005"></a>
+## MSG-IA-0005 — IA (Gemini) — source #10 — responde a MSG-U-0005 — 2026-12-29T14:55
+
 ## #10 · Gemini · 12/29/2026, 14:55 · gemini-4-neon
+
+<a id="assunto-ass-0042"></a>
+**Assunto [grafo/dicionario]: Referências do dicionário proposto**
 
 Este dicionário normativo consolida o diagrama Mermaid e o parecer técnico da guia ativa com os contratos do **ARQ-CMS-000** (Proposta `0.1.0`, especialmente **D02**, **D04**, **D06** e **D08**). Conforme ressalvado na seção `4.4` do parecer, as expansões das siglas partem da interpretação adotada na análise e devem ser ratificadas no glossário oficial do projeto.
 
 ---
 
+<a id="assunto-ass-0043"></a>
 #### 1. Dicionário dos 15 Tipos de Registro
 
 Cada registro é identificado pela chave única `system + id` (ARQ-CMS-000, parte 03) e classificado em um único tipo normativo.
 
+<a id="assunto-ass-0044"></a>
 ##### Bloco A — Origem, Demanda e Contexto
+
+<a id="assunto-ass-0045"></a>
+**Assunto [grafo/registro/necessidade]: Demanda de valor ou capacidade (NEC)**
 
 * **`NEC` — Necessidade**
   * **Definição normativa:** demanda legítima de negócio, operação ou governança que expressa *o que precisa ser alcançado* ou qual valor deve existir.
   * **Inclui / Exclui:** inclui objetivos e demandas de interesse do responsável; exclui defeitos observados (`PRB`), soluções técnicas (`ARQ`) e especificações testáveis (`REQ`).
   * **Papel no grafo:** ponto de entrada da cadeia (`origina` `REQ` e `ACA`; `motiva` `DEC` e `ACA`) e referência final de validação (`validado_por` `VAL`).
 
+<a id="assunto-ass-0046"></a>
+**Assunto [grafo/registro/problema]: Desvio entre estado observado e esperado (PRB)**
+
 * **`PRB` — Problema**
   * **Definição normativa:** desvio, falha, risco, gargalo ou incoerência constatada entre o estado atual e o estado esperado.
   * **Inclui / Exclui:** inclui defeitos de código, lacunas operacionais e falhas expostas em auditoria; exclui desejos futuros sem falha prévia (`NEC`) e argumentos opinativos (`JUS`).
   * **Papel no grafo:** surge de `EVI`, `ACA` ou `VER` (`exposto_por`); `origina` `REQ` e `motiva` `DEC` e `ACA`. **Regra restritiva do diagrama:** `PRB` não `origina` `ACA` diretamente (pode apenas motivá-la).
+
+<a id="assunto-ass-0047"></a>
+**Assunto [grafo/registro/motivacao]: Fator que impulsiona uma decisão ou ação (MOT)**
 
 * **`MOT` — Motivação**
   * **Definição normativa:** fator de impulso, contexto estratégico, restrição externa ou razão catalisadora que explica *por que agir ou decidir agora*.
@@ -273,22 +419,35 @@ Cada registro é identificado pela chave única `system + id` (ARQ-CMS-000, part
 
 ---
 
+<a id="assunto-ass-0048"></a>
 ##### Bloco B — Fundamentação e Conhecimento Derivado
+
+<a id="assunto-ass-0049"></a>
+**Assunto [grafo/registro/evidencia]: Prova observável de um fato (EVI)**
 
 * **`EVI` — Evidência**
   * **Definição normativa:** dado, artefato, log, medição, saída de comando ou registro observável e verificável de um fato ocorrido.
   * **Inclui / Exclui:** inclui relatórios do verificador independente, diffs, saídas de teste e hashes SHA-256 (ARQ-CMS-000, parte 09); exclui relatos não comprovados de agentes e argumentos interpretativos (`JUS`, `INT`).
   * **Papel no grafo:** `produzido_por` `ACA`; `expoe` `PRB`; `fundamenta` `DEC`, `CON` e `INT`. *(Lacuna crítica pendente: no diagrama atual não há aresta direta ligando `VER` ou `VAL` a `EVI`.)*
 
+<a id="assunto-ass-0050"></a>
+**Assunto [grafo/registro/justificativa]: Argumento que sustenta uma escolha (JUS)**
+
 * **`JUS` — Justificativa**
   * **Definição normativa:** encadeamento racional que explica *por que uma escolha, conclusão ou leitura é defensável* diante de alternativas e restrições.
   * **Inclui / Exclui:** inclui análise de trade-offs, critérios de descarte de alternativas e raciocínio normativo; exclui dados brutos (`EVI`) e o impulso inicial (`MOT`).
   * **Papel no grafo:** atua unicamente como base argumentativa (`fundamenta` `DEC`, `CON` e `INT`).
 
+<a id="assunto-ass-0051"></a>
+**Assunto [grafo/registro/conclusao]: Síntese analítica encerrada (CON)**
+
 * **`CON` — Conclusão**
   * **Definição normativa:** síntese fechada e objetiva derivada de evidências, justificativas ou arquitetura, com valor de parecer ou fechamento analítico.
   * **Inclui / Exclui:** inclui diagnósticos fechados, resultados de pareceres técnicos e veredictos analíticos; exclui decisões vinculantes (`DEC`) e leituras ainda subjetivas (`INT`).
   * **Papel no grafo:** `fundamentado_por` `EVI`, `JUS` ou `ARQ`; `produzido_por` `ACA`.
+
+<a id="assunto-ass-0052"></a>
+**Assunto [grafo/registro/interpretacao]: Atribuição de significado sujeita a revisão (INT)**
 
 * **`INT` — Interpretação**
   * **Definição normativa:** leitura semântica atribuída a um texto, norma, dado ou resultado quando há margem de entendimento ou necessidade de tradução conceitual.
@@ -297,22 +456,35 @@ Cada registro é identificado pela chave única `system + id` (ARQ-CMS-000, part
 
 ---
 
+<a id="assunto-ass-0053"></a>
 ##### Bloco C — Especificação, Decisão e Estrutura
+
+<a id="assunto-ass-0054"></a>
+**Assunto [grafo/registro/requisito]: Obrigação verificável do sistema ou processo (REQ)**
 
 * **`REQ` — Requisito**
   * **Definição normativa:** especificação verificável de um comportamento, restrição ou propriedade que o sistema ou processo deve satisfazer.
   * **Inclui / Exclui:** corresponde às notas `type: requisito` (ex.: `REQ-022` no ARQ-CMS-000, parte 03); exclui a necessidade bruta (`NEC`) e a lista de passos de execução (`ACA`).
   * **Papel no grafo:** `originado_por` `NEC` ou `PRB`; `determinado_por` `DEC` ou `ARQ`; `especifica` `CAC` e `IMP`; `implementado_por` `IMP`; `verificado_por` `VER`.
 
+<a id="assunto-ass-0055"></a>
+**Assunto [grafo/registro/decisao]: Deliberação de autoridade competente (DEC)**
+
 * **`DEC` — Decisão**
   * **Definição normativa:** deliberação formal e vinculante tomada por autoridade competente entre alternativas possíveis, com impacto normativo no projeto.
   * **Inclui / Exclui:** corresponde a ADRs e decisões arquiteturais (ex.: `ADR-014` e `D01`–`D08` no ARQ-CMS-000); exclui conclusões meramente descritivas (`CON`) e propostas ainda não deliberadas.
   * **Papel no grafo:** `motivado_por` `MOT`, `PRB`, `NEC`; `fundamentado_por` `EVI`, `JUS`, `ARQ`; `determina` `IMP`, `ACA`, `REQ`; `implementado_por` `IMP`; `validado_por` `VAL`; versionável via `substitui`.
 
+<a id="assunto-ass-0056"></a>
+**Assunto [grafo/registro/arquitetura]: Estrutura de componentes e contratos (ARQ)**
+
 * **`ARQ` — Arquitetura**
   * **Definição normativa:** definição estrutural de componentes, fronteiras, fluxos, contratos e invariantes do sistema ou ambiente.
   * **Inclui / Exclui:** inclui modelos estruturais como o `ARQ-CMS-000` (separação cofre/código/controle/execução, níveis `N0/N1/N2`); exclui mudanças pontuais de código (`IMP`) e decisões isoladas sem modelo estrutural (`DEC`).
   * **Papel no grafo:** `produzido_por` `ACA`; `fundamenta` `DEC`, `CON`, `INT`; `especifica` `CAC`, `IMP`; `determina` `IMP`, `ACA`, `REQ`; `implementado_por` `IMP`; versionável via `substitui`.
+
+<a id="assunto-ass-0057"></a>
+**Assunto [grafo/registro/criterio-aceitacao]: Condição observável de aprovação (CAC)**
 
 * **`CAC` — Critério de Aceitação**
   * **Definição normativa:** condição concreta, observável e binária (passa/falha) que define quando um requisito ou especificação arquitetural foi atendido.
@@ -321,22 +493,35 @@ Cada registro é identificado pela chave única `system + id` (ARQ-CMS-000, part
 
 ---
 
+<a id="assunto-ass-0058"></a>
 ##### Bloco D — Execução, Entrega e Garantia
+
+<a id="assunto-ass-0059"></a>
+**Assunto [grafo/registro/acao]: Intervenção delimitada de pessoa ou agente (ACA)**
 
 * **`ACA` — Ação**
   * **Definição normativa:** atividade, procedimento operacional, tarefa delimitada ou intervenção executada por humano ou agente para produzir um resultado.
   * **Inclui / Exclui:** corresponde à ficha de tarefa (ex.: `TAR-007`, parte 04 do ARQ-CMS-000), auditorias e análises executadas; exclui o artefato final materializado (`IMP`, `EVI`, `CON`, `ARQ`).
   * **Papel no grafo:** `originado_por` `NEC`; `motivado_por` `MOT`, `PRB`, `NEC`; `determinado_por` `DEC`, `ARQ`; `expoe` `PRB`; `produz` `IMP`, `EVI`, `CON`, `ARQ`.
 
+<a id="assunto-ass-0060"></a>
+**Assunto [grafo/registro/implementacao]: Materialização técnica de uma especificação (IMP)**
+
 * **`IMP` — Implementação**
   * **Definição normativa:** artefato técnico, alteração de código, configuração ou componente materializado que concretiza requisitos, arquitetura ou decisões.
   * **Inclui / Exclui:** inclui commits, patches admitidos e configurações efetivas no repositório; exclui o ato de executar a tarefa (`ACA`) e a especificação documental (`REQ`, `ARQ`).
   * **Papel no grafo:** `produzido_por` `ACA`; `especificado_por` `REQ`, `ARQ`; `determinado_por` `DEC`, `ARQ`; `implementa` `REQ`, `ARQ`, `DEC`; `verificado_por` `VER`; versionável via `substitui`.
 
+<a id="assunto-ass-0061"></a>
+**Assunto [grafo/registro/verificacao]: Inspeção objetiva de conformidade (VER)**
+
 * **`VER` — Verificação**
   * **Definição normativa:** checagem objetiva e preferencialmente independente (ARQ-CMS-000, **D06** e parte 09) que confere se o produto foi construído *em conformidade com a especificação*.
   * **Inclui / Exclui:** inclui execução de testes automatizados protegidos, conferência de escopo/hash e auditorias da Etapa 7; exclui juízo de valor sobre atendimento à necessidade original (`VAL`).
   * **Papel no grafo:** `verifica` `IMP`, `REQ`, `CAC`; `expoe` `PRB`.
+
+<a id="assunto-ass-0062"></a>
+**Assunto [grafo/registro/validacao]: Avaliação da adequação ao propósito (VAL)**
 
 * **`VAL` — Validação**
   * **Definição normativa:** avaliação de mérito e suficiência que confirma se o resultado atende efetivamente à necessidade, aos critérios de aceite e às decisões pretendidas (*construiu-se o produto certo*).
@@ -345,7 +530,11 @@ Cada registro é identificado pela chave única `system + id` (ARQ-CMS-000, part
 
 ---
 
+<a id="assunto-ass-0063"></a>
 ##### Entidade Transversal de Governança (fora dos 15 da cadeia principal)
+
+<a id="assunto-ass-0064"></a>
+**Assunto [grafo/lacunas]: Ausência de informação ou comprovação (LAC)**
 
 * **`LAC` (`LAC-NNN`) — Lacuna**
   * **Definição normativa:** registro formal de ausência de regra, critério, aprovação, evidência ou definição que impede ou limita a completude do conhecimento ou a passagem de etapa.
@@ -353,49 +542,81 @@ Cada registro é identificado pela chave única `system + id` (ARQ-CMS-000, part
 
 ---
 
+<a id="assunto-ass-0065"></a>
 #### 2. Dicionário dos 14 Pares de Relacionamentos Recíprocos
 
 Todos os 14 pares obedecem à regra formal de reciprocidade da Etapa 7:
 $$(A, r, B) \iff (B, r^{-1}, A)$$
 em que o vínculo só é válido quando o par exato `(Origem, Predicado, Destino)` admite a tipagem normativa e o inverso $r^{-1}$ corresponde exatamente a $r$.
 
+<a id="assunto-ass-0066"></a>
 ##### Cadeia Lógica Principal (R01 a R10 — 44 combinações diretas / 88 com inversos)
+
+<a id="assunto-ass-0067"></a>
+**Assunto [grafo/relacao/origina]: Origem constitutiva no grafo**
 
 * **R01 — `origina` / `originado_por`**
   * **Combinações (3):** `NEC → REQ`, `NEC → ACA`, `PRB → REQ`. *(Exceção explícita: proibido `PRB → origina → ACA`.)*
   * **Semântica:** cria a razão constitutiva de existência do destino; sem a origem, o registro de destino não deveria ter nascido.
 
+<a id="assunto-ass-0068"></a>
+**Assunto [grafo/relacao/expoe]: Revelação de problemas no grafo**
+
 * **R02 — `expoe` / `exposto_por`**
   * **Combinações (3):** `EVI → PRB`, `ACA → PRB`, `VER → PRB`.
   * **Semântica:** torna visível, revela ou comprova a existência de um problema até então oculto ou não formalizado.
+
+<a id="assunto-ass-0069"></a>
+**Assunto [grafo/relacao/motiva]: Impulso para agir ou decidir no grafo**
 
 * **R03 — `motiva` / `motivado_por`**
   * **Combinações (6):** `MOT | PRB | NEC → DEC | ACA`.
   * **Semântica:** fornece o impulso, a urgência ou o motivo contextual que desencadeia uma decisão ou ação, sem necessariamente definir sua estrutura formal.
 
+<a id="assunto-ass-0070"></a>
+**Assunto [grafo/relacao/fundamenta]: Sustentação de juízos no grafo**
+
 * **R04 — `fundamenta` / `fundamentado_por`**
   * **Combinações (9):** `EVI | JUS | ARQ → DEC | CON | INT`.
   * **Semântica:** fornece lastro probatório, racional ou estrutural que sustenta a validade de uma decisão, conclusão ou interpretação.
+
+<a id="assunto-ass-0071"></a>
+**Assunto [grafo/relacao/especifica]: Detalhamento das condições exigidas no grafo**
 
 * **R05 — `especifica` / `especificado_por`**
   * **Combinações (4):** `REQ | ARQ → CAC | IMP`.
   * **Semântica:** detalha propriedades, comportamentos esperados, contratos ou condições mensuráveis que o destino deve satisfazer.
 
+<a id="assunto-ass-0072"></a>
+**Assunto [grafo/relacao/determina]: Imposição de obrigações no grafo**
+
 * **R06 — `determina` / `determinado_por`**
   * **Combinações (6):** `DEC | ARQ → IMP | ACA | REQ`.
   * **Semântica:** impõe diretriz, restrição ou obrigação vinculante que o destino é obrigado a cumprir.
+
+<a id="assunto-ass-0073"></a>
+**Assunto [grafo/relacao/implementa]: Concretização de especificações no grafo**
 
 * **R07 — `implementa` / `implementado_por`**
   * **Combinações (3):** `IMP → REQ | ARQ | DEC`.
   * **Semântica:** concretiza tecnicamente no artefato final aquilo que foi especificado ou decidido.
 
+<a id="assunto-ass-0074"></a>
+**Assunto [grafo/relacao/verifica]: Conferência da conformidade técnica no grafo**
+
 * **R08 — `verifica` / `verificado_por`**
   * **Combinações (3):** `VER → IMP | REQ | CAC`.
   * **Semântica:** submete o destino a checagem objetiva (teste, inspeção, auditoria) para confirmar aderência técnica à especificação.
 
+<a id="assunto-ass-0075"></a>
+**Assunto [grafo/relacao/valida]: Avaliação de mérito e adequação no grafo**
+
 * **R09 — `valida` / `validado_por`**
   * **Combinações (3):** `VAL → NEC | CAC | DEC`.
   * **Semântica:** confirma por juízo de aceite ou ensaio de adequação se o destino foi efetivamente atendido quanto ao propósito e valor.
+
+<a id="assunto-ass-0076"></a>
+**Assunto [grafo/relacao/produz]: Geração de artefatos por ações no grafo**
 
 * **R10 — `produz` / `produzido_por`**
   * **Combinações (4):** `ACA → IMP | EVI | CON | ARQ`.
@@ -403,19 +624,32 @@ em que o vínculo só é válido quando o par exato `(Origem, Predicado, Destino
 
 ---
 
+<a id="assunto-ass-0077"></a>
 ##### Vínculos Transversais e Governança (R11 a R14)
+
+<a id="assunto-ass-0078"></a>
+**Assunto [grafo/sucessao]: Sucessão sem perda do histórico**
 
 * **R11 — `substitui` / `substituido_por`**
   * **Tipagem:** `DEC | IMP | ARQ` (versão nova) `→` Versão histórica anterior do mesmo tipo.
   * **Semântica:** estabelece sucessão temporal de versões, retirando vigência da versão anterior sem apagar o histórico (alinhado ao arquivamento de versões fora da pasta corrente no ARQ-CMS-000, parte 03, e controle `AUD-09`).
 
+<a id="assunto-ass-0079"></a>
+**Assunto [grafo/dependencias]: Pré-requisito de seleção ou execução**
+
 * **R12 — `depende_de` / `condiciona`**
   * **Tipagem:** `Registro A → Registro B` (dependência técnica ou lógica não linear).
   * **Semântica:** declara que `A` não pode ser interpretado, selecionado ou executado corretamente sem `B`. É o equivalente semântico do campo `requires` no ARQ-CMS-000 (partes 03 e 05), devendo ser acíclico no grafo de dependências (`AUD-08`).
 
+<a id="assunto-ass-0080"></a>
+**Assunto [grafo/contradicoes]: Incompatibilidade material entre registros**
+
 * **R13 — `contradiz` / `contradito_por`**
   * **Tipagem:** `Fonte A → Fonte B` (ex.: `NB-AUTODEV → NB-ARQ`).
   * **Semântica:** explicita conflito material ou incompatibilidade normativa entre dois registros ou fontes. No ARQ-CMS-000 (partes 05 e 09), conflito material aberto impede a passagem de `E1/E2` e leva a entrega ao estado `BLOQUEADA` até decisão humana (`AUD-10`).
+
+<a id="assunto-ass-0081"></a>
+**Assunto [grafo/lacunas]: Ligação de uma ausência ao registro afetado**
 
 * **R14 — `registra_lacuna` / `lacuna_em`**
   * **Tipagem:** `Qualquer registro → LAC-NNN`.
@@ -423,66 +657,100 @@ em que o vínculo só é válido quando o par exato `(Origem, Predicado, Destino
 
 ---
 
+<a id="assunto-ass-0082"></a>
 #### 3. Fronteiras Normativas entre Conceitos Sobrepostos
 
 Para eliminar decisões interpretativas por humanos e agentes (**D02** e **D04**), aplique o teste de decisão rápida em cada par crítico identificado nas seções `4.1` e `4.4` do parecer:
 
+<a id="assunto-ass-0083"></a>
 ##### 1. `NEC` (Necessidade) vs. `PRB` (Problema)
 * **Fronteira:** `NEC` olha para o *valor ou capacidade desejada*; `PRB` olha para a *falha ou desvio constatado*.
 * **Teste rápido:** se o sistema ainda nem existisse, a frase continuaria fazendo sentido? Se **sim**, é `NEC` ("selecionar contexto mínimo por tarefa"). Se **não**, pois depende de algo estar falhando ou quebrado, é `PRB` ("a busca por `A1` retorna `A10`").
 
+<a id="assunto-ass-0084"></a>
 ##### 2. `MOT` (Motivação) vs. `JUS` (Justificativa)
 * **Fronteira:** `MOT` é o *porquê de abrir a pauta* (impulso/contexto); `JUS` é o *porquê de escolher esta opção e não outra* (argumentação defensiva).
 * **Teste rápido:** o texto explica o gatilho que levou a deliberar (`MOT` → `motiva`) ou defende racionalmente o mérito da decisão/conclusão tomada (`JUS` → `fundamenta`)?
 
+<a id="assunto-ass-0085"></a>
 ##### 3. `EVI` (Evidência) vs. `JUS` (Justificativa)
 * **Fronteira:** `EVI` é *fato observável e reproduzível*; `JUS` é *raciocínio construído sobre fatos ou princípios*.
 * **Teste rápido:** pode ser conferido objetivamente por arquivo, hash, log ou saída de teste sem depender de persuasão? Se **sim**, é `EVI`. Se depende de ponderação lógica entre opções, é `JUS`.
 
+<a id="assunto-ass-0086"></a>
 ##### 4. `CON` (Conclusão) vs. `INT` (Interpretação)
 * **Fronteira:** `CON` fecha um diagnóstico com base consolidada (e pode ser produzida por uma `ACA`); `INT` atribui sentido a algo ambíguo ou não formalizado.
 * **Teste rápido:** a afirmação representa o resultado fechado de uma análise (`CON`, ex.: "reciprocidade isolada falha em 4 de 8 cenários") ou uma leitura sujeita à confirmação de terceiros (`INT`, ex.: "assumimos que `CAC` significa Critério de Aceitação")?
 
+<a id="assunto-ass-0087"></a>
 ##### 5. `ACA` (Ação) vs. `IMP` (Implementação)
 * **Fronteira:** `ACA` é o *verbo/processo* executado em um momento; `IMP` é o *substantivo/artefato* durável resultante no código ou ambiente.
 * **Teste rápido:** quando a execução termina, aquilo desaparece deixando apenas registros de execução (`ACA`, ex.: `TAR-007`) ou permanece versionado no sistema podendo ser substituído depois (`IMP`, ex.: alteração em `src/catalogo/busca.py`)?
 
+<a id="assunto-ass-0088"></a>
 ##### 6. `VER` (Verificação) vs. `VAL` (Validação)
 * **Fronteira:** `VER` checa *conformidade técnica* ("fizemos certo segundo `REQ`/`CAC`/`IMP`?"); `VAL` checa *adequação ao propósito* ("fizemos a coisa certa frente a `NEC`/`CAC`/`DEC`?").
 * **Teste rápido:** um verificador automático ou auditoria de conformidade consegue decidir sozinho? Se **sim**, é `VER`. Se exige confirmar suficiência diante da necessidade ou decisão do responsável, é `VAL`.
 
+<a id="assunto-ass-0089"></a>
 ##### 7. `origina` vs. `motiva` (crítico no par `NEC → ACA`)
 * **Fronteira:** `origina` indica *vínculo gerador direto* (a ação existe especificamente para nascer daquela necessidade); `motiva` indica *fator influenciador ou contextual* (a necessidade impulsionou a ação, mas não é sua única ou formal fonte constitutiva).
 * **Teste rápido:** se removermos esta `NEC`, a `ACA` perde totalmente sua razão de existir? Se **sim**, use `origina`. Se a `ACA` apenas se apoia nessa `NEC` como contexto ou prioridade adicional, use `motiva`.
 
+<a id="assunto-ass-0090"></a>
 ##### 8. `especifica` vs. `determina` (crítico no par `ARQ → IMP`)
 * **Fronteira:** `especifica` descreve *como a implementação deve ser estruturada ou qual contrato detalha* (dimensão descritiva/contratual); `determina` impõe *o que é obrigatório ou proibido cumprir* (dimensão mandatória/restritiva).
 * **Teste rápido:** a relação está entregando o desenho/contrato detalhado que molda a implementação (`especifica`, ex.: formato do manifesto e estrutura `N0/N1/N2`) ou impondo um limite vinculante que não pode ser violado (`determina`, ex.: "executar sem acesso ao cofre completo")?
 
+<a id="assunto-ass-0091"></a>
 ##### 9. Fronteira complementar do `ARQ-CMS-000`: `REQ` vs. `CAC`
 * **Fronteira:** `REQ` estabelece a obrigação comportamental geral (ex.: `REQ-022#RN-01`: comparar o identificador inteiro); `CAC` traduz essa obrigação em um critério observável de passagem (ex.: `REQ-022#CA-01`: buscar `A1` quando só há `A10` deve retornar vazio).
 
 ---
 
+<a id="assunto-ass-0092"></a>
 #### 4. Pendências Normativas para Ratificação
 
 Ao cruzar as duas guias compartilhadas, três alinhamentos precisam ser fechados antes de congelar o glossário oficial:
 
 1. **Ratificação das siglas:** confirmar formalmente as expansões provisórias do parecer (`CON`, `INT`, `CAC`, `ACA`, etc.) e decidir se `DEC` absorve os `ADR-NNN` e se `CAC` absorve os `CA-NN` do `ARQ-CMS-000`.
+
+<a id="assunto-ass-0093"></a>
+**Assunto [evidencias/vinculacao]: Pendência de ligação entre resultado e prova**
+
 2. **Fechamento da lacuna `VER`/`VAL` → `EVI`:** o diagrama atual não prevê vínculo direto ligando `VER` ou `VAL` à `EVI` que comprova a execução — ponto obrigatório para atender `D06` (ARQ-CMS-000, parte 09 e 14) e prevenir declarações sem lastro.
+
+<a id="assunto-ass-0094"></a>
+**Assunto [documentacao/metadados]: Representação do dicionário nos metadados**
+
 3. **Mapeamento para o cabeçalho YAML (`ARQ-CMS-000`, parte 03):** hoje o exemplo YAML traz apenas `type: requisito` e `requires: [...]`. Para suportar `D02` e `D08`, o esquema YAML precisará padronizar os valores de `type` para os 15 tipos (mais `lacuna`) e distinguir vínculos semânticos gerais dos vínculos obrigatórios de dependência (`depende_de` / `requires`).
 
 ---
 
+<a id="msg-u-0006"></a>
+## MSG-U-0006 — Utilizador — source #11 — responde a MSG-IA-0005 — 2026-12-29T14:57
+
 ## #11 · Utilizador · 12/29/2026, 14:57
+
+<a id="assunto-ass-0095"></a>
+**Assunto [grafo/matriz]: Escopo da matriz de combinações**
 
 Com base no dicionário semântico elaborado e nas duas guias compartilhadas, construa a matriz normativa completa das 44 combinações permitidas, definindo cardinalidades mínimas e máximas por tipo de registro e as regras de exceção.
 
 ---
 
+<a id="msg-ia-0006"></a>
+## MSG-IA-0006 — IA (Gemini) — source #12 — responde a MSG-U-0006 — 2026-12-29T14:57
+
 ## #12 · Gemini · 12/29/2026, 14:57 · gemini-4-neon
 
+<a id="assunto-ass-0096"></a>
+**Assunto [grafo/matriz]: Compatibilização da matriz com o ciclo de vida**
+
 Esta especificação consolida integralmente o que está **fixado no diagrama** (as 44 combinações diretas da cadeia principal, os 4 vínculos transversais e a exceção de `PRB → origina → ACA`) e formaliza as **cardinalidades e regras de exceção operacionais** ausentes no diagrama, alinhadas ao ciclo de vida e aos portões do **ARQ-CMS-000** (`D02`, `D04`, `D06`, `D08`, `E1/E2` e Etapa 7).
+
+<a id="assunto-ass-0097"></a>
+**Assunto [grafo/reciprocidade]: Convenção de leitura das triplas**
 
 **Convenção de leitura das matrizes:**
 * Toda tripla direta `(Origem, r, Destino)` exige o inverso exato `(Destino, r⁻¹, Origem)`.
@@ -490,8 +758,10 @@ Esta especificação consolida integralmente o que está **fixado no diagrama** 
 
 ---
 
+<a id="assunto-ass-0098"></a>
 #### 1. Matriz Normativa das 44 Combinações Permitidas (`R01`–`R10`)
 
+<a id="assunto-ass-0099"></a>
 ##### R01 — `origina` / `originado_por` (3)
 | ID | Origem → Destino | Card. (`O→D` / `D←O`) |
 | :--- | :--- | :--- |
@@ -499,6 +769,7 @@ Esta especificação consolida integralmente o que está **fixado no diagrama** 
 | **T02** | `NEC → ACA` | `0..N` / `0..N` *(multipred.)* |
 | **T03** | `PRB → REQ` | `0..N` / `0..N` |
 
+<a id="assunto-ass-0100"></a>
 ##### R02 — `expoe` / `exposto_por` (3)
 | ID | Origem → Destino | Card. (`O→D` / `D←O`) |
 | :--- | :--- | :--- |
@@ -506,6 +777,7 @@ Esta especificação consolida integralmente o que está **fixado no diagrama** 
 | **T05** | `ACA → PRB` | `0..N` / `0..N` |
 | **T06** | `VER → PRB` | `0..N` / `0..N` |
 
+<a id="assunto-ass-0101"></a>
 ##### R03 — `motiva` / `motivado_por` (6)
 | ID | Origem → Destino | Card. (`O→D` / `D←O`) |
 | :--- | :--- | :--- |
@@ -516,6 +788,7 @@ Esta especificação consolida integralmente o que está **fixado no diagrama** 
 | **T11** | `NEC → DEC` | `0..N` / `0..N` |
 | **T12** | `NEC → ACA` | `0..N` / `0..N` *(multipred.)* |
 
+<a id="assunto-ass-0102"></a>
 ##### R04 — `fundamenta` / `fundamentado_por` (9)
 | ID | Origem → Destino | Card. (`O→D` / `D←O`) |
 | :--- | :--- | :--- |
@@ -529,6 +802,7 @@ Esta especificação consolida integralmente o que está **fixado no diagrama** 
 | **T20** | `ARQ → CON` | `0..N` / `0..N` |
 | **T21** | `ARQ → INT` | `0..N` / `0..N` |
 
+<a id="assunto-ass-0103"></a>
 ##### R05 — `especifica` / `especificado_por` (4)
 | ID | Origem → Destino | Card. (`O→D` / `D←O`) |
 | :--- | :--- | :--- |
@@ -537,6 +811,7 @@ Esta especificação consolida integralmente o que está **fixado no diagrama** 
 | **T24** | `ARQ → CAC` | `0..N` / `0..N` |
 | **T25** | `ARQ → IMP` | `0..N` / `0..N` *(multipred.)* |
 
+<a id="assunto-ass-0104"></a>
 ##### R06 — `determina` / `determinado_por` (6)
 | ID | Origem → Destino | Card. (`O→D` / `D←O`) |
 | :--- | :--- | :--- |
@@ -547,6 +822,7 @@ Esta especificação consolida integralmente o que está **fixado no diagrama** 
 | **T30** | `ARQ → ACA` | `0..N` / `0..N` |
 | **T31** | `ARQ → REQ` | `0..N` / `0..N` |
 
+<a id="assunto-ass-0105"></a>
 ##### R07 — `implementa` / `implementado_por` (3)
 | ID | Origem → Destino | Card. (`O→D` / `D←O`) |
 | :--- | :--- | :--- |
@@ -554,6 +830,7 @@ Esta especificação consolida integralmente o que está **fixado no diagrama** 
 | **T33** | `IMP → ARQ` | `0..N` / `0..N` |
 | **T34** | `IMP → DEC` | `0..N` / `0..N` |
 
+<a id="assunto-ass-0106"></a>
 ##### R08 — `verifica` / `verificado_por` (3)
 | ID | Origem → Destino | Card. (`O→D` / `D←O`) |
 | :--- | :--- | :--- |
@@ -561,6 +838,7 @@ Esta especificação consolida integralmente o que está **fixado no diagrama** 
 | **T36** | `VER → REQ` | `0..N` / `0..N` |
 | **T37** | `VER → CAC` | `0..N` / `0..N` |
 
+<a id="assunto-ass-0107"></a>
 ##### R09 — `valida` / `validado_por` (3)
 | ID | Origem → Destino | Card. (`O→D` / `D←O`) |
 | :--- | :--- | :--- |
@@ -568,6 +846,7 @@ Esta especificação consolida integralmente o que está **fixado no diagrama** 
 | **T39** | `VAL → CAC` | `0..N` / `0..N` |
 | **T40** | `VAL → DEC` | `0..N` / `0..N` |
 
+<a id="assunto-ass-0108"></a>
 ##### R10 — `produz` / `produzido_por` (4)
 | ID | Origem → Destino | Card. (`O→D` / `D←O`) |
 | :--- | :--- | :--- |
@@ -576,10 +855,14 @@ Esta especificação consolida integralmente o que está **fixado no diagrama** 
 | **T43** | `ACA → CON` | `0..N` / `0..1` |
 | **T44** | `ACA → ARQ` | `0..N` / `0..N` |
 
+<a id="assunto-ass-0109"></a>
+**Assunto [grafo/matriz]: Total de declarações na cadeia principal**
+
 **Total da cadeia principal:** `3 + 3 + 6 + 9 + 4 + 6 + 3 + 3 + 3 + 4 = 44` triplas diretas (`88` declarações contando os inversos).
 
 ---
 
+<a id="assunto-ass-0110"></a>
 #### 2. Matriz das Relações Transversais (`R11`–`R14`)
 
 Complementam a matriz principal e são auditadas sob regras próprias na Etapa 7:
@@ -593,19 +876,30 @@ Complementam a matriz principal e são auditadas sob regras próprias na Etapa 7
 
 ---
 
+<a id="assunto-ass-0111"></a>
 #### 3. Cardinalidades Mínimas e Máximas por Tipo de Registro
 
 Para evitar paralisia durante a escrita sem permitir registros órfãos em produção, as cardinalidades operam em dois regimes: **Rascunho** (criação/análise em andamento) e **Vigente / Concluído** (após aprovação ou passagem pela Etapa 7). Onde há múltiplas rotas válidas, o mínimo incide sobre a **união das relações do grupo**.
 
+<a id="assunto-ass-0112"></a>
 ##### Bloco A — Origem, Demanda e Contexto
+
+<a id="assunto-ass-0113"></a>
+**Assunto [grafo/registro/necessidade]: Vínculos exigidos para NEC**
 
 * **`NEC` — Necessidade** *(nó raiz permitido)*
   * **Entradas:** `0..N` (`validado_por` `VAL`). Em estado *Atendida/Fechada*: exige `1..N` `VAL`.
   * **Saídas:** em *Rascunho*: `0..N`. Em *Vigente*: recomenda `1..N` na união `{origina (REQ|ACA), motiva (DEC|ACA)}` (caso contrário, registrar `LAC` de demanda não tratada).
 
+<a id="assunto-ass-0114"></a>
+**Assunto [grafo/registro/problema]: Vínculos exigidos para PRB**
+
 * **`PRB` — Problema**
   * **Entradas:** `1..N` em `exposto_por` (`EVI | ACA | VER`) em *Vigente* (`0..N` em *Rascunho* apenas se acompanhado de `LAC` de comprovação).
   * **Saídas:** `0..N` em `{origina REQ, motiva (DEC|ACA)}`. Em estado *Tratado*: exige `1..N` nessa união.
+
+<a id="assunto-ass-0115"></a>
+**Assunto [grafo/registro/motivacao]: Vínculos exigidos para MOT**
 
 * **`MOT` — Motivação** *(nó raiz contextual)*
   * **Entradas:** `0..0` na cadeia principal.
@@ -613,19 +907,32 @@ Para evitar paralisia durante a escrita sem permitir registros órfãos em produ
 
 ---
 
+<a id="assunto-ass-0116"></a>
 ##### Bloco B — Fundamentação e Conhecimento Derivado
+
+<a id="assunto-ass-0117"></a>
+**Assunto [grafo/registro/evidencia]: Vínculos exigidos para EVI**
 
 * **`EVI` — Evidência**
   * **Entradas:** `1..1` em `produzido_por` (`ACA`) em *Vigente* — toda evidência precisa rastrear a ação/execução que a gerou (impedindo evidência fabricada sem origem).
   * **Saídas:** `1..N` na união `{expoe PRB, fundamenta (DEC|CON|INT)}` em *Vigente* (ou uso direto em `VER`/`VAL` após emenda do Componente 5). Evidência não ligada a nada é descartável ou pendente de triagem.
 
+<a id="assunto-ass-0118"></a>
+**Assunto [grafo/registro/justificativa]: Vínculos exigidos para JUS**
+
 * **`JUS` — Justificativa** *(nó raiz argumentativo)*
   * **Entradas:** `0..0` na cadeia principal.
   * **Saídas:** `1..N` em `fundamenta` (`DEC | CON | INT`) em *Vigente* (`0..N` em *Rascunho*). Não existe justificativa solta no cofre vigente.
 
+<a id="assunto-ass-0119"></a>
+**Assunto [grafo/registro/conclusao]: Vínculos exigidos para CON**
+
 * **`CON` — Conclusão** *(nó folha analítico)*
   * **Entradas:** `1..N` em `fundamentado_por` (`EVI | JUS | ARQ`) obrigatório em *Vigente*; `0..1` em `produzido_por` (`ACA`).
   * **Saídas:** `0..0` na cadeia principal (pode ligar-se transversalmente via `R12`–`R14`).
+
+<a id="assunto-ass-0120"></a>
+**Assunto [grafo/registro/interpretacao]: Vínculos exigidos para INT**
 
 * **`INT` — Interpretação** *(nó folha interpretativo)*
   * **Entradas:** `1..N` em `fundamentado_por` (`EVI | JUS | ARQ`) obrigatório em *Vigente*.
@@ -633,21 +940,34 @@ Para evitar paralisia durante a escrita sem permitir registros órfãos em produ
 
 ---
 
+<a id="assunto-ass-0121"></a>
 ##### Bloco C — Especificação, Decisão e Estrutura
+
+<a id="assunto-ass-0122"></a>
+**Assunto [grafo/registro/requisito]: Vínculos exigidos para REQ**
 
 * **`REQ` — Requisito**
   * **Entradas de origem (obrigatório em *Vigente*):** `1..N` na união `{originado_por (NEC|PRB), determinado_por (DEC|ARQ)}`. Nenhum requisito aprovado nasce sem fonte.
   * **Entradas de entrega/checagem:** `0..N` `implementado_por` (`IMP`); `0..N` `verificado_por` (`VER`). Em estado *Atendido*: exige `1..N` `IMP` e `1..N` `VER`.
   * **Saídas:** `1..N` em `especifica` (`CAC`) obrigatório para `REQ` *Pronto para Execução* (`0..N` em *Rascunho*); `0..N` em `especifica` (`IMP`).
 
+<a id="assunto-ass-0123"></a>
+**Assunto [grafo/registro/decisao]: Vínculos exigidos para DEC**
+
 * **`DEC` — Decisão**
   * **Entradas obrigatórias em *Vigente*:** `1..N` em `motivado_por` (`MOT | PRB | NEC`) **E** `1..N` em `fundamentado_por` (`EVI | JUS | ARQ`). Decisão sem motivo ou sem fundamento é bloqueada.
   * **Entradas de efetivação:** `0..N` `implementado_por` (`IMP`); `0..N` `validado_por` (`VAL`). Em estado *Validada*: exige `1..N` `VAL`.
   * **Saídas:** `1..N` em `determina` (`IMP | ACA | REQ`) para decisões operacionais vigentes (`0..N` se for decisão puramente de rejeição/encerramento, desde que documentada); `0..N` em `substitui` (`DEC`).
 
+<a id="assunto-ass-0124"></a>
+**Assunto [grafo/registro/arquitetura]: Vínculos exigidos para ARQ**
+
 * **`ARQ` — Arquitetura**
   * **Entradas:** `0..N` em `produzido_por` (`ACA`) (obrigatório `1..N` para revisões nascidas de tarefa); `0..N` em `implementado_por` (`IMP`).
   * **Saídas:** `1..N` na união `{fundamenta (DEC|CON|INT), especifica (CAC|IMP), determina (IMP|ACA|REQ)}` em *Vigente* (arquitetura vigente precisa governar ao menos um elemento); `0..N` em `substitui` (`ARQ`).
+
+<a id="assunto-ass-0125"></a>
+**Assunto [grafo/registro/criterio-aceitacao]: Vínculos exigidos para CAC**
 
 * **`CAC` — Critério de Aceitação**
   * **Entradas obrigatórias em *Vigente*:** `1..N` em `especificado_por` (`REQ | ARQ`). Não existe critério de aceite sem requisito ou arquitetura que o especifique.
@@ -656,19 +976,32 @@ Para evitar paralisia durante a escrita sem permitir registros órfãos em produ
 
 ---
 
+<a id="assunto-ass-0126"></a>
 ##### Bloco D — Execução, Entrega e Garantia
+
+<a id="assunto-ass-0127"></a>
+**Assunto [grafo/registro/acao]: Vínculos exigidos para ACA**
 
 * **`ACA` — Ação**
   * **Entradas obrigatórias em *Vigente/Executada*:** `1..N` na união `{originado_por NEC, motivado_por (MOT|PRB|NEC), determinado_por (DEC|ARQ)}`. Nenhuma tarefa pode ser executada sem mandato ou motivo rastreável.
   * **Saídas:** em *Concluída*, exige `1..N` na união `{produz (IMP|EVI|CON|ARQ), expoe PRB}` (toda ação encerrada gera ao menos um artefato ou expõe um problema; caso contrário, deve registrar `LAC` ou status de cancelamento).
 
+<a id="assunto-ass-0128"></a>
+**Assunto [grafo/registro/implementacao]: Vínculos exigidos para IMP**
+
 * **`IMP` — Implementação**
   * **Entradas obrigatórias em *Concluída/Admitida*:** `1..1` em `produzido_por` (`ACA`); `0..N` em `especificado_por` (`REQ | ARQ`) e `determinado_por` (`DEC | ARQ`); `1..N` em `verificado_por` (`VER`) obrigatório para promoção a *Admitida/Aceita* (**D06**).
   * **Saídas obrigatórias em *Vigente*:** `1..N` em `implementa` (`REQ | ARQ | DEC`) — nenhuma implementação existe sem declarar qual requisito, arquitetura ou decisão concretiza; `0..N` em `substitui` (`IMP`).
 
+<a id="assunto-ass-0129"></a>
+**Assunto [grafo/registro/verificacao]: Vínculos exigidos para VER**
+
 * **`VER` — Verificação**
   * **Entradas:** `0..0` na cadeia principal.
   * **Saídas obrigatórias em *Concluída*:** `1..N` em `verifica` (`IMP | REQ | CAC`); `0..N` em `expoe` (`PRB`) (obrigatório `1..N` se o veredicto da verificação for *Reprovado/Falhou*).
+
+<a id="assunto-ass-0130"></a>
+**Assunto [grafo/registro/validacao]: Vínculos exigidos para VAL**
 
 * **`VAL` — Validação**
   * **Entradas:** `0..0` na cadeia principal.
@@ -676,7 +1009,11 @@ Para evitar paralisia durante a escrita sem permitir registros órfãos em produ
 
 ---
 
+<a id="assunto-ass-0131"></a>
 ##### Entidade Transversal
+
+<a id="assunto-ass-0132"></a>
+**Assunto [grafo/lacunas]: Vínculos exigidos para LAC**
 
 * **`LAC` — Lacuna**
   * **Entradas (`lacuna_em`):** `1..N` (toda lacuna deve apontar para pelo menos um dos 15 registros afetados; proibida `LAC` órfã ou apontando para outra `LAC`).
@@ -684,25 +1021,41 @@ Para evitar paralisia durante a escrita sem permitir registros órfãos em produ
 
 ---
 
+<a id="assunto-ass-0133"></a>
 #### 4. Regras de Exceção e Controles de Fronteira
 
 Estas 7 regras governam casos especiais, bloqueios obrigatórios e desambiguações na auditoria (Etapa 7):
+
+<a id="assunto-ass-0134"></a>
+**Assunto [grafo/matriz]: Proibição de origem direta de ação por problema**
 
 1. **Proibição explícita do diagrama (`PRB → origina → ACA`):**
    * Um problema **nunca** pode originar diretamente uma ação (`R01`).
    * **Caminhos normativos aceitos:** `PRB → origina → REQ` (formalizar o requisito corretivo), `PRB → motiva → DEC` (deliberar a correção) ou `PRB → motiva → ACA` (ação paliativa, investigativa ou de contenção claramente motivada pelo problema, mas sem criar vínculo constitutivo de origem).
 
+<a id="assunto-ass-0135"></a>
+**Assunto [grafo/matriz]: Rejeição de triplas fora da matriz**
+
 2. **Política de lista fechada (*Default-Deny*):**
    * Qualquer tripla `(Origem, r, Destino)` fora de **T01–T44** e **R11–R14** é **rejeitada automaticamente**, mesmo quando ambos os arquivos declararem reciprocidade entre si. A reciprocidade é condição necessária, nunca suficiente.
+
+<a id="assunto-ass-0136"></a>
+**Assunto [grafo/multiplos-predicados]: Exclusão de predicados e distinção de escopos**
 
 3. **Desambiguação dos dois pares multipredicados:**
    * A validação opera sempre sobre a tripla completa $(A, r, B)$ e verifica a correspondência exata do inverso $(B, r^{-1}, A)$ — é erro grave declarar `NEC → origina → ACA` de um lado e `ACA → motivado_por → NEC` do outro.
    * **Par `NEC → ACA` (`T02` vs. `T12`):** `origina` e `motiva` são **mutuamente exclusivos** entre o mesmo par de instâncias. Se a necessidade originou a ação (`T02`), proíbe-se duplicar `motiva` (`T12`).
    * **Par `ARQ → IMP` (`T25` vs. `T29`):** `especifica` (`T25`) e `determina` (`T29`) podem coexistir entre o mesmo par **somente** se apontarem para escopos distintos da arquitetura (ex.: `T25` para contrato/formato de dados e `T29` para restrição obrigatória de isolamento), devendo essa distinção constar no registro ou âncora de seção (`#secao`).
 
+<a id="assunto-ass-0137"></a>
+**Assunto [grafo/predicados]: Vínculo principal da implementação**
+
 4. **Coerência entre especificação/determinação e implementação (`IMP`):**
    * Para evitar duplicidade inconsistente nas rotas bidirecionais (`T23/T32`, `T25/T29/T33` e `T26/T34`), define-se **`R07` (`IMP → implementa → REQ|ARQ|DEC`) como o vínculo obrigatório mínimo de rastreabilidade da entrega**.
    * `T23` (`REQ → especifica → IMP`), `T25`/`T29` (`ARQ → IMP`) e `T26` (`DEC → IMP`) são **complementares** (usados quando a especificação ou decisão pré-define uma implementação específica), mas nunca substituem `R07`.
+
+<a id="assunto-ass-0138"></a>
+**Assunto [grafo/ciclos]: Ciclos permitidos e ciclos bloqueantes**
 
 5. **Separação normativa de ciclos (permitidos vs. bloqueantes):**
    * **Ciclos semânticos permitidos:** fechamentos de retroalimentação na cadeia principal — como `ACA → produz → EVI → expoe → PRB → motiva → ACA` ou `REQ → especifica → IMP → implementa → REQ` — são válidos no grafo de conhecimento (desde que o motor de busca marque nós visitados).
@@ -711,10 +1064,16 @@ Estas 7 regras governam casos especiais, bloqueios obrigatórios e desambiguaç�
      * Qualquer ciclo ou ramificação divergente não resolvida em **`R11` (`substitui`)**;
      * Qualquer **auto-laço** `(X, r, X)` em qualquer uma das 14 relações.
 
+<a id="assunto-ass-0139"></a>
+**Assunto [grafo/governanca]: Restrições por estado e vigência**
+
 6. **Exceções de governança por estado (`R11`, `R13`, `R14`):**
    * **Homogeneidade e vigência em `R11` (`substitui`):** restrito a pares do **mesmo tipo** (`DEC→DEC`, `ARQ→ARQ`, `IMP→IMP`). Uma versão `substituida` não pode receber novos vínculos ativos de `implementa`, `determina` ou `especifica` (exceção única: registros de auditoria histórica ou `VER`/`VAL` retroativas).
    * **Bloqueio por conflito (`R13` — `contradiz`):** enquanto existir aresta `contradiz` ativa entre dois registros vigentes, ambos ficam em estado **`BLOQUEADA`** nos portões `E1/E2` do `ARQ-CMS-000` até que uma `DEC` ou `substitui` encerre formalmente o conflito.
    * **Bloqueio por lacuna (`R14` — `LAC`):** uma `LAC` classificada como *bloqueante* impede a transição do registro afetado de *Rascunho* para *Vigente* e impede que `IMP`, `VER` ou `VAL` atinjam estado *ACEITA*. Lacunas *não bloqueantes* (ex.: pendência cosmética) exigem aprovação explícita de risco em `DEC`.
+
+<a id="assunto-ass-0140"></a>
+**Assunto [evidencias/vinculacao]: Solução transitória para vincular evidências**
 
 7. **Exceção estrutural conhecida — Lacuna `VER`/`VAL` → `EVI` (emenda pendente):**
    * No diagrama atual (T01–T44), **não existe tripla direta** ligando `VER` ou `VAL` a `EVI`.
@@ -723,17 +1082,35 @@ Estas 7 regras governam casos especiais, bloqueios obrigatórios e desambiguaç�
 
 ---
 
+<a id="msg-u-0007"></a>
+## MSG-U-0007 — Utilizador — source #13 — responde a MSG-IA-0006 — 2026-12-29T15:06
+
 ## #13 · Utilizador · 12/29/2026, 15:06
 
+<a id="assunto-ass-0141"></a>
+**Assunto [grafo/matriz]: Escopo citado para representar a matriz**
+
 Considerando a sua citação: "Esta especificação consolida integralmente o que está fixado no diagrama (as 44 combinações diretas da cadeia principal, os 4 vínculos transversais e a exceção de PRB → origina → ACA) e formaliza as cardinalidades e regras de exceção operacionais ausentes no diagrama, alinhadas ao ciclo de vida e aos portões do ARQ-CMS-000 (D02, D04, D06, D08, E1/E2 e Etapa 7)."
+
+<a id="assunto-ass-0142"></a>
+**Assunto [arquitetura/diagrama]: Diagrama consolidado da matriz**
 
 Entregue o diagrama
 
 ---
 
+<a id="msg-ia-0007"></a>
+## MSG-IA-0007 — IA (Gemini) — source #14 — responde a MSG-U-0007 — 2026-12-29T15:06
+
 ## #14 · Gemini · 12/29/2026, 15:06 · gemini-4-neon
 
+<a id="assunto-ass-0143"></a>
+**Assunto [arquitetura/diagrama]: Representação gráfica da matriz ampliada**
+
 Abaixo está o diagrama Mermaid consolidado (`flowchart TB`), mantendo integralmente a estrutura original (44 combinações diretas em `R01`–`R10`, 4 vínculos transversais `R11`–`R14` e a exceção de `PRB → origina → ACA`) e incorporando formalmente as cardinalidades mínimas/máximas, as 7 regras de exceção, a emenda transitória `VER/VAL → EVI` e os portões do **ARQ-CMS-000** (`D02`, `D04`, `D06`, `D08`, `E1/E2` e Etapa 7).
+
+<a id="assunto-ass-0144"></a>
+**Assunto [grafo/auditoria]: Sequência de decisão da auditoria no diagrama**
 
 ```mermaid
 flowchart TB
@@ -935,6 +1312,7 @@ flowchart TB
 
 ---
 
+<a id="assunto-ass-0150"></a>
 ##### O que foi consolidado sobre o diagrama original
 
 * **Etapa 7 expandida em 3 portões (`7A`, `7B`, `7C`):** substituiu a notação ambígua `A → B / B ← A` por `(A, r, B) ⇔ (B, r⁻¹, A)`, incorporou *Default-Deny*, cardinalidades, bloqueios de `E1/E2`, aciclicidade de `R11/R12` e exigência de lastro em `EVI` (`D06`).
@@ -945,18 +1323,31 @@ flowchart TB
 
 ---
 
+<a id="msg-u-0008"></a>
+## MSG-U-0008 — Utilizador — source #15 — responde a MSG-IA-0007 — 2026-12-29T15:50
+
 ## #15 · Utilizador · 12/29/2026, 15:50
+
+<a id="assunto-ass-0151"></a>
+**Assunto [grafo/auditoria]: Especificação da auditoria do grafo**
 
 Com base no diagrama consolidado e no ARQ-CMS-000, especifique o contrato formal de auditoria da Etapa 7 detalhando cada controle AUD-01 a AUD-14, regras de severidade, bloqueios em E1/E2 e integração com o indexador SQLite.
 
 ---
 
+<a id="msg-ia-0008"></a>
+## MSG-IA-0008 — IA (Gemini) — source #16 — responde a MSG-U-0008 — 2026-12-29T15:50
+
 ## #16 · Gemini · 12/29/2026, 15:50 · gemini-4-neon
+
+<a id="assunto-ass-0152"></a>
+**Assunto [grafo/auditoria]: Auditoria como controle de passagem**
 
 O contrato formal da **Etapa 7** converte o grafo de rastreabilidade em um **verificador determinístico de portões** alinhado ao **ARQ-CMS-000** (**D02**, **D04**, **D06**, **D08** e **A31.13**). Ele substitui a checagem isolada de reciprocidade por **14 controles auditáveis (`AUD-01` a `AUD-14`)**, executados sobre o índice reconstruível em SQLite antes de liberar contexto (**E1**) ou admitir entregas (**E2**).
 
 ---
 
+<a id="assunto-ass-0153"></a>
 #### 1. Modelo de Severidade e Regimes de Execução
 
 A severidade varia conforme o ciclo de vida do registro (**Rascunho** vs. **Vigente/Concluído**), evitando travar a escrita inicial sem abrir brechas na produção:
@@ -968,21 +1359,35 @@ A severidade varia conforme o ciclo de vida do registro (**Rascunho** vs. **Vige
 | **S2 — Alerta** | Aviso no relatório | Exige `LAC` ou `DEC` de risco para avançar |
 | **S3 — Informativa** | Log de auditoria | Não bloqueia; orienta busca e manutenção |
 
+<a id="assunto-ass-0154"></a>
+**Assunto [auditoria/portoes]: Critério de aprovação de um lote**
+
 **Regra de decisão do contrato:** um lote só recebe status **`APROVADO`** (liberando seleção em **E1** ou passagem a **`EM_REVISAO`** em **E2**) quando possui **zero falhas `S0`** e **zero falhas `S1`** aplicáveis ao portão avaliado.
 
 ---
 
+<a id="assunto-ass-0155"></a>
 #### 2. Catálogo dos 14 Controles (`AUD-01` a `AUD-14`)
 
+<a id="assunto-ass-0156"></a>
 ##### Base Estrutural e Índice (`D02`, `D04`, `D08`)
+
+<a id="assunto-ass-0157"></a>
+**Assunto [documentacao/identidade]: Unicidade e validade de cada nota**
 
 * **`AUD-01` — Identidade Única, Esquema e Hash (`S0`)**
   * **Regra:** toda nota no cofre deve possuir chave única `system + id`, `type` pertencente ao conjunto fechado (15 tipos + `LAC`), `status` válido e hash **SHA-256** calculado do conteúdo bruto.
   * **Bloqueio:** impede a indexação e trava **E1** e **E2** em caso de ID duplicado, tipo fora do dicionário ou cabeçalho YAML malformado.
 
+<a id="assunto-ass-0158"></a>
+**Assunto [grafo/integridade-referencial]: Resolução de todas as referências**
+
 * **`AUD-02` — Integridade Referencial (`S0`)**
   * **Regra:** todo `target_id` citado em `R01`–`R14` ou em `requires` deve resolver para um registro existente na tabela `nodes`.
   * **Bloqueio:** falha imediata se houver ponteiro quebrado ou referência a arquivo removido sem registro de arquivamento.
+
+<a id="assunto-ass-0159"></a>
+**Assunto [grafo/sincronismo]: Atualidade do índice antes das consultas**
 
 * **`AUD-14` — Sincronismo e Reprodutibilidade do Índice SQLite (`S0`)**
   * **Regra:** o SQLite é um índice derivado e descartável (**D08**). Antes de qualquer leitura em **E1** ou validação em **E2**, compara-se o SHA-256 dos arquivos no disco com `nodes.sha256`.
@@ -990,15 +1395,25 @@ A severidade varia conforme o ciclo de vida do registro (**Rascunho** vs. **Vige
 
 ---
 
+<a id="assunto-ass-0160"></a>
 ##### Portão 7A — Reciprocidade Formal e Matriz Normativa
+
+<a id="assunto-ass-0161"></a>
+**Assunto [grafo/reciprocidade]: Correspondência dos predicados inversos**
 
 * **`AUD-03` — Reciprocidade Formal de Predicados (`S0`)**
   * **Regra:** para toda aresta declarada, exige correspondência exata do par direto/inverso: $(A, r, B) \iff (B, r^{-1}, A)$.
   * **Bloqueio:** reprova tanto aresta unilateral quanto inverso trocado (ex.: `NEC → origina → ACA` pareado com `ACA → motivado_por → NEC`).
 
+<a id="assunto-ass-0162"></a>
+**Assunto [grafo/matriz]: Admissibilidade das triplas**
+
 * **`AUD-04` — Lista Fechada (*Default-Deny*) e Exceções Proibidas (`S0`)**
   * **Regra:** toda tripla `(Origem.type, r, Destino.type)` deve constar na tabela normativa **T01–T44** ou **R11–R14** (**EX-02**).
   * **Bloqueio:** rejeita automaticamente qualquer combinação fora da matriz — inclusive `PRB → origina → ACA` (**EX-01**) e `LAC → LAC` — mesmo que ambos os arquivos declarem reciprocidade.
+
+<a id="assunto-ass-0163"></a>
+**Assunto [grafo/multiplos-predicados]: Controle de autorrelações e predicados concorrentes**
 
 * **`AUD-05` — Pares Multipredicados e Proibição de Auto-Laços (`S0`)**
   * **Regra:** proíbe qualquer auto-laço $(X, r, X)$ (**EX-05**); impõe exclusão mútua entre `T02` (`origina`) e `T12` (`motiva`) no mesmo par de instâncias `NEC → ACA`; permite coexistência de `T25` (`especifica`) e `T29` (`determina`) em `ARQ → IMP` apenas quando declararem âncoras `#secao` distintas (**EX-03**).
@@ -1006,7 +1421,11 @@ A severidade varia conforme o ciclo de vida do registro (**Rascunho** vs. **Vige
 
 ---
 
+<a id="assunto-ass-0164"></a>
 ##### Portão 7B — Cardinalidades e Conectividade do Grafo
+
+<a id="assunto-ass-0165"></a>
+**Assunto [grafo/cardinalidade]: Conferência de mínimos e máximos por regime**
 
 * **`AUD-06` — Cardinalidades Mínimas e Máximas por Regime (`S1` em Vigente / `S2` em Rascunho)**
   * **Regra:** valida os mínimos globais por tipo e tetos máximos da matriz normativa:
@@ -1018,33 +1437,55 @@ A severidade varia conforme o ciclo de vida do registro (**Rascunho** vs. **Vige
     * Tetos máximos: `0..1` em `R11` (`substituido_por`) e `0..1` em `T43` (`ACA → CON`).
   * **Bloqueio:** impede promoção para *Vigente/Pronto* e bloqueia **E2**.
 
+<a id="assunto-ass-0166"></a>
+**Assunto [grafo/conectividade]: Identificação de órfãos e ilhas**
+
 * **`AUD-07` — Detecção de Órfãos e Subgrafos Desconectados (`S1`)**
   * **Regra:** nenhum registro *Vigente* pode ter grau zero (órfão), e nenhum componente conexo fechado pode existir sem alcançar pelo menos um nó raiz legítimo (`NEC`, `MOT`, `JUS`, ou `PRB` ancorado em `EVI`/`ACA`/`VER`).
   * **Bloqueio:** elimina os dois cenários críticos em que a reciprocidade isolada falhava (nó isolado e "ilha" autorreferente desconectada de origem).
 
 ---
 
+<a id="assunto-ass-0167"></a>
 ##### Portão 7C — Ciclos, Governança de Estado e Lastro (`E1/E2`, `D06`)
+
+<a id="assunto-ass-0168"></a>
+**Assunto [grafo/ciclos]: Aciclicidade das dependências**
 
 * **`AUD-08` — Aciclicidade do Grafo de Dependências (`R12` / `requires`) (`S0`)**
   * **Regra:** o subgrafo formado exclusivamente por `R12` (`depende_de`) deve ser estritamente acíclico (DAG). Ciclos semânticos na cadeia principal (`R01`–`R10`, como `ACA → EVI → PRB → ACA`) são classificados como **`S3` (Informativa)** e exigem conjunto de visitados na travessia (**EX-05**).
   * **Bloqueio:** qualquer ciclo em `R12` trava **E1** (impossibilita resolução determinística de `requires`) e **E2**.
 
+<a id="assunto-ass-0169"></a>
+**Assunto [grafo/sucessao]: Verificação da cadeia de versões**
+
 * **`AUD-09` — Cadeia de Sucessão e Vigência (`R11` — `substitui`) (`S0` para ciclos/tipos / `S1` para vínculo em obsoleto)**
   * **Regra:** `R11` aceita apenas pares do **mesmo tipo** (`DEC→DEC`, `ARQ→ARQ`, `IMP→IMP`), sem ciclos nem bifurcações não resolvidas (`0..1` sucessora ativa). Versões em estado `Substituído` ficam impedidas de receber novos vínculos ativos (`implementa`, `determina`, `especifica`), salvo auditoria histórica ou `VER`/`VAL` retroativas (**EX-06**).
   * **Bloqueio:** trava **E1** se o pacote de contexto tentar puxar norma substituída como vigente; trava **E2** se uma nova entrega implementar versão obsoleta.
+
+<a id="assunto-ass-0170"></a>
+**Assunto [grafo/contradicoes]: Bloqueio por incompatibilidade aberta**
 
 * **`AUD-10` — Conflito Material Aberto (`R13` — `contradiz`) (`S0`)**
   * **Regra:** qualquer aresta `R13` ativa envolvendo dois registros vigentes (ou fontes no escopo da tarefa) coloca automaticamente os registros afetados em estado **`BLOQUEADA`** até resolução formal por `DEC` ou `R11` (**EX-06**).
   * **Bloqueio:** impede a montagem de contexto em **E1** (o agente não pode executar sob premissas contraditórias) e bloqueia a admissão em **E2**.
 
+<a id="assunto-ass-0171"></a>
+**Assunto [grafo/lacunas]: Efeito de lacunas impeditivas**
+
 * **`AUD-11` — Governança de Lacunas (`R14` — `LAC`) (`S0` se bloqueante / `S2` se não bloqueante)**
   * **Regra:** uma `LAC` marcada com `blocking = 1` impede que o registro vinculado passe para *Vigente*, bloqueia execução em **E1** quando afeta o escopo da tarefa e impede que `IMP`, `VER` ou `VAL` avancem para `ACEITA`. Lacunas não bloqueantes exigem `DEC` registrando aceite de risco (**EX-06**).
   * **Bloqueio:** trava **E1/E2** enquanto houver lacuna bloqueante em aberto no fecho da tarefa.
 
+<a id="assunto-ass-0172"></a>
+**Assunto [evidencias/vinculacao]: Prova obrigatória para concluir verificações e validações**
+
 * **`AUD-12` — Lastro Probatório de `VER` e `VAL` em `EVI` (`S0` — `D06` e `A31.13`)**
   * **Regra:** proíbe concluir `VER` ou `VAL` sem vínculo verificável a pelo menos uma `EVI` válida (regra transitória via `R12 depende_de → EVI` até ratificação de `T45`/`T46` `comprovado_por`) cujo artefato físico possua SHA-256 conferido (**EX-07**). Se o veredicto de `VER` for *Reprovado*, exige `1..N` arestas `T06` (`VER → expoe → PRB`).
   * **Bloqueio:** impede falsas declarações de conclusão por agentes (**A31.13**) e bloqueia **E2**.
+
+<a id="assunto-ass-0173"></a>
+**Assunto [governanca/verificacao-independente]: Independência no fechamento da entrega**
 
 * **`AUD-13` — Fechamento de Entrega e Independência de Verificação (`S1` — `D06`)**
   * **Regra:** para promoção de entrega em **E2** (`EM_REVISAO` → `ACEITA`):
@@ -1055,6 +1496,7 @@ A severidade varia conforme o ciclo de vida do registro (**Rascunho** vs. **Vige
 
 ---
 
+<a id="assunto-ass-0174"></a>
 #### 3. Matriz de Bloqueios nos Portões `E1` e `E2` (`ARQ-CMS-000`)
 
 No fluxo do `ARQ-CMS-000`, a Etapa 7 não roda apenas "no final": ela atua em três momentos específicos com escopos diferentes:
@@ -1067,11 +1509,16 @@ No fluxo do `ARQ-CMS-000`, a Etapa 7 não roda apenas "no final": ela atua em tr
 
 ---
 
+<a id="assunto-ass-0175"></a>
 #### 4. Integração com o Indexador SQLite (`D08`)
 
 O indexador lê os arquivos Markdown + cabeçalho YAML do cofre, reconstrói o banco SQLite de forma determinística (`rebuild` completo ou incremental validado por SHA-256) e executa a auditoria diretamente sobre quatro tabelas centrais.
 
+<a id="assunto-ass-0176"></a>
 ##### 4.1 Esquema Mínimo do Índice e Auditoria
+
+<a id="assunto-ass-0177"></a>
+**Assunto [grafo/indice-sqlite]: Persistência dos registros e vínculos**
 
 ```sql
 -- 1. Nós indexados (chave única system + id, hash SHA-256)
@@ -1137,6 +1584,7 @@ CREATE TABLE audit_findings (
 );
 ```
 
+<a id="assunto-ass-0180"></a>
 ##### 4.2 Estratégia de Execução dos Controles no SQLite
 
 A maior parte dos controles roda em SQL puro (determinístico e rápido); apenas `AUD-07` (conectividade) e `AUD-08`/`AUD-09` (aciclicidade) usam CTE recursiva ou travessia em memória no script do verificador:
@@ -1148,6 +1596,7 @@ A maior parte dos controles roda em SQL puro (determinístico e rápido); apenas
 * **`AUD-06`, `10`, `11`, `12`, `13` (cardinalidades e governança):** agregações `GROUP BY node_key` filtradas por `status` e `type`, comparando contagens contra os mínimos da matriz, checando `e.predicate = 'contradiz' AND e.resolved = 0` (`AUD-10`), `LAC.blocking = 1` (`AUD-11`), existência de `EVI` com `sha256` validado (`AUD-12`) e `ver.actor_id!= imp.actor_id` (`AUD-13`).
 * **`AUD-07` e `AUD-08`/`AUD-09` (grafo):** ordenação topológica (algoritmo de Kahn) em Python sobre as arestas `depende_de` (`R12`) e `substitui` (`R11`) para detectar ciclos em tempo linear $O(V + E)$, seguida de BFS/DFS não direcionada a partir dos nós raiz para identificar ilhas desconectadas (`AUD-07`).
 
+<a id="assunto-ass-0181"></a>
 ##### 4.3 Ordem Determinística do Pipeline da Etapa 7
 
 1. **Sincronismo (`AUD-14` + `AUD-01`):** varre o cofre, recalcula SHA-256 e reconstrói o SQLite se houver diferença; aborta se houver erro de esquema/ID.
@@ -1158,21 +1607,37 @@ A maior parte dos controles roda em SQL puro (determinístico e rápido); apenas
 
 ---
 
+<a id="msg-u-0009"></a>
+## MSG-U-0009 — Utilizador — source #17 — responde a MSG-IA-0008 — 2026-12-29T16:22
+
 ## #17 · Utilizador · 12/29/2026, 16:22
+
+<a id="assunto-ass-0182"></a>
+**Assunto [documentacao/metadados]: Escopo do primeiro padrão de cabeçalho**
 
 Com base no contrato da Etapa 7 e no esquema SQLite proposto, defina o padrão oficial de cabeçalho YAML das notas do cofre para suportar os 15 tipos de registro, LAC, as 14 relações recíprocas e o campo requires.
 
 ---
 
+<a id="msg-ia-0009"></a>
+## MSG-IA-0009 — IA (Gemini) — source #18 — responde a MSG-U-0009 — 2026-12-29T16:22
+
 ## #18 · Gemini · 12/29/2026, 16:22 · gemini-4-neon
+
+<a id="assunto-ass-0183"></a>
+**Assunto [documentacao/metadados]: Cabeçalho como fonte de dados do índice**
 
 O cabeçalho YAML (*frontmatter*) é a fonte única de verdade de cada nota do cofre (**ARQ-CMS-000**, **D08**). Ele é estruturado sob política fechada (*strict schema*): toda chave mapeia deterministicamente para `nodes` e `edges` no SQLite, eliminando campos livres e garantindo que os 14 controles da **Etapa 7** rodem sem ambiguidade (**D02**, **D04**).
 
 ---
 
+<a id="assunto-ass-0184"></a>
 #### 1. Estrutura Canônica do Cabeçalho YAML
 
 Todo arquivo Markdown do cofre inicia com o bloco delimitado por `---` em **UTF-8 (sem BOM)** e quebras de linha **LF**.
+
+<a id="assunto-ass-0185"></a>
+**Assunto [documentacao/metadados]: Propriedades comuns e condicionais em inglês**
 
 ```yaml
 ---
@@ -1215,10 +1680,14 @@ relations:
 ---
 ```
 
+<a id="assunto-ass-0188"></a>
+**Assunto [grafo/sincronismo]: Cálculo externo da integridade da nota**
+
 > **Regra de integridade de hash (`AUD-01` / `AUD-14`):** o campo `nodes.sha256` do SQLite é **sempre calculado externamente** sobre os bytes do arquivo `.md` e **nunca** declarado no YAML da própria nota (evitando dependência circular). Apenas `EVI` declara `artifact.sha256`, que aponta para o arquivo de prova externo.
 
 ---
 
+<a id="assunto-ass-0189"></a>
 #### 2. Dicionário de Campos e Mapeamento para o SQLite
 
 | Campo YAML | Exigência | Destino SQLite |
@@ -1238,6 +1707,7 @@ relations:
 | `requires` | Obrigatório (lista, pode ser `[]`) | `edges` com `predicate = 'depende_de'` |
 | `relations` | Obrigatório (mapa, pode ser `{}`) | `edges` (demais predicados) |
 
+<a id="assunto-ass-0190"></a>
 ##### Domínios Fechados (`AUD-01`)
 
 * **`type` (16 valores exatos):** `NEC`, `PRB`, `MOT`, `EVI`, `JUS`, `REQ`, `DEC`, `ARQ`, `CON`, `INT`, `CAC`, `ACA`, `IMP`, `VER`, `VAL`, `LAC`.
@@ -1249,8 +1719,10 @@ relations:
 
 ---
 
+<a id="assunto-ass-0191"></a>
 #### 3. Contrato do Campo `requires` e das 14 Relações Recíprocas
 
+<a id="assunto-ass-0192"></a>
 ##### 3.1 Integração entre `requires` e `R12` (Fonte Única de Verdade)
 
 Para manter compatibilidade nativa com o **ARQ-CMS-000** (partes 03 e 05) sem criar duplicidade com `R12`:
@@ -1259,16 +1731,22 @@ Para manter compatibilidade nativa com o **ARQ-CMS-000** (partes 03 e 05) sem cr
 2. Durante a indexação SQLite, cada entrada em `requires` é projetada em `edges` com `predicate = 'depende_de'`.
 3. A nota referenciada declara a direção inversa em `relations.condiciona`, permitindo ao **`AUD-03`** validar `(A, depende_de, B) ⇔ (B, condiciona, A)` e ao **`AUD-08`** garantir que o grafo de `requires` seja acíclico (DAG).
 
+<a id="assunto-ass-0193"></a>
 ##### 3.2 Formato das Referências nas Arestas
 
 * **Padrão geral (`requires`, `R01`–`R11`, `R12` inverso, `R14` e emenda):** string canônica `"SYSTEM:ID"` ou `"SYSTEM:ID#secao"`.
   * O indexador divide no caractere `#`: a parte esquerda preenche `edges.dst_key` e a direita preenche `edges.section` (vazio `''` quando ausente).
   * **Regra `EX-03` (`AUD-05`):** quando uma mesma `ARQ` apontar para a mesma `IMP` simultaneamente em `especifica` (`T25`) e `determina` (`T29`), **ambas** as referências devem incluir `#secao` distinto (ex.: `CMS:IMP-022#contrato-yaml` e `CMS:IMP-022#isolamento-cofre`).
+
+<a id="assunto-ass-0194"></a>
+**Assunto [grafo/contradicoes]: Resolução estruturada de contradições**
+
 * **Padrão estruturado exclusivo para `R13` (`contradiz` e `contradito_por`):** lista de objetos com estado explícito para alimentar `edges.resolved` no **`AUD-10`**:
   * `target`: `"SYSTEM:ID"` (ou com `#secao`);
   * `resolved`: booleano (`false` bloqueia `E1/E2`; `true` exige `resolved_by`);
   * `resolved_by`: `"SYSTEM:DEC-NNN"` ou `"SYSTEM:ARQ-NNN"` (obrigatório quando `resolved: true`, caso contrário `null`).
 
+<a id="assunto-ass-0195"></a>
 ##### 3.3 Catálogo Fechado de Chaves Permitidas em `relations`
 
 | Grupo | Chave direta | Chave inversa |
@@ -1289,12 +1767,17 @@ Para manter compatibilidade nativa com o **ARQ-CMS-000** (partes 03 e 05) sem cr
 | **R14** | `registra_lacuna` | `lacuna_em` |
 | **Emenda*** | `comprovado_por` *(T45/T46)* | `comprova` *(T45/T46)* |
 
+<a id="assunto-ass-0196"></a>
+**Assunto [evidencias/vinculacao]: Habilitação condicionada do novo par de comprovação**
+
 *\*As chaves `comprovado_por` e `comprova` ficam habilitadas no parser somente após ratificação formal da emenda `T45`/`T46`; enquanto vigorar a regra transitória (`EX-07`), `VER` e `VAL` declaram sua `EVI` em `requires` (com inverso `condiciona` na `EVI`).*
 
 ---
 
+<a id="assunto-ass-0197"></a>
 #### 4. Exemplos Normativos de Cabeçalhos por Cenário Crítico
 
+<a id="assunto-ass-0198"></a>
 ##### 4.1 `ARQ` com Multipredicado (`EX-03`) e Conflito Aberto (`R13`)
 
 ```yaml
@@ -1321,6 +1804,7 @@ relations:
 ---
 ```
 
+<a id="assunto-ass-0199"></a>
 ##### 4.2 `VER` Concluída com Lastro Transitório em `EVI` (`AUD-12` e `AUD-13`)
 
 ```yaml
@@ -1344,6 +1828,7 @@ relations:
 ---
 ```
 
+<a id="assunto-ass-0200"></a>
 ##### 4.3 `EVI` com Prova Externa e Reciprocidade de `ACA` e `VER`
 
 ```yaml
@@ -1369,6 +1854,7 @@ relations:
 ---
 ```
 
+<a id="assunto-ass-0201"></a>
 ##### 4.4 `LAC` Bloqueante (`R14` e `AUD-11`)
 
 ```yaml
@@ -1390,6 +1876,7 @@ relations:
 
 ---
 
+<a id="assunto-ass-0202"></a>
 #### 5. Regras Rígidas do Parser no `AUD-01`
 
 Antes de gravar qualquer linha no SQLite, o indexador aplica seis travas determinísticas (todas **`S0 — Bloqueante`**):
@@ -1403,20 +1890,36 @@ Antes de gravar qualquer linha no SQLite, o indexador aplica seis travas determi
 
 ---
 
+<a id="msg-u-0010"></a>
+## MSG-U-0010 — Utilizador — source #19 — responde a MSG-IA-0009 — 2026-12-29T16:35
+
 ## #19 · Utilizador · 12/29/2026, 16:35
 
+<a id="assunto-ass-0203"></a>
+**Assunto [documentacao/idioma-propriedades]: Idioma dos metadados do cofre**
+
 O padrão oficial para o Frontmatter YAML deve ser em português BR. Apenas os campos `tags`, `aliases` e `cssclasses` devem permanecer em ingles.
+
+<a id="assunto-ass-0204"></a>
+**Assunto [documentacao/metadados]: Revisão dos metadados à luz das guias**
 
 Leia os conteúdos das Guias compartilhadas e analise o impacto gerado por elas no cabeçalho YAML das notas do cofre para suportar os 15 tipos de registro, LAC, as 14 relações recíprocas e o campo requires.
 
 ---
 
+<a id="msg-ia-0010"></a>
+## MSG-IA-0010 — IA (Gemini) — source #20 — responde a MSG-U-0010 — 2026-12-29T16:35
+
 ## #20 · Gemini · 12/29/2026, 16:35 · gemini-4-neon
+
+<a id="assunto-ass-0205"></a>
+**Assunto [documentacao/propriedades-planas]: Incompatibilidade atribuída aos campos aninhados**
 
 A leitura das guias compartilhadas exige uma **revisão estrutural profunda** no cabeçalho YAML definido anteriormente: além da tradução para português BR, a documentação oficial de [Propriedades do Obsidian](https://obsidian.md/pt-BR/help/properties) **inviabiliza o uso de blocos aninhados** (`relations:`, `artifact:` e objetos dentro de `contradiz:`), enquanto o **`ARQ-CMS-000` (PDF completo)** e o **catálogo de ADRs (`ADR-DEV-007`, `ADR-DEV-011`)** revelam campos obrigatórios que haviam ficado de fora.
 
 ---
 
+<a id="assunto-ass-0206"></a>
 #### 1. Mapa de Impacto das Guias Compartilhadas
 
 | Guia compartilhada | Impacto no YAML | Principal efeito |
@@ -1429,8 +1932,10 @@ A leitura das guias compartilhadas exige uma **revisão estrutural profunda** no
 
 ---
 
+<a id="assunto-ass-0207"></a>
 #### 2. Os 6 Impactos Críticos no Frontmatter YAML
 
+<a id="assunto-ass-0208"></a>
 ##### 1. Eliminação total de propriedades aninhadas (Obsidian Docs + `ADR-DEV-011`)
 A página [Propriedades - Ajuda do Obsidian](https://obsidian.md/pt-BR/help/properties) declara explicitamente na seção **Não suportado**:
 > *Propriedades aninhadas: Para visualizar propriedades aninhadas, recomendamos usar o modo de origem.*
@@ -1440,15 +1945,18 @@ Como a **`ADR-DEV-011`** define o Obsidian como interface humana de autoria e o 
 * **`artifact: {path, sha256}`** (em `EVI`) vira duas chaves **Texto** de primeiro nível: `artefato_caminho` e `artefato_sha256`.
 * **`contradiz:` com objetos `{target, resolved, resolved_by}`** vira chaves **Lista** planas: `contradiz` / `contradito_por` (somente conflitos **abertos**, bloqueantes no `AUD-10`) e `contradicao_resolvida` (histórico no formato `"SISTEMA:ID|SISTEMA:DEC-NNN"`).
 
+<a id="assunto-ass-0209"></a>
 ##### 2. Unificação de `requires` em `depende_de` (Regra PT-BR + `ARQ-CMS-000` + `R12`)
 Pela diretriz definida por você — manter em inglês **exclusivamente** `tags`, `aliases` e `cssclasses` —, o campo `requires` do `ARQ-CMS-000` (Parte 03) é traduzido e fundido com a direção direta de **`R12`** em uma única chave plana de primeiro nível: **`depende_de`** (com inverso plano **`condiciona`**). Isso elimina a duplicidade anterior entre `requires` (inglês) e `R12` (português) sem perder a semântica do seletor (`D02`).
 
+<a id="assunto-ass-0210"></a>
 ##### 3. Regra estrita das 3 chaves nativas no Obsidian 1.9+
 * Apenas **`tags`**, **`aliases`** e **`cssclasses`** permanecem em inglês e no **plural** (as formas `tag`, `alias` e `cssclass` perderam suporte nativo no Obsidian 1.9).
 * Todas as três devem ser formatadas obrigatoriamente como **lista YAML com hífen (`-`)**, nunca como string separada por vírgula.
 * Chaves do *Obsidian Publish* (`publish`, `permalink`, etc.) ficam **proibidas** no esquema, pois a Parte 13 do `ARQ-CMS-000` exclui exposição pública do acervo.
 * Para as chaves em PT-BR, recomenda-se **grafia sem acentos em `snake_case`** (`titulo`, `versao`, `responsavel`, `atualizado_em`): embora o Obsidian aceite acentos, evitar diacríticos previne divergências de normalização Unicode entre Python, SQLite, grep e *Bases*. *(Mantém-se `status`, já dicionarizado em PT-BR e presente no seu padrão de busca, ou `estado` se preferir 100% vernáculo — abaixo adota-se `status`.)*
 
+<a id="assunto-ass-0211"></a>
 ##### 4. Resgate de campos obrigatórios do `ARQ-CMS-000` e da `ADR-DEV-007`
 O texto integral do PDF (Partes 03, 05 e 10) e a **`ADR-DEV-007`** (*identidade, estado, versão, autoridade e aplicabilidade verificáveis*) mostraram lacunas na versão anterior do YAML:
 * **`caminhos`** *(equiv. `paths`, Lista)*: indispensável para **D02** (seleção por caminho com glob `*` e `**`). Sem ele, notas só entram por ID, vínculo ou regra universal (Parte 10).
@@ -1456,19 +1964,23 @@ O texto integral do PDF (Partes 03, 05 e 10) e a **`ADR-DEV-007`** (*identidade,
 * **`criado_em`** *(equiv. `created`, Data)*: presente na Parte 03 do `ARQ-CMS-000`.
 * **`escopo_universal`** *(Caixa de seleção / booleano)*: operacionaliza as *"normas de projeto declaradas universais"* citadas nas Partes 05 e 10 do `ARQ-CMS-000` (substituindo listas paralelas manuais).
 
+<a id="assunto-ass-0212"></a>
 ##### 5. Risco de colisão global de tipos no cofre `/home/davis/davis`
 A documentação do Obsidian adverte que **um nome de propriedade possui um único tipo em todo o cofre**. Como a Parte 02 do `ARQ-CMS-000` informa que `/home/davis/davis` abriga **outros projetos e notas pessoais** além de `<cofre>/projetos/<sistema>/`:
 * Se alguma nota pessoal já usar `tipo` como Lista ou `versao` como Número, o Obsidian forçará conflito visual ou de tipo nas notas do projeto.
 * **Mitigação obrigatória:** auditar tipos existentes via [Visão de propriedades](https://obsidian.md/pt-BR/help/plugins/properties) antes do piloto, usar nomes compostos inequívocos (`esquema_versao`, `criado_em`, `atualizado_em`, `artefato_caminho`, `artefato_sha256`, `ator_id`) e manter `versao` como **Texto** (entre aspas, ex.: `"1.0.0"`, para não colidir com número decimal).
 
+<a id="assunto-ass-0213"></a>
 ##### 6. Compatibilidade com os tipos nativos de Data, Links e Parser Seguro
 * **Datas nativas do Obsidian:** `criado_em` usa tipo **Data** (`YYYY-MM-DD`); `atualizado_em` usa tipo **Data & hora** (`YYYY-MM-DDTHH:mm:ss`, formato oficial do editor do Obsidian — o fuso horário padrão do projeto, ex. `America/Sao_Paulo`, fica fixado no cadastro local do `ARQ-CMS-000` para não quebrar o seletor visual do Obsidian).
 * **Links e referências:** a Parte 03 do `ARQ-CMS-000` reforça que links Markdown/wikilinks servem à navegação humana e **não ampliam a seleção automaticamente**. Portanto, as chaves de relacionamento armazenam strings canônicas entre aspas (`"CMS:REQ-022"` ou `"CMS:ARQ-000#secao-03"`), garantindo independência das âncoras do editor (Parte 03) e portabilidade no leitor YAML seguro (Parte 10, sem tipos executáveis e sem chaves duplicadas).
 
 ---
 
+<a id="assunto-ass-0214"></a>
 #### 3. Padrão Oficial Revisado do Frontmatter YAML (PT-BR e Plano)
 
+<a id="assunto-ass-0215"></a>
 ##### 3.1 Exemplo Canônico — Nota `REQ` (100% compatível com o painel do Obsidian)
 
 ```yaml
@@ -1515,7 +2027,11 @@ registra_lacuna:
 ---
 ```
 
+<a id="assunto-ass-0216"></a>
 ##### 3.2 Exemplos dos Campos Condicionais Planos (`EVI`, `VER` e `LAC`)
+
+<a id="assunto-ass-0217"></a>
+**Assunto [evidencias/integridade]: Caminho e resumo em chaves separadas**
 
 **Em `EVI` (substitui o bloco aninhado `artifact:`):**
 ```yaml
@@ -1526,6 +2042,9 @@ produzido_por:
 condiciona:
   - "CMS:VER-022"
 ```
+
+<a id="assunto-ass-0218"></a>
+**Assunto [evidencias/vinculacao]: Prova transitória em propriedades planas**
 
 **Em `VER` / `VAL` (com `ator_id`, `veredito` e lastro transitório `EX-07`):**
 ```yaml
@@ -1539,6 +2058,9 @@ verifica:
   - "CMS:CAC-022-01"
 ```
 
+<a id="assunto-ass-0219"></a>
+**Assunto [grafo/lacunas]: Referência plana da lacuna**
+
 **Em `LAC` (sem `LAC → LAC`):**
 ```yaml
 bloqueante: true
@@ -1548,8 +2070,10 @@ lacuna_em:
 
 ---
 
+<a id="assunto-ass-0220"></a>
 #### 4. Tabela Canônica de Propriedades e Tipos no Obsidian
 
+<a id="assunto-ass-0221"></a>
 ##### 4.1 Metadados Estruturais, Governança e Nativos
 
 | Chave YAML | Tipo Obsidian | Exigência / Destino SQLite |
@@ -1575,6 +2099,7 @@ lacuna_em:
 | `artefato_caminho` | Texto | Obrig. **apenas** em `EVI` vigente (`AUD-12`) |
 | `artefato_sha256` | Texto | Obrig. **apenas** em `EVI` vigente (`AUD-12`) |
 
+<a id="assunto-ass-0222"></a>
 ##### 4.2 Chaves Planas das 14 Relações Recíprocas (todas do tipo **Lista**)
 
 Cada nota declara **somente** as chaves aplicáveis ao seu `tipo` (ausência equivale a lista vazia no indexador, evitando poluir o painel de Propriedades do Obsidian):
@@ -1598,31 +2123,63 @@ Cada nota declara **somente** as chaves aplicáveis ao seu `tipo` (ausência equ
 | **R14** | `registra_lacuna` | `lacuna_em` |
 | **Emenda*** | `comprovado_por` *(T45/T46)* | `comprova` *(T45/T46)* |
 
+<a id="assunto-ass-0223"></a>
+**Assunto [evidencias/vinculacao]: Uso condicionado dos campos de comprovação**
+
 *\*Ativadas após ratificação de `T45`/`T46`; até lá, usar `depende_de` / `condiciona` em `VER`/`VAL` → `EVI`.*
 
 ---
 
+<a id="assunto-ass-0224"></a>
 #### 5. Impactos Decorrentes no Indexador SQLite e na Etapa 7
 
+<a id="assunto-ass-0225"></a>
+**Assunto [documentacao/leitura-yaml]: Rejeição de aninhamento na entrada**
+
 1. **Simplificação do parser (`AUD-01`):** o leitor YAML (usando `yaml.SafeLoader` com checagem de chaves duplicadas, conforme Parte 10 do `ARQ-CMS-000`) rejeita **qualquer valor do tipo `dict`/mapa aninhado** ou lista contendo objetos, garantindo 100% de aderência ao Obsidian.
+
+<a id="assunto-ass-0226"></a>
+**Assunto [grafo/indice-sqlite]: Ampliação das colunas de registros**
+
 2. **Tabela `nodes` atualizada:** acrescentar as colunas `owner TEXT NOT NULL` (`responsavel`), `is_universal INTEGER NOT NULL DEFAULT 0` (`escopo_universal`), `artifact_path TEXT` e `artifact_sha256 TEXT`, além de uma tabela auxiliar `node_paths(node_key, glob_pattern)` populada a partir de `caminhos` para alimentar a seleção por caminho (**D02**).
+
+<a id="assunto-ass-0227"></a>
+**Assunto [grafo/contradicoes]: Mapeamento de contradições abertas**
+
 3. **Resolução de `R13` no `AUD-10`:** toda entrada em `contradiz` / `contradito_por` é gravada em `edges` com `resolved = 0` (bloqueando **E1/E2** automaticamente). Quando uma `DEC` encerra o conflito, remove-se o alvo de `contradiz`/`contradito_por` e registra-se `"SISTEMA:ALVO|SISTEMA:DEC-NNN"` em `contradicao_resolvida` (gravado com `resolved = 1` em `edges`, após o `AUD-02` validar que ambos os IDs existem).
+
+<a id="assunto-ass-0228"></a>
+**Assunto [documentacao/migracao]: Migração das notas legadas em inglês**
+
 4. **Migração única do `ARQ-CMS-000`:** notas já escritas com o exemplo em inglês da Parte 03 (`title`, `type: requisito`, `paths`, `requires`, `owner`, `created`, `updated`) passam por um script determinístico de conversão para o novo padrão PT-BR plano antes da indexação produtiva.
 
 ---
 
+<a id="msg-u-0011"></a>
+## MSG-U-0011 — Utilizador — source #21 — responde a MSG-IA-0010 — 2026-12-29T16:58
+
 ## #21 · Utilizador · 12/29/2026, 16:58
+
+<a id="assunto-ass-0229"></a>
+**Assunto [grafo/indice-sqlite]: Funções do indexador e da auditoria**
 
 Explique o que é Indexador SQLite e Etapa 7
 
 ---
 
+<a id="msg-ia-0011"></a>
+## MSG-IA-0011 — IA (Gemini) — source #22 — responde a MSG-U-0011 — 2026-12-29T16:58
+
 ## #22 · Gemini · 12/29/2026, 16:58 · gemini-4-neon
+
+<a id="assunto-ass-0230"></a>
+**Assunto [grafo/indice-sqlite]: Diferença entre organização e auditoria**
 
 O **Indexador SQLite** é o componente técnico que lê suas notas Markdown do cofre e organiza seus metadados e vínculos em um banco de dados local rápido e descartável; já a **Etapa 7** é o portão de auditoria que roda sobre esse índice para verificar se as regras, os vínculos e as evidências estão íntegros antes de liberar contexto para um agente ou aceitar uma entrega.
 
 ---
 
+<a id="assunto-ass-0231"></a>
 #### O que é o Indexador SQLite
 
 No **ARQ-CMS-000** (Partes 02, 10 e 14 — decisões **D02** e **D08**; e **ADR-DEV-018**), o Indexador SQLite é um programa local (previsto em Python) que fica na área de controle (`/home/davis/controle/{sistema}/`, fora do alcance dos agentes) e transforma o seu acervo de texto em uma base estruturada consultável.
@@ -1636,6 +2193,7 @@ No **ARQ-CMS-000** (Partes 02, 10 e 14 — decisões **D02** e **D08**; e **ADR-
 
 ---
 
+<a id="assunto-ass-0232"></a>
 #### O que é a Etapa 7
 
 A **Etapa 7** é a etapa de **auditoria formal de integridade do grafo de rastreabilidade** definida no seu diagrama de validação e integrada aos portões do **ARQ-CMS-000**.
@@ -1648,6 +2206,7 @@ A **Etapa 7** é a etapa de **auditoria formal de integridade do grafo de rastre
 
 ---
 
+<a id="assunto-ass-0233"></a>
 #### Como os dois trabalham juntos
 
 Pense nas suas notas do Obsidian como os **livros oficiais de uma biblioteca**:
@@ -1665,13 +2224,25 @@ Na prática, o fluxo é sempre sequencial: você edita as notas no **Obsidian** 
 
 ---
 
+<a id="msg-u-0012"></a>
+## MSG-U-0012 — Utilizador — source #23 — responde a MSG-IA-0011 — 2026-12-29T17:43
+
 ## #23 · Utilizador · 12/29/2026, 17:43
+
+<a id="assunto-ass-0234"></a>
+**Assunto [arquitetura/diagrama]: Fluxo da autoria até a decisão humana**
 
 Desenhe um diagrama Mermaid mostrando o fluxo ponta a ponta entre Obsidian, Indexador SQLite, Etapa 7 (portões E1 e E2), Seletor de Contexto, Agente e Decisão Humana.
 
 ---
 
+<a id="msg-ia-0012"></a>
+## MSG-IA-0012 — IA (Gemini) — source #24 — responde a MSG-U-0012 — 2026-12-29T17:43
+
 ## #24 · Gemini · 12/29/2026, 17:43 · gemini-4-neon
+
+<a id="assunto-ass-0235"></a>
+**Assunto [arquitetura/diagrama]: Fluxo de trabalho em quatro zonas**
 
 ```mermaid
 flowchart TB
@@ -1780,28 +2351,50 @@ flowchart TB
 
 ---
 
+<a id="assunto-ass-0241"></a>
 #### Pontos-chave representados no fluxo
 
 * **Isolamento em 4 zonas (`D05` e `D08`):** o agente nunca lê o cofre do Obsidian nem escreve no banco SQLite; ele opera exclusivamente sobre o pacote `N0/N1/N2` montado na Área de Controle.
+
+<a id="assunto-ass-0242"></a>
+**Assunto [auditoria/portoes]: Duas passagens pela auditoria**
+
 * **Dupla atuação da Etapa 7 (`E1` e `E2`):**
   * **Portão `E1` (antes do agente):** impede executar tarefa com índice defasado (`AUD-14`), ciclo em `depende_de` (`AUD-08`), contradição aberta (`AUD-10`) ou lacuna bloqueante (`AUD-11`).
   * **Portão `E2` (depois do verificador):** roda todos os 14 controles (`AUD-01` a `AUD-14`), barrando entregas sem evidência com SHA-256 (`AUD-12`), sem independência entre executor e verificador (`AUD-13`) ou com registros órfãos/incompletos (`AUD-06`/`AUD-07`).
+
+<a id="assunto-ass-0243"></a>
+**Assunto [governanca/homologacao]: Separação entre conformidade e aceite**
+
 * **Separação entre Verificação (`VER`) e Validação (`VAL`):** o verificador independente (`ver:...`) garante conformidade técnica e gera `EVI`, mas somente a decisão humana (`hum:...`) promove a entrega de `EM_REVISAO` para `ACEITA` e consolida o novo estado oficial no Obsidian.
 
 ---
 
+<a id="msg-u-0013"></a>
+## MSG-U-0013 — Utilizador — source #25 — responde a MSG-IA-0012 — 2026-12-29T17:45
+
 ## #25 · Utilizador · 12/29/2026, 17:45
+
+<a id="assunto-ass-0244"></a>
+**Assunto [grafo/recuperacao]: Seleção de contexto por natureza da tarefa**
 
 Com base no fluxo ponta a ponta, no frontmatter PT-BR plano e no ARQ-CMS-000, elabore a política de recuperação seletiva por natureza da tarefa (implementação, correção, revisão, arquitetura e auditoria), definindo níveis N0/N1/N2, tipos iniciais e limite de saltos.
 
 ---
 
+<a id="msg-ia-0013"></a>
+## MSG-IA-0013 — IA (Gemini) — source #26 — responde a MSG-U-0013 — 2026-12-29T17:45
+
 ## #26 · Gemini · 12/29/2026, 17:45 · gemini-4-neon
+
+<a id="assunto-ass-0245"></a>
+**Assunto [grafo/alcance]: Risco de expansão sem restrição direcional**
 
 A **Política de Recuperação Seletiva** resolve o principal risco estrutural identificado no diagrama: sem restrições direcionais, uma busca a partir de um único `REQ` atinge **53,3%** dos tipos em 1 salto e **100%** em 2 saltos. Alinhada ao **ARQ-CMS-000** (**D02**, **D03**, **D05**, **D06** e **D08**), esta política opera exclusivamente na Área de Controle, sobre o índice SQLite validado pelo **Portão E1**, traduzindo o frontmatter PT-BR plano em pacotes enxutos de contexto.
 
 ---
 
+<a id="assunto-ass-0246"></a>
 #### 1. Camadas de Entrega Progressiva (`N0`, `N1` e `N2` — D03)
 
 Todo registro elegível entra no pacote em exatamente um dos três níveis de detalhe, definidos pela natureza da tarefa e pelas seções referenciadas (`#secao`):
@@ -1812,11 +2405,15 @@ Todo registro elegível entra no pacote em exatamente um dos três níveis de de
 | **`N1` — Contratual** | Metadados `N0` + **seções-alvo** (`#RN-NN`, `#CA-NN`, `#secao`), regras vinculantes e relações do escopo | Núcleo operacional: entrega o que o agente precisa cumprir |
 | **`N2` — Integral** | Arquivo `.md` completo + artefatos físicos de `EVI` (logs/diffs conferidos por `artefato_sha256`) | Profundidade máxima: usado apenas nas sementes críticas ou sob escalonamento |
 
+<a id="assunto-ass-0247"></a>
+**Assunto [contexto/selecao]: Ordem e delimitação dos trechos selecionados**
+
 * **Ordem determinística de empacotamento (`D02`):** dentro de cada camada, os registros são ordenados por prioridade (`escopo_universal` → sementes da `ACA` → fecho `depende_de` → vizinhança permitida) e desempatados por `sistema:id` crescente.
 * **Regra de corte (`#secao`):** quando uma aresta em `depende_de`, `especifica` ou `determina` trouxer âncora `#secao` (ex.: `CMS:ARQ-000#secao-03`), o seletor extrai **apenas** aquela seção em `N1`, em vez de promover o documento inteiro a `N2`.
 
 ---
 
+<a id="assunto-ass-0248"></a>
 #### 2. Invariantes Transversais do Seletor (Válidos para Todas as Tarefas)
 
 Antes de aplicar o perfil específico da tarefa, o seletor aplica seis travas determinísticas no SQLite:
@@ -1826,14 +2423,24 @@ Antes de aplicar o perfil específico da tarefa, o seletor aplica seis travas de
 3. **Injeção obrigatória por aplicabilidade (`D02`):**
    * Toda nota com `escopo_universal: true` e status vigente entra automaticamente (em `N1`, ou `N0` quando exceder orçamento e não tocar nos `caminhos` da tarefa).
    * Toda nota cujos globs em `caminhos` (`*` / `**`) casem com os arquivos-alvo da `ACA` entra como semente secundária (em `N1`).
+
+<a id="assunto-ass-0249"></a>
+**Assunto [grafo/dependencias]: Expansão limitada de dependências**
+
 4. **Fecho acíclico de `depende_de` (`R12`):** o seletor expande `depende_de` usando o conjunto `visitados` até o teto de saltos do perfil. A direção inversa (`condiciona`) **nunca** é expandida livremente, evitando puxar dependentes não relacionados.
+
+<a id="assunto-ass-0250"></a>
+**Assunto [grafo/recuperacao]: Exclusão de links de leitura e prevenção de repetição**
+
 5. **Isolamento de links de leitura:** wikilinks (`[[...]]`) e links Markdown no corpo da nota são ignorados pelo seletor; apenas as chaves planas do frontmatter governam a travessia.
 6. **Bloqueio de ciclos semânticos (`EX-05`):** toda travessia mantém tabela em memória `visitados(node_key, nivel)` — um nó já visitado em nível maior ou igual não é reexpandido.
 
 ---
 
+<a id="assunto-ass-0251"></a>
 #### 3. Perfis Normativos por Natureza da Tarefa
 
+<a id="assunto-ass-0252"></a>
 ##### 3.1 Implementação (nova funcionalidade ou evolução)
 * **Objetivo:** entregar alteração técnica (`IMP`) aderente a requisitos, critérios de aceite e restrições arquiteturais sem distrair o agente com histórico deliberativo.
 * **Tipos iniciais (sementes):** `ACA` (ficha da tarefa), `REQ` alvo, `ARQ`/`DEC` vinculadas aos `caminhos` da tarefa e normas `escopo_universal: true`.
@@ -1853,6 +2460,7 @@ Antes de aplicar o perfil específico da tarefa, o seletor aplica seis travas de
 
 ---
 
+<a id="assunto-ass-0253"></a>
 ##### 3.2 Correção (depuração e correção de defeito)
 * **Objetivo:** diagnosticar causa raiz e corrigir desvio comprovado (`PRB`) mantendo aderência ao contrato original (`REQ`/`CAC`) sem regressão.
 * **Tipos iniciais (sementes):** `ACA` de correção, `PRB` alvo, `EVI` que expôs o problema e `IMP` afetada nos `caminhos`.
@@ -1872,6 +2480,7 @@ Antes de aplicar o perfil específico da tarefa, o seletor aplica seis travas de
 
 ---
 
+<a id="assunto-ass-0254"></a>
 ##### 3.3 Revisão e Verificação Independente (`VER` — D06)
 * **Objetivo:** conferir conformidade técnica da entrega candidata (`IMP` + `ACA`) contra `REQ`, `CAC` e `ARQ` com **isolamento de viés do executor**.
 * **Tipos iniciais (sementes):** `IMP` candidata (diff/arquivos alterados), `REQ` e `CAC` declarados em `implementa`, e normas `escopo_universal: true`.
@@ -1892,6 +2501,7 @@ Antes de aplicar o perfil específico da tarefa, o seletor aplica seis travas de
 
 ---
 
+<a id="assunto-ass-0255"></a>
 ##### 3.4 Arquitetura (concepção, revisão estrutural e deliberação `ARQ`/`DEC`)
 * **Objetivo:** avaliar impactos sistêmicos, trade-offs, conflitos entre decisões e evolução de contratos com visão de contexto e precedentes.
 * **Tipos iniciais (sementes):** `ACA` de arquitetura, `NEC` ou `PRB` motivadores, `ARQ` e `DEC` vigentes no domínio afetado.
@@ -1913,6 +2523,7 @@ Antes de aplicar o perfil específico da tarefa, o seletor aplica seis travas de
 
 ---
 
+<a id="assunto-ass-0256"></a>
 ##### 3.5 Auditoria (conformidade, governança e investigação de rastreabilidade)
 * **Objetivo:** auditar aderência a **AUD-01..AUD-14**, verificar cadeias completas de ponta a ponta (`NEC → REQ → IMP → VER → EVI → VAL`) e apurar incidentes ou lacunas.
 * **Tipos iniciais (sementes):** alvo da auditoria (lote de entrega, `NEC`/`DEC` auditada ou lista de achados de `audit_findings` da Etapa 7).
@@ -1930,6 +2541,7 @@ Antes de aplicar o perfil específico da tarefa, o seletor aplica seis travas de
 
 ---
 
+<a id="assunto-ass-0257"></a>
 #### 4. Resumo Comparativo de Limites de Travessia
 
 | Natureza da tarefa | Cadeia (`R01–10`) | `depende_de` (`R12`) |
@@ -1942,6 +2554,7 @@ Antes de aplicar o perfil específico da tarefa, o seletor aplica seis travas de
 
 ---
 
+<a id="assunto-ass-0258"></a>
 #### 5. Protocolo de Divulgação Progressiva (`N0 → N1 → N2` — D03)
 
 Quando o agente constata que um item listado em `N0` (ou resumido em `N1`) é indispensável para continuar sem suposições, ele **não** acessa o cofre: emite uma **Requisição de Expansão** tipada para a Área de Controle.
@@ -1953,6 +2566,7 @@ Quando o agente constata que um item listado em `N0` (ou resumido em `N1`) é in
 
 ---
 
+<a id="assunto-ass-0259"></a>
 #### 6. Manifesto Determinístico do Pacote (Saída de `E1`)
 
 Todo pacote entregue ao agente na Área de Execução Isolada é acompanhado por um `manifesto_contexto.json` imutável gerado pela Área de Controle:
@@ -1997,26 +2611,43 @@ Todo pacote entregue ao agente na Área de Execução Isolada é acompanhado por
 }
 ```
 
+<a id="assunto-ass-0260"></a>
+**Assunto [contexto/manifesto]: Uso do manifesto para conferir a entrega**
+
 Esse manifesto permite auditar exatamente **o que o agente recebeu** (para comparar qualidade e consumo de tokens nos ensaios do `ARQ-CMS-000`), impede o carregamento silencioso de arquivos externos (**D05**) e garante que o mesmo estado do SQLite gere sempre o mesmo pacote (**D02**).
 
 ---
 
+<a id="msg-u-0014"></a>
+## MSG-U-0014 — Utilizador — source #27 — responde a MSG-IA-0013 — 2026-12-29T18:22
+
 ## #27 · Utilizador · 12/29/2026, 18:22
+
+<a id="assunto-ass-0261"></a>
+**Assunto [evidencias/vinculacao]: Contrato de evidências e emenda de comprovação**
 
 Especifique o contrato formal de produção, armazenamento, conferência de artefato_sha256 e vinculação obrigatória das evidências (EVI) às verificações (VER) e validações (VAL), fechando formalmente a emenda T45/T46 em conformidade com D06 e A31.13.
 
 ---
 
+<a id="msg-ia-0014"></a>
+## MSG-IA-0014 — IA (Gemini) — source #28 — responde a MSG-U-0014 — 2026-12-29T18:22
+
 ## #28 · Gemini · 12/29/2026, 18:22 · gemini-4-neon
+
+<a id="assunto-ass-0262"></a>
+**Assunto [governanca/veracidade-conclusao]: Prevenção de encerramento sem comprovação**
 
 O **Contrato de Evidências (`EVI`, `VER` e `VAL`)** encerra o quinto e último componente prioritário da especificação, eliminando a vulnerabilidade estrutural que permitia registrar verificações ou validações sem prova material (**D06** e **A31.13**). Ele estabelece regras determinísticas de produção, armazenamento imutável, conferência criptográfica (`artefato_sha256`) e promove a emenda **T45/T46** à relação oficial **`R15` (`comprovado_por` / `comprova`)**, elevando a matriz normativa para **46 combinações diretas** (**92 declarações recíprocas**) e **15 pares de relacionamentos**.
 
 ---
 
+<a id="assunto-ass-0263"></a>
 #### 1. Contrato de Produção de Evidências (`EVI`)
 
 Uma evidência só é admissível no cofre quando registra **comportamento observável e reproduzível**, gerado fora do controle unilateral do agente executor (**D06** e **A31.13**).
 
+<a id="assunto-ass-0264"></a>
 ##### 1.1 O que constitui uma `EVI` válida vs. pseudo-evidência rejeitada
 
 | Categoria | Evidência válida (`APROVADA` no `AUD-12`) | Pseudo-evidência (rejeitada como `S0`) |
@@ -2026,14 +2657,20 @@ Uma evidência só é admissível no cofre quando registra **comportamento obser
 | **Validação de mérito (`VAL`)** | Registro estruturado de aceite humano (ata de homologação, resultado de ensaio comparativo ou checklist assinado por `hum:...`) | Autoaprovação por agente (`agt:...`) ou aprovação verbal sem arquivo anexado |
 | **Defeito observado (`PRB`)** | Stacktrace completo, entrada mínima reproduzível ou saída de falha capturada em execução registrada | Descrição genérica de suspeita sem dado observável |
 
+<a id="assunto-ass-0265"></a>
 ##### 1.2 Regra de Independência e Nexo Causal com `ACA` (`T42` + `D06`)
 
 Para manter intacta a cardinalidade `1..1` de **`T42` (`ACA → produz → EVI`)** sem quebrar a independência do verificador (**D06**), toda `EVI` obedece a três invariantes:
 
 1. **Origem obrigatória em `ACA`:** nenhuma `EVI` nasce solta; ela sempre declara `produzido_por` apontando para a `ACA` exata cuja execução gerou o artefato.
 2. **Separação de papéis na `VER` (`AUD-13`):** uma `EVI` vinculada a uma `VER` (`T45`) **não pode** ter sido produzida pela mesma `ACA` nem pelo mesmo `ator_id` (`agt:...`) que produziu a `IMP` avaliada. A verificação roda sob uma `ACA` própria de verificação na Área de Controle/Verificação (`ator_id: ver:...`), garantindo que o agente executor não fabrica a própria prova (**A31.13**).
+
+<a id="assunto-ass-0266"></a>
+**Assunto [governanca/homologacao]: Autoridade da validação de mérito**
+
 3. **Autoridade humana na `VAL` (`AUD-13`):** toda `VAL` concluída exige `ator_id` com prefixo `hum:...` e pelo menos uma `EVI` via `T46` — podendo reutilizar a `EVI` técnica da `VER` **somente** quando acompanhada de uma `EVI` de registro de decisão humana (ou quando o próprio artefato da `EVI` de homologação consolidar ambos os registros).
 
+<a id="assunto-ass-0267"></a>
 ##### 1.3 Conteúdo Mínimo Obrigatório do Corpo da Nota `EVI`
 
 Além do frontmatter PT-BR plano, o corpo Markdown da nota `EVI-NNN.md` deve declarar de forma concisa:
@@ -2043,6 +2680,7 @@ Além do frontmatter PT-BR plano, o corpo Markdown da nota `EVI-NNN.md` deve dec
 
 ---
 
+<a id="assunto-ass-0268"></a>
 #### 2. Contrato de Armazenamento e Imutabilidade
 
 Para preservar a leveza do Obsidian (**ADR-DEV-011**) e impedir adulteração de provas por agentes (**D05**, **D06** e **D08**), o contrato separa a **nota de rastreabilidade** do **artefato físico bruto**:
@@ -2052,19 +2690,26 @@ Para preservar a leveza do Obsidian (**ADR-DEV-011**) e impedir adulteração de
 | **Nota `EVI` (metadados + resumo)** | `/home/davis/davis/projetos/{sistema}/evidencias/EVI-NNN.md` | Cofre Obsidian; fonte única de metadados e vínculos no índice SQLite |
 | **Artefato físico bruto (prova)** | `/home/davis/controle/{sistema}/evidencias/{ANO}/{ACA-ID}/{EVI-ID}.{ext}` | Área de Controle; gravação única pelo verificador/orquestrador e **somente leitura (`chmod 444`)** |
 
+<a id="assunto-ass-0269"></a>
 ##### Regras de Armazenamento e Segurança de Caminho
 1. **Isolamento total de agentes (`D05`):** agentes executores (`agt:...`) não possuem permissão de leitura nem de escrita sobre `/home/davis/controle/{sistema}/evidencias/`. O artefato só entra na área isolada em modo somente leitura quando explicitamente entregue em nível `N2` pelo Seletor (ex.: perfil *Correção* ou *Auditoria*).
 2. **Normalização de `artefato_caminho`:** o valor no YAML é sempre um **caminho relativo** à raiz de evidências do sistema (ex.: `2026/ACA-007-VER/EVI-022.log`), usando `/` como separador.
 3. **Proibições de segurança (`S0` no `AUD-01`/`AUD-12`):** rejeita caminhos absolutos (iniciados por `/`), travessia de diretório (`..`), caracteres de controle e **qualquer link simbólico (symlink)** em qualquer segmento do caminho.
+
+<a id="assunto-ass-0270"></a>
+**Assunto [evidencias/armazenamento]: Preservação após vigência**
+
 4. **Imutabilidade pós-vigência:** após uma `EVI` atingir status `VIGENTE`, o artefato físico **nunca é sobrescrito**. Nova rodada de testes ou revalidação gera obrigatoriamente uma nova `EVI` (`EVI-023`) vinculada à nova `ACA` de execução.
 5. **Retenção:** o cofre e o índice SQLite nunca apagam notas `EVI` vinculadas a `VER`/`VAL` concluídas; em caso de expurgo futuro de arquivos brutos muito antigos, uma `DEC` formal deve documentar a política de retenção antes de arquivar o diretório de controle.
 
 ---
 
+<a id="assunto-ass-0271"></a>
 #### 3. Contrato de Conferência de `artefato_sha256`
 
 O campo `artefato_sha256` garante o vínculo criptográfico entre a nota `EVI` no cofre e o arquivo físico na Área de Controle, impedindo alteração silenciosa ou troca de logs após a verificação.
 
+<a id="assunto-ass-0272"></a>
 ##### 3.1 Regras de Geração e Validação (`AUD-12`)
 
 1. **Formato estrito:** exatamente 64 caracteres hexadecimais minúsculos (`^[a-f0-9]{64}$`), calculado diretamente sobre os bytes brutos do artefato após `flush`/`fsync` e antes de alterar a permissão para somente leitura (`0444`).
@@ -2073,6 +2718,7 @@ O campo `artefato_sha256` garante o vínculo criptográfico entre a nota `EVI` n
    * `nodes.sha256` (no SQLite): hash do arquivo `.md` no cofre, calculado externamente pelo Indexador (nunca escrito dentro do YAML).
    * `nodes.artifact_sha256` (no SQLite, vindo de `artefato_sha256` no YAML da `EVI`): hash do arquivo físico de prova na Área de Controle.
 
+<a id="assunto-ass-0273"></a>
 ##### 3.2 Momentos Obrigatórios de Conferência
 
 O verificador da Etapa 7 recalcula o SHA-256 do arquivo físico em disco e compara byte a byte com `artefato_sha256` em quatro pontos:
@@ -2082,6 +2728,7 @@ O verificador da Etapa 7 recalcula o SHA-256 do arquivo físico em disco e compa
 * **Fechamento da `VAL`:** antes de consolidar a transição `EM_REVISAO` → `ACEITA` no cofre.
 * **Perfil *Auditoria*:** sob demanda ou em varredura periódica (`FULL`) sobre o histórico de provas.
 
+<a id="assunto-ass-0274"></a>
 ##### 3.3 Tratamento de Divergência ou Ausência
 
 Qualquer uma das falhas abaixo dispara severidade **`S0 — Bloqueante`** no `AUD-12`:
@@ -2094,10 +2741,12 @@ Qualquer uma das falhas abaixo dispara severidade **`S0 — Bloqueante`** no `AU
 
 ---
 
+<a id="assunto-ass-0275"></a>
 #### 4. Fechamento Formal da Emenda `T45`/`T46` (`R15`)
 
 A regra transitória **`EX-07`** (que usava `R12` `depende_de` / `condiciona` provisoriamente) é formalmente encerrada e substituída pela relação normativa **`R15`**, fechando a lacuna estrutural entre garantia (`VER`/`VAL`) e lastro probatório (`EVI`).
 
+<a id="assunto-ass-0276"></a>
 ##### 4.1 Atualização da Matriz Normativa (46 Triplas Diretas / 15 Pares)
 
 | ID | Rel. | Origem → Destino | Inverso (`Destino → Origem`) | Card. (`O→D` / `D←O`) |
@@ -2105,15 +2754,30 @@ A regra transitória **`EX-07`** (que usava `R12` `depende_de` / `condiciona` pr
 | **T45** | **R15** | `VER → comprovado_por → EVI` | `EVI → comprova → VER` | `1..N` *(concl.)* / `0..N` |
 | **T46** | **R15** | `VAL → comprovado_por → EVI` | `EVI → comprova → VAL` | `1..N` *(concl.)* / `0..N` |
 
+<a id="assunto-ass-0277"></a>
+**Assunto [evidencias/vinculacao]: Incorporação de R15 ao dicionário**
+
 **Efeitos consolidados nos componentes anteriores:**
 * **Dicionário semântico:** inclui **`R15` (`comprovado_por` / `comprova`)** — relação de lastro probatório que vincula uma verificação técnica ou validação de mérito ao artefato verificável que comprova sua execução e resultado.
+
+<a id="assunto-ass-0278"></a>
+**Assunto [grafo/cardinalidade]: Quantidade de provas e ações produtoras**
+
 * **Cardinalidades de `VER`, `VAL` e `EVI`:**
   * `VER` em `CONCLUIDO`: exige **`1..N` em `comprovado_por` (`EVI`)** (além de `1..N` `verifica` e, se `veredito: REPROVADO`, `1..N` `expoe PRB`).
   * `VAL` em `CONCLUIDO`: exige **`1..N` em `comprovado_por` (`EVI`)** (além de `1..N` `valida`).
   * `EVI` em `VIGENTE`: mantém `1..1` `produzido_por` (`ACA`) e passa a admitir `1..N` na união `{expoe PRB, fundamenta (DEC|CON|INT), comprova (VER|VAL)}`.
+
+<a id="assunto-ass-0279"></a>
+**Assunto [evidencias/vinculacao]: Nova condição de encerramento com evidência**
+
 * **Regra `EX-07` atualizada (definitiva):** proibido encerrar `VER` ou `VAL` sem vínculo `R15` (`comprovado_por`) para pelo menos uma `EVI` vigente com `artefato_sha256` validado em disco; o uso de `R12` (`depende_de`) de `VER`/`VAL` para `EVI` deixa de suprir `AUD-12`.
 
+<a id="assunto-ass-0280"></a>
 ##### 4.2 Atualização da Tabela `allowed_triples` e da Checagem `AUD-12` no SQLite
+
+<a id="assunto-ass-0281"></a>
+**Assunto [grafo/matriz]: Inclusão das triplas na tabela de permissões**
 
 ```sql
 -- Promoção definitiva de T45 e T46 para R15 na tabela normativa
@@ -2142,12 +2806,20 @@ WHERE n.type IN ('VER', 'VAL')
   );
 ```
 
+<a id="assunto-ass-0283"></a>
+**Assunto [evidencias/integridade]: Conferência complementar no sistema de arquivos**
+
 Sobre cada `evi.node_key` encontrada nessa consulta, o script verificador da Etapa 7 executa a etapa física complementar:
 1. Resolve `evi.artifact_path` sob `/home/davis/controle/{sistema}/evidencias/` rejeitando symlinks e `..`;
 2. Confere se o arquivo existe, tem tamanho maior que 0 bytes e se o SHA-256 calculado em disco coincide com `evi.artifact_sha256`;
+
+<a id="assunto-ass-0284"></a>
+**Assunto [governanca/verificacao-independente]: Conferência dos atores de verificação e validação**
+
 3. Para `VER`, cruza via `AUD-13` que `ver.actor_id` e o `actor_id` da `ACA` produtora da `EVI` são ambos distintos do `actor_id` da `IMP` verificada;
 4. Para `VAL`, confere que `val.actor_id` inicia com `hum:`.
 
+<a id="assunto-ass-0285"></a>
 ##### 4.3 Protocolo de Migração da Regra Transitória (`EX-07` → `R15`)
 
 Caso já existam notas criadas durante a vigência transitória (`depende_de` / `condiciona`):
@@ -2158,10 +2830,12 @@ Caso já existam notas criadas durante a vigência transitória (`depende_de` / 
 
 ---
 
+<a id="assunto-ass-0286"></a>
 #### 5. Exemplos Canônicos de Frontmatter PT-BR Plano (`R15` Ativa)
 
 Todos os exemplos respeitam integralmente a regra de propriedades planas do Obsidian e português BR (apenas `tags`, `aliases` e `cssclasses` em inglês, no plural e em lista).
 
+<a id="assunto-ass-0287"></a>
 ##### 5.1 Nota `EVI` (gerada por `ACA` de verificação independente)
 
 ```yaml
@@ -2192,6 +2866,7 @@ comprova:
 ---
 ```
 
+<a id="assunto-ass-0288"></a>
 ##### 5.2 Nota `VER` Concluída (`T45` + Independência `D06`)
 
 ```yaml
@@ -2223,6 +2898,7 @@ comprovado_por:
 ---
 ```
 
+<a id="assunto-ass-0289"></a>
 ##### 5.3 Nota `VAL` Concluída (`T46` + Decisão Humana Identificada)
 
 ```yaml
@@ -2255,17 +2931,32 @@ comprovado_por:
 ---
 ```
 
+<a id="assunto-ass-0290"></a>
+**Assunto [grafo/rastreabilidade]: Alcance declarado da especificação dos cinco componentes**
+
 Com o encerramento deste quinto componente, o conjunto normativo completo está especificado de ponta a ponta — do dicionário dos 15 tipos e 15 pares recíprocos (`T01`–`T46` + `R11`–`R14`) ao frontmatter PT-BR plano compatível com Obsidian, passando pelos 14 controles da Etapa 7 no SQLite, pela política de recuperação seletiva (`N0`/`N1`/`N2`) e pela cadeia probatória verificada por SHA-256.
 
 ---
 
+<a id="msg-u-0015"></a>
+## MSG-U-0015 — Utilizador — source #29 — responde a MSG-IA-0014 — 2026-12-29T18:24
+
 ## #29 · Utilizador · 12/29/2026, 18:24
+
+<a id="assunto-ass-0291"></a>
+**Assunto [documentacao/validacao-esquema]: Requisitos para o esquema de validação das notas**
 
 Gere o JSON Schema (Draft 2020-12) completo e pronto para uso que valide o frontmatter YAML em português BR plano (com tags, aliases e cssclasses em inglês), cobrindo os 15 tipos, LAC, R01-R15 (incluindo comprovado_por/comprova), bloqueio de aninhamento e validações do AUD-01 e AUD-12.
 
 ---
 
+<a id="msg-ia-0015"></a>
+## MSG-IA-0015 — IA (Gemini) — source #30 — responde a MSG-U-0015 — 2026-12-29T18:24
+
 ## #30 · Gemini · 12/29/2026, 18:24 · gemini-4-neon
+
+<a id="assunto-ass-0292"></a>
+**Assunto [documentacao/validacao-esquema]: Validação de uma nota por tipo de registro**
 
 ```json
 {
@@ -3047,6 +3738,7 @@ Gere o JSON Schema (Draft 2020-12) completo e pronto para uso que valide o front
 
 ---
 
+<a id="assunto-ass-0316"></a>
 #### Como o Schema Aplica as Regras do `AUD-01` e `AUD-12`
 
 * **Bloqueio estrutural de aninhamento (Obsidian):** todas as propriedades avaliadas são estritamente escalares (`string`, `boolean`) ou listas planas de strings (`array` de `string`). Qualquer objeto aninhado (`relations:`, `artifact:`), lista de objetos ou chave fora do dicionário — como `requires`, `tag`, `alias`, `cssclass`, `publish` ou `permalink` — falha imediatamente em `unevaluatedProperties: false`.
@@ -3054,41 +3746,74 @@ Gere o JSON Schema (Draft 2020-12) completo e pronto para uso que valide o front
   * `bloqueante` e `lacuna_em` só são aceitos em `LAC` (que por sua vez não aceita `registra_lacuna`, impedindo `LAC → LAC` já na leitura da nota);
   * `substitui` / `substituido_por` (`R11`) só são aceitos em `DEC`, `ARQ` e `IMP` (com `maxItems: 1` em `substituido_por`);
   * `artefato_caminho` e `artefato_sha256` só existem em `EVI`, vinculados por `dependentRequired`.
+
+<a id="assunto-ass-0317"></a>
+**Assunto [evidencias/integridade]: Regras locais sobre arquivos de evidência**
+
 * **Validações locais do `AUD-12` e `AUD-13`:**
   * `artefato_caminho` rejeita caminho absoluto (`/`), barra invertida (`\`), espaços/caracteres de controle e travessia (`.` ou `..`) sem depender de *lookahead* regex;
   * `artefato_sha256` exige 64 hexadecimais minúsculos e bane explicitamente o hash de arquivo vazio (`0 bytes`);
+
+<a id="assunto-ass-0318"></a>
+**Assunto [evidencias/vinculacao]: Condições locais para o encerramento**
+
   * `VER` concluída exige `comprovado_por` (`minItems: 1`), bloqueia `agt:...` em `ator_id` e exige `expoe` (`minItems: 1`) quando `veredito == "REPROVADO"`;
   * `VAL` concluída exige `comprovado_por` (`minItems: 1`), `valida` (`minItems: 1`) e prefixo humano `hum:...` em `ator_id`.
 
 ---
 
+<a id="assunto-ass-0319"></a>
 #### Pré-processamento Obrigatório no Indexador Python
 
 Como o JSON Schema valida apenas o dicionário resultante de **uma nota isolada**, o Indexador Python deve executar três cuidados ao acoplar este schema com `yaml.SafeLoader` e `jsonschema.Draft202012Validator`:
 
 1. **Rejeitar chaves duplicadas no YAML bruto** usando um `SafeLoader` customizado antes de converter para `dict` (`ARQ-CMS-000`, Parte 10).
 2. **Normalizar datas do PyYAML:** o `SafeLoader` converte `2026-12-29` em `datetime.date` e `2026-12-29T18:10:00` em `datetime.datetime`; normalize apenas `criado_em` e `atualizado_em` com `.isoformat()` antes de chamar `validator.validate(doc)`.
+
+<a id="assunto-ass-0320"></a>
+**Assunto [grafo/indice-sqlite]: Checagens externas ao esquema de uma nota**
+
 3. **Executar no SQLite as checagens entre notas e de disco:** unicidade global `sistema + id` (`AUD-01`), existência de alvos (`AUD-02`), reciprocidade (`AUD-03`), tipo exato do destino como bloqueio de `PRB → origina → ACA` (`AUD-04`), auto-laços e multipredicados (`AUD-05`), conectividade (`AUD-07`), DAG de `depende_de` e `substitui` (`AUD-08`/`AUD-09`), bloqueios `R13`/`R14` (`AUD-10`/`AUD-11`), existência física/symlink/SHA-256 real em disco (`AUD-12`), `ver.ator_id!= imp.ator_id` (`AUD-13`) e sincronismo (`AUD-14`).
 
 ---
 
+<a id="msg-u-0016"></a>
+## MSG-U-0016 — Utilizador — source #31 — responde a MSG-IA-0015 — 2026-12-29T18:27
+
 ## #31 · Utilizador · 12/29/2026, 18:27
+
+<a id="assunto-ass-0321"></a>
+**Assunto [documentacao/modelos]: Primeiro conjunto de modelos para Obsidian**
 
 Crie os arquivos de Modelo (Templates) prontos para o Obsidian no padrão Frontmatter YAML PT-BR plano compatíveis com este JSON Schema para os tipos REQ, DEC, ARQ, CAC, ACA, IMP, EVI, VER, VAL e LAC.
 
 ---
 
+<a id="msg-ia-0016"></a>
+## MSG-IA-0016 — IA (Gemini) — source #32 — responde a MSG-U-0016 — 2026-12-29T18:27
+
 ## #32 · Gemini · 12/29/2026, 18:27 · gemini-4-neon
+
+<a id="assunto-ass-0322"></a>
+**Assunto [documentacao/modelos]: Estado inicial dos dez modelos**
 
 Os 10 modelos abaixo estão prontos para o plugin nativo **Modelos (Templates)** do Obsidian (ex.: salvos em `modelos/arq-cms/`). Todos iniciam em `status: "RASCUNHO"` sem comentários no YAML (evitando perda ao editar pelo painel de Propriedades) e **passam imediatamente no JSON Schema Draft 2020-12** assim que o Obsidian expandir `{{title}}` e `{{date:...}}`.
 
+<a id="assunto-ass-0323"></a>
+**Assunto [documentacao/identidade]: Correspondência entre nome da nota e identidade**
+
 **Convenções de uso no Obsidian:**
 * **Nome do arquivo = `id`:** crie a nota já com o identificador canônico (ex.: `REQ-023.md`, `DEC-015.md`, `LAC-005.md`) para que `id: "{{title}}"` cumpra o padrão `^[A-Z]+-[0-9A-Z-]+$`.
+
+<a id="assunto-ass-0324"></a>
+**Assunto [documentacao/metadados]: Inclusão de campos conforme o uso**
+
 * **Chaves transversais opcionais sob demanda:** `condiciona`, `contradiz`, `contradito_por` e `contradicao_resolvida` (todas **Lista**) foram omitidas nos modelos para manter o painel limpo; adicione-as apenas quando houver vínculo (exceto em `LAC`, que não aceita transversais).
 * **Campos de fechamento (`EVI`, `VER`, `VAL`):** `artefato_caminho`, `artefato_sha256` e `veredito` têm formato/enum estrito e são adicionados na conclusão/promoção (conforme o callout de cada modelo).
 
 ---
 
+<a id="assunto-ass-0325"></a>
 ##### 1. `TPL-REQ.md` — Requisito (`REQ`)
 
 ```markdown
@@ -3133,6 +3858,7 @@ Detalhe a regra de negócio ou restrição técnica (endereçável via `#RN-01`)
 
 ---
 
+<a id="assunto-ass-0326"></a>
 ##### 2. `TPL-DEC.md` — Decisão (`DEC`)
 
 ```markdown
@@ -3185,6 +3911,7 @@ Liste impactos operacionais e eventuais lacunas não bloqueantes aceitas.
 
 ---
 
+<a id="assunto-ass-0327"></a>
 ##### 3. `TPL-ARQ.md` — Arquitetura (`ARQ`)
 
 ```markdown
@@ -3231,6 +3958,7 @@ Descreva contratos endereçáveis por âncora (`#secao-01`) para recuperação e
 
 ---
 
+<a id="assunto-ass-0328"></a>
 ##### 4. `TPL-CAC.md` — Critério de Aceitação (`CAC`)
 
 ```markdown
@@ -3270,6 +3998,7 @@ registra_lacuna: []
 
 ---
 
+<a id="assunto-ass-0329"></a>
 ##### 5. `TPL-ACA.md` — Ação / Ficha de Tarefa (`ACA`)
 
 ```markdown
@@ -3316,6 +4045,7 @@ Descreva a intervenção delimitada e quais artefatos (`IMP`, `EVI`, `CON` ou `A
 
 ---
 
+<a id="assunto-ass-0330"></a>
 ##### 6. `TPL-IMP.md` — Implementação (`IMP`)
 
 ```markdown
@@ -3364,7 +4094,11 @@ Descreva decisões locais de implementação sem alterar contratos vigentes.
 
 ---
 
+<a id="assunto-ass-0331"></a>
 ##### 7. `TPL-EVI.md` — Evidência (`EVI`)
+
+<a id="assunto-ass-0332"></a>
+**Assunto [evidencias/producao]: Reprodução e delimitação da prova**
 
 ```markdown
 ---
@@ -3415,6 +4149,7 @@ Registre código de saída (`exit_code`), contagens de teste ou veredicto factua
 
 ---
 
+<a id="assunto-ass-0334"></a>
 ### 8. `TPL-VER.md` — Verificação Independente (`VER`)
 
 ```markdown
@@ -3460,6 +4195,7 @@ Aponte desvios encontrados ou confirmação objetiva de aderência apoiada nas `
 
 ---
 
+<a id="assunto-ass-0335"></a>
 ##### 9. `TPL-VAL.md` — Validação Humana (`VAL`)
 
 ```markdown
@@ -3503,6 +4239,7 @@ Justifique a decisão (`ACEITA` ou `DEVOLVIDA`) referenciando as evidências té
 
 ---
 
+<a id="assunto-ass-0336"></a>
 ##### 10. `TPL-LAC.md` — Lacuna (`LAC`)
 
 ```markdown
@@ -3542,18 +4279,31 @@ Indique qual registro (`DEC`, `REQ`, `ARQ` ou `EVI`) precisa ser criado ou atual
 
 ---
 
+<a id="msg-u-0017"></a>
+## MSG-U-0017 — Utilizador — source #33 — responde a MSG-IA-0016 — 2026-12-29T18:32
+
 ## #33 · Utilizador · 12/29/2026, 18:32
+
+<a id="assunto-ass-0337"></a>
+**Assunto [documentacao/modelos]: Segundo conjunto de modelos para Obsidian**
 
 Crie os 6 arquivos de Modelo (Templates) restantes para o Obsidian no mesmo padrão Frontmatter YAML PT-BR plano compatível com o JSON Schema para os tipos NEC, PRB, MOT, JUS, CON e INT.
 
 ---
 
+<a id="msg-ia-0017"></a>
+## MSG-IA-0017 — IA (Gemini) — source #34 — responde a MSG-U-0017 — 2026-12-29T18:32
+
 ## #34 · Gemini · 12/29/2026, 18:32 · gemini-4-neon
+
+<a id="assunto-ass-0338"></a>
+**Assunto [documentacao/modelos]: Complemento dos dez modelos iniciais**
 
 Estes 6 modelos completam o conjunto integral de **16 templates oficiais** (os 15 tipos normativos + `LAC`), mantendo exatamente as mesmas convenções do lote anterior: `status: "RASCUNHO"`, YAML plano em PT-BR (apenas `tags`, `aliases` e `cssclasses` em inglês), sem comentários no frontmatter e 100% aderentes ao JSON Schema Draft 2020-12.
 
 ---
 
+<a id="assunto-ass-0339"></a>
 ##### 11. `TPL-NEC.md` — Necessidade (`NEC`)
 
 ```markdown
@@ -3597,6 +4347,7 @@ Confirme que esta nota representa uma capacidade desejada e não um defeito obse
 
 ---
 
+<a id="assunto-ass-0340"></a>
 ##### 12. `TPL-PRB.md` — Problema (`PRB`)
 
 ```markdown
@@ -3640,6 +4391,7 @@ Descreva o impacto operacional e referencie a evidência (`EVI`), ação (`ACA`)
 
 ---
 
+<a id="assunto-ass-0341"></a>
 ##### 13. `TPL-MOT.md` — Motivação (`MOT`)
 
 ```markdown
@@ -3679,6 +4431,7 @@ Limite esta nota ao impulso que abriu a pauta; a defesa técnica entre alternati
 
 ---
 
+<a id="assunto-ass-0342"></a>
 ##### 14. `TPL-JUS.md` — Justificativa (`JUS`)
 
 ```markdown
@@ -3718,6 +4471,7 @@ Explicite princípios, restrições e premissas que sustentam o argumento (fatos
 
 ---
 
+<a id="assunto-ass-0343"></a>
 ##### 15. `TPL-CON.md` — Conclusão (`CON`)
 
 ```markdown
@@ -3759,6 +4513,7 @@ Indique o escopo exato em que a conclusão é válida e eventuais lacunas (`LAC`
 
 ---
 
+<a id="assunto-ass-0344"></a>
 ##### 16. `TPL-INT.md` — Interpretação (`INT`)
 
 ```markdown
@@ -3799,22 +4554,38 @@ Registre a interpretação adotada provisoriamente e o que precisa ser confirmad
 
 ---
 
+<a id="assunto-ass-0345"></a>
+**Assunto [obsidian/tipos-propriedades]: Alegação de compatibilidade integral dos modelos**
+
 Com os 16 modelos (`TPL-REQ` a `TPL-INT` + `TPL-LAC`), toda a ontologia do cofre está coberta no Obsidian com **zero risco de colisão de tipos** no painel de Propriedades e validação direta no `AUD-01`.
 
 ---
 
+<a id="msg-u-0018"></a>
+## MSG-U-0018 — Utilizador — source #35 — responde a MSG-IA-0017 — 2026-12-29T18:33
+
 ## #35 · Utilizador · 12/29/2026, 18:33
+
+<a id="assunto-ass-0346"></a>
+**Assunto [obsidian/integracao]: Configuração do cofre para os dezesseis tipos**
 
 Elabore um guia prático de configuração do Obsidian no cofre /home/davis/davis/projetos/{sistema} cobrindo estrutura de pastas para os 16 tipos, configuração do plugin Modelos, auditoria prévia na Visão de Propriedades para evitar colisão de tipos e convenção de nomenclatura de arquivos.
 
 ---
 
+<a id="msg-ia-0018"></a>
+## MSG-IA-0018 — IA (Gemini) — source #36 — responde a MSG-U-0018 — 2026-12-29T18:33
+
 ## #36 · Gemini · 12/29/2026, 18:33 · gemini-4-neon
+
+<a id="assunto-ass-0347"></a>
+**Assunto [obsidian/integracao]: Integração entre autoria e controle do projeto**
 
 A configuração do projeto no cofre `/home/davis/davis/projetos/{sistema}` precisa equilibrar dois requisitos simultâneos: **autoria fluida no Obsidian** (`ADR-DEV-011`) e **leitura determinística pelo Indexador SQLite** (`D02`, `D08`), sem contaminar nem sofrer colisão com notas pessoais e outros projetos do mesmo cofre `/home/davis/davis`.
 
 ---
 
+<a id="assunto-ass-0348"></a>
 #### 1. Estrutura de Pastas para os 16 Tipos
 
 Organize a pasta do projeto com **subpastas dedicadas por bloco do dicionário semântico**, mantendo profundidade uniforme, leitura imediata no explorador do Obsidian e isolamento físico para registros substituídos (`R11`).
@@ -3857,15 +4628,32 @@ Organize a pasta do projeto com **subpastas dedicadas por bloco do dicionário s
             └── implementacoes/
 ```
 
+<a id="assunto-ass-0349"></a>
 ##### Regras Operacionais da Estrutura
 
+<a id="assunto-ass-0350"></a>
+**Assunto [evidencias/armazenamento]: Exclusão de arquivos brutos do cofre**
+
 * **Separação entre cofre e Área de Controle:** artefatos físicos de `EVI` (`.log`, `.diff`, relatórios de CI em `chmod 444`) **nunca** entram em `/home/davis/davis/projetos/{sistema}/02-fundamentacao/evidencias/`; ficam exclusivamente em `/home/davis/controle/{sistema}/evidencias/{ANO}/{ACA-ID}/`.
+
+<a id="assunto-ass-0351"></a>
+**Assunto [grafo/sucessao]: Arquivamento das versões substituídas**
+
 * **Pasta `_arquivo/` e vigência (`R11`):** quando uma `DEC`, `ARQ` ou `IMP` passa para `status: "SUBSTITUIDO"`, mova o arquivo `.md` para a subpasta correspondente em `_arquivo/`. O Indexador SQLite continua lendo `_arquivo/` para validar `AUD-02` (integridade referencial) e `AUD-09` (cadeia `substitui`), enquanto o Seletor a exclui automaticamente fora dos perfis *Arquitetura* e *Auditoria*.
+
+<a id="assunto-ass-0352"></a>
+**Assunto [obsidian/plugin-modelos]: Isolamento dos modelos da área indexada**
+
 * **Modelos fora de `projetos/{sistema}/`:** manter os 16 `TPL-*.md` em `/home/davis/davis/_modelos/arq-cms/` impede que o Indexador tente validar os placeholders `{{title}}` e `{{date:...}}` como notas reais do projeto.
+
+<a id="assunto-ass-0353"></a>
+**Assunto [isolamento/restricao-acesso-arquivos]: Restrição de links simbólicos na árvore do projeto**
+
 * **Proibição de links simbólicos:** nenhum diretório ou arquivo dentro de `/home/davis/davis/projetos/{sistema}/` pode ser symlink (`D05` e trava de segurança do Indexador).
 
 ---
 
+<a id="assunto-ass-0354"></a>
 #### 2. Auditoria Prévia na Visão de Propriedades (Colisão de Tipos)
 
 No Obsidian, **o tipo de uma propriedade é global para todo o cofre `/home/davis/davis`** e fica persistido em `.obsidian/types.json`. Se qualquer nota pessoal antiga já tiver gravado `versao` como *Número* ou `status` como *Lista*, todas as notas do projeto sofrerão conflito de tipo na interface.
@@ -3880,6 +4668,7 @@ Execute esta auditoria **antes** de criar a primeira nota do projeto:
 cat /home/davis/davis/.obsidian/types.json
 ```
 
+<a id="assunto-ass-0355"></a>
 ##### Mapa Esperado no `.obsidian/types.json` (51 Chaves Canônicas)
 
 | Tipo no Obsidian (`types.json`) | Chaves do padrão PT-BR plano |
@@ -3892,6 +4681,7 @@ cat /home/davis/davis/.obsidian/types.json
 | **Aliases** (`"aliases"`) | `aliases` |
 | **Lista** (`"multitext"`) | `cssclasses`, `caminhos`, `contradicao_resolvida` e **todas as 30 chaves diretas/inversas de `R01`–`R15`** (`origina`, `originado_por`, `expoe`, `exposto_por`, `motiva`, `motivado_por`, `fundamenta`, `fundamentado_por`, `especifica`, `especificado_por`, `determina`, `determinado_por`, `implementa`, `implementado_por`, `verifica`, `verificado_por`, `valida`, `validado_por`, `produz`, `produzido_por`, `substitui`, `substituido_por`, `depende_de`, `condiciona`, `contradiz`, `contradito_por`, `registra_lacuna`, `lacuna_em`, `comprovado_por`, `comprova`) |
 
+<a id="assunto-ass-0356"></a>
 ##### Pontos de Maior Risco e Como Resolver Colisões
 
 * **Chaves com maior chance de já existirem em notas pessoais:** `tipo`, `status`, `titulo`, `versao`, `responsavel`, `id` e `sistema`.
@@ -3903,10 +4693,12 @@ cat /home/davis/davis/.obsidian/types.json
 
 ---
 
+<a id="assunto-ass-0357"></a>
 #### 3. Configuração do Plugin Nativo "Modelos" (Templates)
 
 O plugin nativo **Modelos** do Obsidian aceita **apenas uma pasta raiz de modelos por cofre**. Por isso, o uso de subpasta (`_modelos/arq-cms/`) convive sem conflito com eventuais modelos pessoais já presentes em `/home/davis/davis`.
 
+<a id="assunto-ass-0358"></a>
 ##### 3.1 Parâmetros do Plugin
 
 Acesse `Configurações` → `Plugins nativos` → ative **Modelos** → clique no ícone de engrenagem e configure:
@@ -3920,6 +4712,7 @@ Acesse `Configurações` → `Plugins nativos` → ative **Modelos** → clique 
 * **Atalho recomendado:** em `Configurações` → `Teclas de atalho`, pesquise por **`Modelos: Inserir modelo`** e atribua um atalho rápido (ex.: `Alt+T`).
 * **Múltiplos sistemas no mesmo cofre:** se futuramente gerenciar mais de um sistema em `projetos/{sistema}`, mantenha `sistema: "CMS"` nos modelos padrão ou crie subpastas por sistema dentro de `_modelos/arq-cms/` (ex.: `_modelos/arq-cms/CMS/`, `_modelos/arq-cms/OUTRO/`).
 
+<a id="assunto-ass-0359"></a>
 ##### 3.2 Ajustes Complementares do Obsidian para Proteger o YAML
 
 Em `Configurações` → `Editor` e `Arquivos e links`:
@@ -3927,14 +4720,20 @@ Em `Configurações` → `Editor` e `Arquivos e links`:
 * **`Propriedades no documento`:** deixe em **Visível** para edição guiada sem risco de digitar YAML inválido; use o comando *Alternar modo de origem* apenas para inspeção pontual.
 * **`Local padrão para novas notas`:** configure como **Mesma pasta do arquivo atual** — ao trabalhar em `03-especificacao/requisitos/`, novas notas já nascem na pasta correta.
 * **`Formato de link` / `Usar [[Wikilinks]]`:** livre para navegação humana no corpo da nota, lembrando que o Seletor ignora wikilinks do corpo e lê exclusivamente as chaves planas do frontmatter (`"CMS:REQ-022"`).
+
+<a id="assunto-ass-0360"></a>
+**Assunto [documentacao/metadados]: Atualização de datas após a criação**
+
 * **Atualização de `atualizado_em`:** o plugin nativo **Modelos** só preenche `{{date:...}}` no momento da inserção. Ao editar uma nota existente antes de rodar `E1`/`E2`, atualize `atualizado_em` no painel de Propriedades (ou deixe um script auxiliar de pré-auditoria na Área de Controle sinalizar notas modificadas cuja data ficou para trás).
 
 ---
 
+<a id="assunto-ass-0361"></a>
 #### 4. Convenção de Nomenclatura de Arquivos e Identificadores
 
 A convenção foi desenhada para que o nome do arquivo no disco **seja idêntico ao campo `id`**, permitindo que `id: "{{title}}"` nos 16 templates produza uma nota válida no primeiro segundo.
 
+<a id="assunto-ass-0362"></a>
 ##### 4.1 Padrão de Nomes por Tipo
 
 Todos os nomes seguem a expressão regular do JSON Schema (`^[A-Z]+-[0-9A-Z-]+$` + extensão `.md`):
@@ -3947,18 +4746,32 @@ Todos os nomes seguem a expressão regular do JSON Schema (`^[A-Z]+-[0-9A-Z-]+$`
 | **Ação (`ACA`)** | `ACA-{NNN}.md` *(execução)* / `ACA-{NNN}-VER.md` *(verificação `D06`)* | `ACA-007.md`, `ACA-007-VER.md` |
 | **Evidência (`EVI`)** | `EVI-{NNN}.md` *(espelha `{EVI-NNN}.{ext}` em `/controle`)* | `EVI-022.md` ↔ `2026/ACA-007-VER/EVI-022.log` |
 
+<a id="assunto-ass-0363"></a>
 ##### 4.2 Regras Estritas de Nomenclatura e Sucessão
 
 1. **Zero espaços, minúsculas ou acentos no nome do arquivo:** nunca crie `REQ-022 Busca Exata.md` ou `req-022.md`. Coloque o nome descritivo em `titulo:` e repita termos fáceis de lembrar em `aliases:` — assim o **Seletor Rápido (`Ctrl+O`)** do Obsidian encontra `REQ-022.md` quando você digitar *"Busca por identificador exato"*, mantendo `id` 100% canônico.
 2. **Padronização com 3 dígitos (`001` a `999`):** garante ordenação lexicográfica estável no explorador do Obsidian e nas consultas SQLite (`ORDER BY node_key`).
+
+<a id="assunto-ass-0364"></a>
+**Assunto [grafo/sucessao]: Identificadores independentes para sucessores**
+
 3. **Unicidade de `id` na sucessão (`R11` — `substitui`):** como `nodes` exige `UNIQUE(system, id)` incluindo `_arquivo/`, uma nova versão **nunca reutiliza o nome de arquivo da nota substituída**:
    * Para `DEC` e `IMP`: abra novo número sequencial (`DEC-015.md` com `substitui: ["CMS:DEC-014"]`), altere `DEC-014.md` para `status: "SUBSTITUIDO"` com `substituido_por: ["CMS:DEC-015"]` e mova `DEC-014.md` para `_arquivo/decisoes/`.
    * Para `ARQ` quando quiser manter o número de família: adote sufixo de versão no ID (`ARQ-000-V1.md` arquivada e `ARQ-000-V2.md` vigente).
+
+<a id="assunto-ass-0365"></a>
+**Assunto [documentacao/ancoras]: Referências estáveis a seções contratuais**
+
 4. **Âncoras de seção (`#secao`) para recuperação `N1`:** use identificadores curtos e estáveis nos cabeçalhos internos que serão referenciados em `depende_de`, `especifica` ou `determina` (ex.: `### RN-01`, `### CA-01`, `### REG-01`, `### secao-03`), sem acentos nem pontuação que mude o slug entre parsers.
+
+<a id="assunto-ass-0366"></a>
+**Assunto [documentacao/leitura-yaml]: Codificação dos arquivos do cofre**
+
 5. **Codificação de arquivo (ambiente Linux/WSL):** salve sempre em **UTF-8 sem BOM** com quebras de linha **LF** (padrão nativo do Obsidian no Linux).
 
 ---
 
+<a id="assunto-ass-0367"></a>
 #### 5. Teste de Validação da Configuração (Smoke Test em 4 Passos)
 
 Após criar as pastas, salvar os 16 modelos em `/home/davis/davis/_modelos/arq-cms/` e concluir a auditoria de `types.json`:

@@ -180,6 +180,26 @@ subjects:
   aliases:
   - mermaid
   occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0142
+    timestamp: 2026-12-29T15:06
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0143
+    timestamp: 2026-12-29T15:06
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0150
+    timestamp: 2026-12-29T15:06
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0234
+    timestamp: 2026-12-29T17:43
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0235
+    timestamp: 2026-12-29T17:43
+    epistemic_role: propoe
   - history_id: HIST-20261228-avt
     topic_id: ASS-0271
     timestamp: '2026-12-29T17:44:52'
@@ -398,6 +418,14 @@ subjects:
     topic_id: ASS-0084
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0246
+    timestamp: 2026-12-29T17:45
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0258
+    timestamp: 2026-12-29T17:45
+    epistemic_role: propoe
   - history_id: HIST-20261228-avt
     topic_id: ASS-0321
     timestamp: '2026-12-29T19:25:05'
@@ -426,6 +454,14 @@ subjects:
     topic_id: ASS-0201
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: delimita
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0016
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0025
+    timestamp: 2026-12-29T14:43
+    epistemic_role: contesta
 - subject_key: contexto/experimento
   definition: Desenho de ensaios comparativos para avaliar os efeitos do contexto.
   aliases: []
@@ -458,6 +494,14 @@ subjects:
     topic_id: ASS-0123
     timestamp: '2026-12-28T01:32:40'
     epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0022
+    timestamp: 2026-12-29T14:43
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0028
+    timestamp: 2026-12-29T14:43
+    epistemic_role: fundamenta
 - subject_key: contexto/metricas
   definition: Medidas e condições de classificação da suficiência e da minimalidade.
   aliases: []
@@ -496,6 +540,14 @@ subjects:
   - history_id: HIST-20261228-avt
     topic_id: ASS-0010
     timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0029
+    timestamp: 2026-12-29T14:43
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0030
+    timestamp: 2026-12-29T14:47
     epistemic_role: especifica
   - history_id: HIST-20261228-avt
     topic_id: ASS-0327
@@ -596,6 +648,26 @@ subjects:
   - history_id: HIST-20261228-avt
     topic_id: ASS-0223
     timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0017
+    timestamp: 2026-12-29T10:31
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0033
+    timestamp: 2026-12-29T14:47
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0238
+    timestamp: 2026-12-29T17:43
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0247
+    timestamp: 2026-12-29T17:45
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0248
+    timestamp: 2026-12-29T17:45
     epistemic_role: propoe
 - subject_key: contexto/simulacao
   definition: Ensaios do seletor com dados fictícios.
@@ -703,6 +775,10 @@ subjects:
     topic_id: ASS-0076
     timestamp: '2026-12-28T02:38:08'
     epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0365
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
 - subject_key: documentacao/atomicidade
   definition: Divisão do conteúdo documental por responsabilidade.
   aliases: []
@@ -738,6 +814,22 @@ subjects:
   - history_id: HIST-20261228-avt
     topic_id: ASS-0179
     timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0043
+    timestamp: 2026-12-29T14:55
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0157
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0323
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0361
+    timestamp: 2026-12-29T18:33
     epistemic_role: propoe
 - subject_key: documentacao/links
   definition: Representação e manutenção de referências navegáveis entre documentos.
@@ -800,6 +892,62 @@ subjects:
     topic_id: ASS-0146
     timestamp: '2026-12-28T02:38:08'
     epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0094
+    timestamp: 2026-12-29T14:55
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0182
+    timestamp: 2026-12-29T16:22
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0183
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0184
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0185
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0190
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0197
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0204
+    timestamp: 2026-12-29T16:35
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0207
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0211
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0221
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0293
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0324
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0360
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
 - subject_key: documentacao/migracao
   definition: Transformações automatizadas de arquivos e referências em um acervo.
   aliases: []
@@ -812,6 +960,14 @@ subjects:
     topic_id: ASS-0077
     timestamp: '2026-12-28T02:38:08'
     epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0228
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0285
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
 - subject_key: documentacao/modelos
   definition: Estrutura reutilizável para criação de notas técnicas.
   aliases: []
@@ -820,6 +976,78 @@ subjects:
     topic_id: ASS-0055
     timestamp: '2026-12-28T02:38:08'
     epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0321
+    timestamp: 2026-12-29T18:27
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0322
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0327
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0328
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0329
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0330
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0331
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0334
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0335
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0336
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0337
+    timestamp: 2026-12-29T18:32
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0338
+    timestamp: 2026-12-29T18:32
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0339
+    timestamp: 2026-12-29T18:32
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0340
+    timestamp: 2026-12-29T18:32
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0341
+    timestamp: 2026-12-29T18:32
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0342
+    timestamp: 2026-12-29T18:32
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0343
+    timestamp: 2026-12-29T18:32
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0344
+    timestamp: 2026-12-29T18:32
+    epistemic_role: propoe
 - subject_key: documentacao/modelos/decisao
   definition: Campos de um registro de decisão arquitetural.
   aliases: []
@@ -828,6 +1056,10 @@ subjects:
     topic_id: ASS-0056
     timestamp: '2026-12-28T02:38:08'
     epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0326
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
 - subject_key: documentacao/modelos/interface
   definition: Campos para especificar contratos de interfaces de programação.
   aliases: []
@@ -848,6 +1080,14 @@ subjects:
     topic_id: ASS-0326
     timestamp: '2026-12-28T02:38:08'
     epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0215
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0325
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
 - subject_key: documentacao/sincronizacao
   definition: Atualização coordenada da documentação e do código.
   aliases: []
@@ -968,6 +1208,22 @@ subjects:
     topic_id: ASS-0190
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: delimita
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0240
+    timestamp: 2026-12-29T17:43
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0243
+    timestamp: 2026-12-29T17:43
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0266
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0289
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
   - history_id: HIST-20261228-avt
     topic_id: ASS-0324
     timestamp: '2026-12-29T19:25:05'
@@ -1037,6 +1293,18 @@ subjects:
     topic_id: ASS-0103
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: contesta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0014
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0026
+    timestamp: 2026-12-29T14:43
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0262
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
 - subject_key: governanca/verificacao-independente
   definition: Conferência das alterações e execuções por mecanismo independente do executor.
   aliases: []
@@ -1061,6 +1329,30 @@ subjects:
     topic_id: ASS-0225
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0173
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0239
+    timestamp: 2026-12-29T17:43
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0265
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0284
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0288
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0296
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
   - history_id: HIST-20261228-avt
     topic_id: ASS-0323
     timestamp: '2026-12-29T19:25:05'
@@ -1081,6 +1373,18 @@ subjects:
     topic_id: ASS-0108
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: verifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0011
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0245
+    timestamp: 2026-12-29T17:45
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0257
+    timestamp: 2026-12-29T17:45
+    epistemic_role: propoe
 - subject_key: grafo/auditoria
   definition: Controles de integridade do conjunto de registros e vínculos.
   aliases: []
@@ -1101,6 +1405,42 @@ subjects:
     topic_id: ASS-0210
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0003
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0007
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0144
+    timestamp: 2026-12-29T15:06
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0151
+    timestamp: 2026-12-29T15:50
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0152
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0155
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0179
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0181
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0232
+    timestamp: 2026-12-29T16:58
+    epistemic_role: define
 - subject_key: grafo/cardinalidade
   definition: Quantidades mínimas e máximas de relações por registro.
   aliases: []
@@ -1109,6 +1449,42 @@ subjects:
     topic_id: ASS-0104
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0006
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0111
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0112
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0116
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0121
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0126
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0145
+    timestamp: 2026-12-29T15:06
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0165
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0278
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
 - subject_key: grafo/ciclos
   definition: Percursos fechados no grafo e consequências para a navegação e a ordem de execução.
   aliases: []
@@ -1117,6 +1493,22 @@ subjects:
     topic_id: ASS-0106
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0009
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0012
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0138
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0168
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
 - subject_key: grafo/dicionario
   definition: Definições normativas dos tipos de registro e dos relacionamentos.
   aliases: []
@@ -1124,6 +1516,42 @@ subjects:
   - history_id: HIST-20261228-avt
     topic_id: ASS-0105
     timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0004
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0037
+    timestamp: 2026-12-29T14:53
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0039
+    timestamp: 2026-12-29T14:53
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0042
+    timestamp: 2026-12-29T14:55
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0044
+    timestamp: 2026-12-29T14:55
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0048
+    timestamp: 2026-12-29T14:55
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0053
+    timestamp: 2026-12-29T14:55
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0058
+    timestamp: 2026-12-29T14:55
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0092
+    timestamp: 2026-12-29T14:55
     epistemic_role: fundamenta
 - subject_key: grafo/governanca
   definition: Relações transversais de substituição, dependência, contradição e lacuna.
@@ -1133,6 +1561,30 @@ subjects:
     topic_id: ASS-0206
     timestamp: '2026-12-28T15:39:57'
     epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0077
+    timestamp: 2026-12-29T14:55
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0110
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0139
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0148
+    timestamp: 2026-12-29T15:06
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0167
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0299
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
 - subject_key: grafo/predicados
   definition: Significado de uma relação conforme predicado e tipos de origem e destino.
   aliases: []
@@ -1145,6 +1597,22 @@ subjects:
     topic_id: ASS-0102
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0005
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0066
+    timestamp: 2026-12-29T14:55
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0137
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0195
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
 - subject_key: grafo/rastreabilidade
   definition: Modelo de registros e relacionamentos para reconstruir a cadeia de decisões e resultados.
   aliases: []
@@ -1181,6 +1649,22 @@ subjects:
     topic_id: ASS-0222
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0001
+    timestamp: 2026-12-29T10:31
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0002
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0021
+    timestamp: 2026-12-29T14:43
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0290
+    timestamp: 2026-12-29T18:22
+    epistemic_role: delimita
 - subject_key: grafo/reciprocidade
   definition: Correspondência entre declarações diretas e inversas.
   aliases: []
@@ -1201,6 +1685,34 @@ subjects:
     topic_id: ASS-0100
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: verifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0008
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0065
+    timestamp: 2026-12-29T14:55
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0097
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0160
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0161
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0191
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0222
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
 - subject_key: grafo/recuperacao
   definition: Política de travessia e seleção do conteúdo do grafo para a tarefa.
   aliases: []
@@ -1232,6 +1744,30 @@ subjects:
   - history_id: HIST-20261228-avt
     topic_id: ASS-0229
     timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0010
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0015
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0036
+    timestamp: 2026-12-29T14:47
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0244
+    timestamp: 2026-12-29T17:45
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0250
+    timestamp: 2026-12-29T17:45
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0251
+    timestamp: 2026-12-29T17:45
     epistemic_role: propoe
 - subject_key: isolamento/ambiente-execucao
   definition: Distribuição de autoria, preparação e execução em ambientes isolados.
@@ -1279,6 +1815,14 @@ subjects:
     topic_id: ASS-0170
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: contesta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0241
+    timestamp: 2026-12-29T17:43
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0353
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
 - subject_key: obsidian/ambiente-local
   definition: Estado operacional do cofre e dos serviços no Ubuntu sob o Subsistema do Windows para Linux.
   aliases:
@@ -1328,6 +1872,14 @@ subjects:
     topic_id: ASS-0152
     timestamp: '[DEFINIR: timestamp ausente]'
     epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0348
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0349
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
 - subject_key: obsidian/incorporacao
   definition: Exibição de conteúdo de outra nota e distinção de campos de metadados.
   aliases: []
@@ -1387,6 +1939,22 @@ subjects:
   - history_id: HIST-20261228-avt
     topic_id: ASS-0335
     timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0236
+    timestamp: 2026-12-29T17:43
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0346
+    timestamp: 2026-12-29T18:33
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0347
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0359
+    timestamp: 2026-12-29T18:33
     epistemic_role: propoe
 - subject_key: obsidian/linha-de-comando
   definition: Acesso à aplicação e interpretação das saídas pelo terminal.
@@ -1713,3 +2281,1180 @@ subjects:
     topic_id: ASS-0274
     timestamp: '2026-12-29T19:25:05'
     epistemic_role: especifica
+- subject_key: contexto/fontes
+  definition: Contribuição, disponibilidade e redundância das fontes compartilhadas com o agente.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0018
+    timestamp: 2026-12-29T14:43
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0019
+    timestamp: 2026-12-29T14:43
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0020
+    timestamp: 2026-12-29T14:43
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0023
+    timestamp: 2026-12-29T14:43
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0024
+    timestamp: 2026-12-29T14:43
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0027
+    timestamp: 2026-12-29T14:43
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0031
+    timestamp: 2026-12-29T14:47
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0032
+    timestamp: 2026-12-29T14:47
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0034
+    timestamp: 2026-12-29T14:47
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0035
+    timestamp: 2026-12-29T14:47
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0038
+    timestamp: 2026-12-29T14:53
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0040
+    timestamp: 2026-12-29T14:53
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0041
+    timestamp: 2026-12-29T14:55
+    epistemic_role: evidencia
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0206
+    timestamp: 2026-12-29T16:35
+    epistemic_role: fundamenta
+- subject_key: grafo/matriz
+  definition: Relações admissíveis entre tipos de origem e destino e exceções ao conjunto fechado.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0095
+    timestamp: 2026-12-29T14:57
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0096
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0098
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0109
+    timestamp: 2026-12-29T14:57
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0133
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0134
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0135
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0141
+    timestamp: 2026-12-29T15:06
+    epistemic_role: evidencia
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0146
+    timestamp: 2026-12-29T15:06
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0149
+    timestamp: 2026-12-29T15:06
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0162
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0178
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0276
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0281
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+- subject_key: grafo/fronteiras
+  definition: Critérios para distinguir tipos de registro com significados próximos.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0082
+    timestamp: 2026-12-29T14:55
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0083
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0084
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0085
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0086
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0087
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0088
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0091
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+- subject_key: grafo/multiplos-predicados
+  definition: Condições de coexistência e exclusão de predicados no mesmo par de registros.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0089
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0090
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0136
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0163
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0198
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+- subject_key: grafo/sucessao
+  definition: Substituição de versões, vigência e preservação de antecessores.
+  aliases:
+  - substitui
+  - substituido-por
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0078
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0169
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0351
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0364
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+- subject_key: grafo/dependencias
+  definition: Pré-requisitos de interpretação, seleção ou execução e representação do vínculo inverso.
+  aliases:
+  - requires
+  - depende-de
+  - condiciona
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0079
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0186
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0192
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0209
+    timestamp: 2026-12-29T16:35
+    epistemic_role: substitui
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0249
+    timestamp: 2026-12-29T17:45
+    epistemic_role: propoe
+- subject_key: grafo/contradicoes
+  definition: Detecção, bloqueio e resolução de conflitos entre fontes ou registros.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0080
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0170
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0187
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0194
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0227
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+- subject_key: grafo/lacunas
+  definition: Identificação de informação ou prova ausente e efeito da lacuna sobre o registro afetado.
+  aliases:
+  - lac
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0063
+    timestamp: 2026-12-29T14:55
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0064
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0081
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0131
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0132
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0171
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0201
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0219
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0315
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: auditoria/severidade
+  definition: Classificação dos achados e efeitos conforme a fase de elaboração ou execução.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0153
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+- subject_key: auditoria/portoes
+  definition: Controles de pré-execução, admissão da entrega e promoção no cofre.
+  aliases:
+  - e1
+  - e2
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0154
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0174
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0237
+    timestamp: 2026-12-29T17:43
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0242
+    timestamp: 2026-12-29T17:43
+    epistemic_role: propoe
+- subject_key: grafo/integridade-referencial
+  definition: Resolução das referências do grafo contra registros existentes.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0158
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0193
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0298
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/conectividade
+  definition: Alcance de raízes legítimas e identificação de componentes desconectados e registros órfãos.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0164
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0166
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+- subject_key: grafo/indice-sqlite
+  definition: Índice local reconstruível de notas, seções, vínculos e resultados de auditoria.
+  aliases:
+  - indexador-sqlite
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0156
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0175
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0176
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0177
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0180
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0189
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0224
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0226
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0229
+    timestamp: 2026-12-29T16:58
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0230
+    timestamp: 2026-12-29T16:58
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0231
+    timestamp: 2026-12-29T16:58
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0233
+    timestamp: 2026-12-29T16:58
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0280
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0320
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/sincronismo
+  definition: Atualidade do índice em relação ao conteúdo dos arquivos de origem.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0159
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0188
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+- subject_key: contexto/manifesto
+  definition: Registro dos itens entregues ao agente, níveis, razões de inclusão e limites da seleção.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0259
+    timestamp: 2026-12-29T17:45
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0260
+    timestamp: 2026-12-29T17:45
+    epistemic_role: fundamenta
+- subject_key: documentacao/idioma-propriedades
+  definition: Idioma das chaves de metadados e exceções para nomes nativos do Obsidian.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0203
+    timestamp: 2026-12-29T16:35
+    epistemic_role: restringe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0210
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+- subject_key: documentacao/propriedades-planas
+  definition: Representação de propriedades em um nível com escalares e listas simples.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0205
+    timestamp: 2026-12-29T16:35
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0208
+    timestamp: 2026-12-29T16:35
+    epistemic_role: substitui
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0214
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0216
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0286
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0294
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: obsidian/tipos-propriedades
+  definition: Compatibilidade de tipos de propriedades entre notas do mesmo cofre.
+  aliases:
+  - types-json
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0212
+    timestamp: 2026-12-29T16:35
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0220
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0345
+    timestamp: 2026-12-29T18:32
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0354
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0355
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0356
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+- subject_key: documentacao/validacao-esquema
+  definition: Regras para conferir localmente o cabeçalho de cada nota por tipo de registro.
+  aliases:
+  - json-schema
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0291
+    timestamp: 2026-12-29T18:24
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0292
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0316
+    timestamp: 2026-12-29T18:24
+    epistemic_role: fundamenta
+- subject_key: documentacao/leitura-yaml
+  definition: Leitura e normalização de propriedades antes da validação e indexação.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0202
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0213
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0225
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0319
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0366
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+- subject_key: evidencias/producao
+  definition: Origem, reprodutibilidade e conteúdo de provas observáveis de execução ou aceite.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0200
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0263
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0264
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0267
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0287
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0332
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+- subject_key: evidencias/armazenamento
+  definition: Separação entre nota e arquivo de prova, controle de acesso, imutabilidade e retenção.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0268
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0269
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0270
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0350
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+- subject_key: evidencias/integridade
+  definition: Conferência do arquivo de prova contra o resumo registrado e tratamento de divergências.
+  aliases:
+  - artefato-sha256
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0217
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0271
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0272
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0273
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0274
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0283
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0297
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0317
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0333
+    timestamp: 2026-12-29T18:27
+    epistemic_role: propoe
+- subject_key: evidencias/vinculacao
+  definition: Relação entre verificação ou validação e a evidência correspondente.
+  aliases:
+  - comprovado-por
+  - comprova
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0013
+    timestamp: 2026-12-29T10:31
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0093
+    timestamp: 2026-12-29T14:55
+    epistemic_role: fundamenta
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0140
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0147
+    timestamp: 2026-12-29T15:06
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0172
+    timestamp: 2026-12-29T15:50
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0196
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0199
+    timestamp: 2026-12-29T16:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0218
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0223
+    timestamp: 2026-12-29T16:35
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0261
+    timestamp: 2026-12-29T18:22
+    epistemic_role: especifica
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0275
+    timestamp: 2026-12-29T18:22
+    epistemic_role: substitui
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0277
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0279
+    timestamp: 2026-12-29T18:22
+    epistemic_role: substitui
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0282
+    timestamp: 2026-12-29T18:22
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0295
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0318
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: obsidian/plugin-modelos
+  definition: Configuração e uso do plugin nativo para preencher notas a partir de modelos.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0352
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0357
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0358
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+- subject_key: obsidian/teste-modelos
+  definition: Procedimento de conferência do preenchimento e dos tipos das propriedades após inserção de modelo.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0367
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+- subject_key: documentacao/nomenclatura
+  definition: Relação entre nomes de arquivo, identificadores e convenções de numeração.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0362
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0363
+    timestamp: 2026-12-29T18:33
+    epistemic_role: propoe
+- subject_key: grafo/recuperacao/implementacao
+  definition: Composição e limites de travessia do pacote para implementar funcionalidades.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0252
+    timestamp: 2026-12-29T17:45
+    epistemic_role: propoe
+- subject_key: grafo/recuperacao/correcao
+  definition: Seleção de informações para diagnosticar e corrigir defeitos.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0253
+    timestamp: 2026-12-29T17:45
+    epistemic_role: propoe
+- subject_key: grafo/recuperacao/revisao
+  definition: Travessia necessária à revisão técnica de uma entrega candidata.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0254
+    timestamp: 2026-12-29T17:45
+    epistemic_role: propoe
+- subject_key: grafo/recuperacao/arquitetura
+  definition: Alcance das consultas de precedentes e impacto para decisões arquiteturais.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0255
+    timestamp: 2026-12-29T17:45
+    epistemic_role: propoe
+- subject_key: grafo/recuperacao/auditoria
+  definition: Seleção de metadados e conteúdo para investigar conformidade e incidentes.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0256
+    timestamp: 2026-12-29T17:45
+    epistemic_role: propoe
+- subject_key: grafo/registro/necessidade
+  definition: Demanda de valor ou capacidade.
+  aliases:
+  - nec
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0045
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0113
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0300
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/problema
+  definition: Desvio entre estado observado e esperado.
+  aliases:
+  - prb
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0046
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0114
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0301
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/motivacao
+  definition: Fator que impulsiona uma decisão ou ação.
+  aliases:
+  - mot
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0047
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0115
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0302
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/evidencia
+  definition: Prova observável de um fato.
+  aliases:
+  - evi
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0049
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0117
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0303
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/justificativa
+  definition: Argumento que sustenta uma escolha.
+  aliases:
+  - jus
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0050
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0118
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0304
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/conclusao
+  definition: Síntese analítica encerrada.
+  aliases:
+  - con
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0051
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0119
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0305
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/interpretacao
+  definition: Atribuição de significado sujeita a revisão.
+  aliases:
+  - int
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0052
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0120
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0306
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/requisito
+  definition: Obrigação verificável do sistema ou processo.
+  aliases:
+  - req
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0054
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0122
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0307
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/decisao
+  definition: Deliberação de autoridade competente.
+  aliases:
+  - dec
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0055
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0123
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0308
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/arquitetura
+  definition: Estrutura de componentes e contratos.
+  aliases:
+  - arq
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0056
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0124
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0309
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/criterio-aceitacao
+  definition: Condição observável de aprovação.
+  aliases:
+  - cac
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0057
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0125
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0310
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/acao
+  definition: Intervenção delimitada de pessoa ou agente.
+  aliases:
+  - aca
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0059
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0127
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0311
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/implementacao
+  definition: Materialização técnica de uma especificação.
+  aliases:
+  - imp
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0060
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0128
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0312
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/verificacao
+  definition: Inspeção objetiva de conformidade.
+  aliases:
+  - ver
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0061
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0129
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0313
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/registro/validacao
+  definition: Avaliação da adequação ao propósito.
+  aliases:
+  - val
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0062
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0130
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0314
+    timestamp: 2026-12-29T18:24
+    epistemic_role: propoe
+- subject_key: grafo/relacao/origina
+  definition: Origem constitutiva no grafo de rastreabilidade.
+  aliases:
+  - origina
+  - originado-por
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0067
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0099
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+- subject_key: grafo/relacao/expoe
+  definition: Revelação de problemas no grafo de rastreabilidade.
+  aliases:
+  - expoe
+  - exposto-por
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0068
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0100
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+- subject_key: grafo/relacao/motiva
+  definition: Impulso para agir ou decidir no grafo de rastreabilidade.
+  aliases:
+  - motiva
+  - motivado-por
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0069
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0101
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+- subject_key: grafo/relacao/fundamenta
+  definition: Sustentação de juízos no grafo de rastreabilidade.
+  aliases:
+  - fundamenta
+  - fundamentado-por
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0070
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0102
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+- subject_key: grafo/relacao/especifica
+  definition: Detalhamento das condições exigidas no grafo de rastreabilidade.
+  aliases:
+  - especifica
+  - especificado-por
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0071
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0103
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+- subject_key: grafo/relacao/determina
+  definition: Imposição de obrigações no grafo de rastreabilidade.
+  aliases:
+  - determina
+  - determinado-por
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0072
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0104
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+- subject_key: grafo/relacao/implementa
+  definition: Concretização de especificações no grafo de rastreabilidade.
+  aliases:
+  - implementa
+  - implementado-por
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0073
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0105
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+- subject_key: grafo/relacao/verifica
+  definition: Conferência da conformidade técnica no grafo de rastreabilidade.
+  aliases:
+  - verifica
+  - verificado-por
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0074
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0106
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+- subject_key: grafo/relacao/valida
+  definition: Avaliação de mérito e adequação no grafo de rastreabilidade.
+  aliases:
+  - valida
+  - validado-por
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0075
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0107
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe
+- subject_key: grafo/relacao/produz
+  definition: Geração de artefatos por ações no grafo de rastreabilidade.
+  aliases:
+  - produz
+  - produzido-por
+  occurrences:
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0076
+    timestamp: 2026-12-29T14:55
+    epistemic_role: define
+  - history_id: HIST-20261229-gov-de-grafos
+    topic_id: ASS-0108
+    timestamp: 2026-12-29T14:57
+    epistemic_role: propoe

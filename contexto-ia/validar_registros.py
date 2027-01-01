@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validador automatizado de conformidade para GUIA-001 (v0.3.0) e GUIA-002 (v1.2.0).
+"""Validador automatizado de conformidade para GUIA-001 (v0.4.0) e GUIA-002 (v1.3.0).
 
 Uso:
-    python3 validar_registros.py <registro-historico-mensagens.yml>
+    python3 validar_registros.py "caminho/para/registro-historico-mensagens.yml"
 """
 
 from __future__ import annotations
@@ -59,6 +59,7 @@ ALLOWED_TOPIC_KEYS = {
     "relations",
 }
 REQUIRED_TOPIC_KEYS = ALLOWED_TOPIC_KEYS - {"canonical_path"}
+ALLOWED_TOPIC_RELATION_KEYS = {"target_history", "target_topic", "relation"}
 ALLOWED_ANNOTATION_KEYS = {
     "annotation_id",
     "message_id",
@@ -88,6 +89,9 @@ REQUIRED_ANNOTATION_KEYS = {
     "status",
     "relations",
 }
+ALLOWED_ANNOTATION_SOURCE_REF_KEYS = {"path", "anchor", "locator", "excerpt"}
+ALLOWED_VERIFICATION_KEYS = {"validated_at", "validator", "responsible", "status", "checks"}
+ALLOWED_CHECK_KEYS = {"check_id", "name", "result", "evidence"}
 ALLOWED_CATALOG_ROOT = {"system", "updated", "subjects"}
 ALLOWED_SUBJECT_KEYS = {"subject_key", "definition", "aliases", "occurrences"}
 ALLOWED_OCCURRENCE_KEYS = {"history_id", "topic_id", "timestamp", "epistemic_role"}
@@ -131,7 +135,19 @@ VALID_EPISTEMIC_STATUS = {
     "regra_usuario",
     "lacuna_aberta",
 }
+VALID_TOPIC_RELATIONS = {
+    "detalha",
+    "fundamenta",
+    "contesta",
+    "revisa",
+    "substitui",
+    "evidencia",
+    "valida",
+    "depende_de",
+}
 DECISION_STATES = {"proposta", "pendente", "aceita", "rejeitada", "substituida"}
+VERIFICATION_STATUS = {"aprovado", "reprovado", "pendente"}
+CHECK_RESULTS = {"ok", "erro", "alerta"}
 GENERIC_TITLES = {
     "conclusao",
     "conclusão",
@@ -177,6 +193,14 @@ def load_yaml(path: pathlib.Path, report: ValidationReport, label: str) -> Any:
     except Exception as exc:
         report.error("YAML", f"Falha ao fazer parse de {label} ({path}): {exc}")
         return None
+
+
+def check_timestamp_is_str(value: Any, rule: str, context: str, report: ValidationReport) -> None:
+    if not isinstance(value, str) or not value.strip():
+        report.error(
+            rule,
+            f"{context} possui timestamp invalido ou sem aspas (tipo={type(value).__name__}); deve ser string ISO 8601 entre aspas.",
+        )
 
 
 def inspect_markdown(md_path: pathlib.Path, report: ValidationReport) -> tuple[set[str], set[str]]:
@@ -265,9 +289,63 @@ def validate_index(index_path: pathlib.Path) -> int:
     if not RE_HISTORY_ID.match(history_id):
         report.error("REG-15", f"history_id invalido: '{history_id}' (esperado HIST-YYYYMMDD-slug).")
 
+    dr = conv.get("date_range")
+    if isinstance(dr, dict):
+        check_timestamp_is_str(dr.get("start"), "REG-03", "conversation.date_range.start", report)
+        check_timestamp_is_str(dr.get("end"), "REG-03", "conversation.date_range.end", report)
+
     base_dir = index_path.parent
     md_path = (base_dir / str(conv.get("source_file", ""))).resolve()
     cat_path = (base_dir / str(conv.get("canonical_catalog", ""))).resolve()
+
+    # Carrega o catalogo antecipadamente para validar definitions em sustains e sincronismo
+    cat_data = load_yaml(cat_path, report, "catalogo canonico")
+    cat_definitions: set[str] = set()
+    cat_keys: set[str] = set()
+    cat_occ_map: dict[str, tuple[str, Any, str]] = {}
+
+    if isinstance(cat_data, dict):
+        extra_cat = set(cat_data.keys()) - ALLOWED_CATALOG_ROOT
+        if extra_cat:
+            report.error("REG-19", f"Chaves raiz nao autorizadas no catalogo canonico: {sorted(extra_cat)}")
+        if cat_data.get("system") != conv.get("system"):
+            report.error("REG-18", "Campo 'system' do catalogo diverge de conversation.system.")
+        check_timestamp_is_str(cat_data.get("updated"), "REG-03", "catalogo.updated", report)
+
+        for idx, subj in enumerate(cat_data.get("subjects") or [], start=1):
+            if not isinstance(subj, dict):
+                report.error("REG-18", f"Entrada subjects[{idx}] invalida no catalogo.")
+                continue
+            extra_s = set(subj.keys()) - ALLOWED_SUBJECT_KEYS
+            if extra_s:
+                report.error("REG-19", f"Campos nao autorizados em subjects[{idx}] no catalogo: {sorted(extra_s)}")
+            skey = str(subj.get("subject_key", ""))
+            cat_keys.add(skey)
+            defn = str(subj.get("definition", "")).strip()
+            if defn:
+                cat_definitions.add(defn.rstrip(".").lower())
+
+            for oidx, occ in enumerate(subj.get("occurrences") or [], start=1):
+                if not isinstance(occ, dict):
+                    report.error("REG-18", f"Ocorrencia occurrences[{oidx}] de '{skey}' invalida.")
+                    continue
+                extra_o = set(occ.keys()) - ALLOWED_OCCURRENCE_KEYS
+                if extra_o:
+                    report.error(
+                        "REG-19",
+                        f"Campos nao autorizados em occurrences[{oidx}] de '{skey}' no catalogo: {sorted(extra_o)}",
+                    )
+                check_timestamp_is_str(
+                    occ.get("timestamp"),
+                    "REG-03",
+                    f"catalogo.subjects['{skey}'].occurrences[{oidx}]",
+                    report,
+                )
+                if occ.get("history_id") == history_id:
+                    tid = str(occ.get("topic_id", ""))
+                    if tid in cat_occ_map:
+                        report.error("REG-18", f"Ocorrencia duplicada no catalogo para {history_id}#{tid}.")
+                    cat_occ_map[tid] = (skey, occ.get("timestamp"), str(occ.get("epistemic_role", "")))
 
     md_msg_anchors, md_ass_anchors = inspect_markdown(md_path, report)
 
@@ -291,6 +369,7 @@ def validate_index(index_path: pathlib.Path) -> int:
         elif mid in msg_ids:
             report.error("REG-02", f"ID de mensagem duplicado: '{mid}'.")
         msg_ids.add(mid)
+        check_timestamp_is_str(msg.get("timestamp"), "REG-03", f"messages[{mid}]", report)
 
         expected_anchor = mid.lower()
         if md_msg_anchors and expected_anchor not in md_msg_anchors:
@@ -332,6 +411,7 @@ def validate_index(index_path: pathlib.Path) -> int:
             report.error("ASS-008", f"{tid} possui history_id divergente de conversation.history_id.")
         if topic.get("message_id") not in msg_ids:
             report.error("ASS-008", f"{tid} aponta message_id inexistente: '{topic.get('message_id')}'.")
+        check_timestamp_is_str(topic.get("timestamp"), "ASS-008", f"topics[{tid}]", report)
 
         skey = str(topic.get("subject_key", ""))
         if not RE_SUBJECT_KEY.match(skey):
@@ -355,9 +435,19 @@ def validate_index(index_path: pathlib.Path) -> int:
         claim = str(topic.get("claim", "")).strip()
         if not claim:
             report.error("ASS-016", f"{tid} possui claim vazio.")
+
         sustains = topic.get("sustains")
         if not isinstance(sustains, list) or (not sustains and role != "questiona"):
             report.error("ASS-016", f"{tid} deve declarar 'sustains' nao vazio (exceto quando epistemic_role == questiona).")
+        elif isinstance(sustains, list):
+            for sitem in sustains:
+                if isinstance(sitem, dict):
+                    tgt = str(sitem.get("target", "")).strip()
+                    if tgt.rstrip(".").lower() in cat_definitions:
+                        report.error(
+                            "ASS-016",
+                            f"{tid} copia a definicao generica do catalogo em sustains[].target: '{tgt}'.",
+                        )
 
         sref = topic.get("source_ref")
         if isinstance(sref, dict):
@@ -372,9 +462,54 @@ def validate_index(index_path: pathlib.Path) -> int:
         else:
             report.error("ASS-008", f"{tid} possui source_ref invalido.")
 
+    # Validar relations de topics (proibir mesmo_assunto e conferir destinos locais)
+    for tid, topic in topic_by_id.items():
+        rels = topic.get("relations")
+        if not isinstance(rels, list):
+            report.error("ASS-017", f"{tid} possui campo 'relations' invalido.")
+            continue
+        for ridx, rel in enumerate(rels, start=1):
+            if not isinstance(rel, dict):
+                report.error("ASS-017", f"{tid}.relations[{ridx}] deve ser objeto.")
+                continue
+            extra_r = set(rel.keys()) - ALLOWED_TOPIC_RELATION_KEYS
+            missing_r = ALLOWED_TOPIC_RELATION_KEYS - set(rel.keys())
+            if extra_r or missing_r:
+                report.error("ASS-017", f"{tid}.relations[{ridx}] fora do schema (esperado target_history, target_topic, relation).")
+                continue
+            rtype = str(rel.get("relation", ""))
+            if rtype == "mesmo_assunto":
+                report.error("ASS-017", f"{tid}.relations[{ridx}] usa 'mesmo_assunto' (proibido; agrupamento pertence ao catalogo).")
+            elif rtype not in VALID_TOPIC_RELATIONS:
+                report.error("ASS-017", f"{tid}.relations[{ridx}] possui tipo de relacao invalido: '{rtype}'.")
+            if rel.get("target_history") == history_id and rel.get("target_topic") not in topic_by_id:
+                report.error("REG-14", f"{tid}.relations[{ridx}] aponta target_topic local inexistente: '{rel.get('target_topic')}'.")
+
     orphan_anchors = md_ass_anchors - used_ass_anchors
     if orphan_anchors:
         report.error("ASS-007", f"Ancoras de assunto presentes no Markdown sem registro em topics: {sorted(orphan_anchors)}")
+
+    # Sincronismo 1:1 de topics com occurrences no catalogo
+    if isinstance(cat_data, dict):
+        missing_in_cat = used_subject_keys - cat_keys
+        if missing_in_cat:
+            report.error("REG-18", f"subject_keys usadas no indice e ausentes no catalogo: {sorted(missing_in_cat)}")
+
+        for tid, topic in topic_by_id.items():
+            if tid not in cat_occ_map:
+                report.error("REG-18", f"Topic {tid} ausente em occurrences do catalogo para {history_id}.")
+            else:
+                c_skey, c_ts, c_role = cat_occ_map[tid]
+                if c_skey != topic.get("subject_key"):
+                    report.error("REG-18", f"{tid}: subject_key diverge entre indice ('{topic.get('subject_key')}') e catalogo ('{c_skey}').")
+                if c_ts != topic.get("timestamp"):
+                    report.error("REG-18", f"{tid}: timestamp diverge entre indice ('{topic.get('timestamp')}') e catalogo ('{c_ts}').")
+                if c_role != topic.get("epistemic_role"):
+                    report.error("REG-18", f"{tid}: epistemic_role diverge entre indice ('{topic.get('epistemic_role')}') e catalogo ('{c_role}').")
+
+        extra_in_cat = set(cat_occ_map.keys()) - set(topic_by_id.keys())
+        if extra_in_cat:
+            report.error("REG-18", f"Ocorrencias no catalogo para {history_id} sem topic correspondente no indice: {sorted(extra_in_cat)}")
 
     # 4. Annotations (GUIA-002)
     annotations = data.get("annotations") or []
@@ -407,6 +542,15 @@ def validate_index(index_path: pathlib.Path) -> int:
 
         if ann.get("message_id") not in msg_ids:
             report.error("REG-05", f"{aid} aponta message_id inexistente: '{ann.get('message_id')}'.")
+
+        asref = ann.get("source_ref")
+        if not isinstance(asref, dict):
+            report.error("REG-05", f"{aid} deve usar source_ref estruturado (objeto com path, anchor, locator e excerpt).")
+        else:
+            extra_sr = set(asref.keys()) - ALLOWED_ANNOTATION_SOURCE_REF_KEYS
+            missing_sr = ALLOWED_ANNOTATION_SOURCE_REF_KEYS - set(asref.keys())
+            if extra_sr or missing_sr:
+                report.error("REG-05", f"{aid}.source_ref fora do schema (esperado path, anchor, locator, excerpt).")
 
         atype = str(ann.get("type", ""))
         if atype not in VALID_ANNOTATION_TYPES:
@@ -444,37 +588,39 @@ def validate_index(index_path: pathlib.Path) -> int:
             if ann.get("estado_aprovacao") not in DECISION_STATES:
                 report.error("REG-10", f"Decisao {aid} com estado_aprovacao invalido: '{ann.get('estado_aprovacao')}'.")
 
-    # 5. Catalogo canonico (REG-18 e REG-19)
-    cat_data = load_yaml(cat_path, report, "catalogo canonico")
-    if isinstance(cat_data, dict):
-        extra_cat = set(cat_data.keys()) - ALLOWED_CATALOG_ROOT
-        if extra_cat:
-            report.error("REG-19", f"Chaves raiz nao autorizadas no catalogo canonico: {sorted(extra_cat)}")
-        if cat_data.get("system") != conv.get("system"):
-            report.error("REG-18", "Campo 'system' do catalogo diverge de conversation.system.")
+    # Validar relations locais de annotations
+    for ann in annotations:
+        if isinstance(ann, dict):
+            aid = str(ann.get("annotation_id", ""))
+            for rel_id in ann.get("relations") or []:
+                rel_str = str(rel_id)
+                if "#" not in rel_str and rel_str not in ann_ids:
+                    report.error("REG-14", f"{aid} aponta annotation local inexistente em relations: '{rel_str}'.")
 
-        cat_keys: set[str] = set()
-        for idx, subj in enumerate(cat_data.get("subjects") or [], start=1):
-            if not isinstance(subj, dict):
-                report.error("REG-18", f"Entrada subjects[{idx}] invalida no catalogo.")
-                continue
-            extra_s = set(subj.keys()) - ALLOWED_SUBJECT_KEYS
-            if extra_s:
-                report.error("REG-19", f"Campos nao autorizados em subjects[{idx}] no catalogo: {sorted(extra_s)}")
-            skey = str(subj.get("subject_key", ""))
-            cat_keys.add(skey)
-            for oidx, occ in enumerate(subj.get("occurrences") or [], start=1):
-                if isinstance(occ, dict):
-                    extra_o = set(occ.keys()) - ALLOWED_OCCURRENCE_KEYS
-                    if extra_o:
-                        report.error(
-                            "REG-19",
-                            f"Campos nao autorizados em occurrences[{oidx}] de '{skey}' no catalogo: {sorted(extra_o)}",
-                        )
-
-        missing_in_cat = used_subject_keys - cat_keys
-        if missing_in_cat:
-            report.error("REG-18", f"subject_keys usadas no indice e ausentes no catalogo: {sorted(missing_in_cat)}")
+    # 5. Secao verification (schema fechado)
+    verif = data.get("verification")
+    if isinstance(verif, dict):
+        extra_v = set(verif.keys()) - ALLOWED_VERIFICATION_KEYS
+        missing_v = ALLOWED_VERIFICATION_KEYS - set(verif.keys())
+        if extra_v or missing_v:
+            report.error("REG-19", f"Secao 'verification' fora do schema (extra={sorted(extra_v)}, missing={sorted(missing_v)}).")
+        check_timestamp_is_str(verif.get("validated_at"), "REG-03", "verification.validated_at", report)
+        if verif.get("status") not in VERIFICATION_STATUS:
+            report.error("REG-19", f"verification.status invalido: '{verif.get('status')}'.")
+        checks = verif.get("checks")
+        if not isinstance(checks, list) or not checks:
+            report.error("REG-19", "verification.checks deve ser uma lista nao vazia.")
+        else:
+            for cidx, chk in enumerate(checks, start=1):
+                if not isinstance(chk, dict):
+                    report.error("REG-19", f"verification.checks[{cidx}] invalido.")
+                    continue
+                if set(chk.keys()) != ALLOWED_CHECK_KEYS:
+                    report.error("REG-19", f"verification.checks[{cidx}] fora do schema (esperado check_id, name, result, evidence).")
+                if chk.get("result") not in CHECK_RESULTS:
+                    report.error("REG-19", f"verification.checks[{cidx}].result invalido: '{chk.get('result')}'.")
+    elif verif is not None:
+        report.error("REG-19", "Secao 'verification' deve ser um objeto.")
 
     return print_report(report)
 
@@ -496,6 +642,6 @@ def print_report(report: ValidationReport) -> int:
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print("Uso: python3 validar_registros.py <caminho/para/registro-historico-mensagens.yml>")
+        print('Uso: python3 validar_registros.py "caminho/para/registro-historico-mensagens.yml"')
         sys.exit(2)
     sys.exit(validate_index(pathlib.Path(sys.argv[1]).resolve()))
