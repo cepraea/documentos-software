@@ -1,0 +1,1715 @@
+system: validacao-textual
+updated: '2026-12-31'
+subjects:
+- subject_key: agentes/alinhamento-instrucoes
+  definition: Compatibilidade de instruções com as formas de busca e leitura de Codex e Claude Code.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0008
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0128
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0072
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: agentes/comandos-documentais
+  definition: Comandos do agente para implementar especificações ou documentar o código.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0069
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0070
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0071
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: agentes/comandos-permitidos
+  definition: Operações de leitura e execução autorizadas por tarefa.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0115
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+- subject_key: agentes/comparacao
+  definition: Comparação de desempenho, consumo e esforço entre agentes e configurações.
+  aliases:
+  - artificial-analysis
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0191
+    timestamp: '2026-12-28T09:35:05'
+    epistemic_role: evidencia
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0087
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: questiona
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0192
+    timestamp: '2026-12-28T11:51:35'
+    epistemic_role: decide
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0193
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0196
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0197
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0198
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0202
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: evidencia
+- subject_key: agentes/confirmacao-local
+  definition: Verificação das ferramentas ativas por execução de comandos na instalação do utilizador.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0136
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0138
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0023
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: contesta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0143
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: delimita
+- subject_key: agentes/custos
+  definition: Unidades e valores monetários usados na comparação dos agentes.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0194
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: agentes/inventario
+  definition: Identificação de ferramentas, interfaces, extensões e comandos de recuperação de informações.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0003
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0122
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0034
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: arquitetura/definicao
+  definition: Elementos constitutivos e finalidades da arquitetura do ambiente de desenvolvimento.
+  aliases:
+  - def-001
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0237
+    timestamp: '2026-12-29T15:50:01'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0239
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: define
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0241
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0242
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0251
+    timestamp: '2026-12-29T17:09:34'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0252
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: define
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0254
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0266
+    timestamp: '2026-12-29T17:27:19'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0278
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0284
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: define
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0330
+    timestamp: '2026-12-29T17:44:52'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0292
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: arquitetura/diagrama
+  definition: Representação gráfica da arquitetura e de sua relação com o contexto.
+  aliases:
+  - mermaid
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0271
+    timestamp: '2026-12-29T17:44:52'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0287
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0288
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0291
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0293
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0295
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: evidencia
+- subject_key: arquitetura/entrega
+  definition: Formatos e registros de entrega da documentação arquitetural.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0155
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0085
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0157
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: evidencia
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0302
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: evidencia
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0317
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: evidencia
+- subject_key: arquitetura/especificacao
+  definition: Descrição dos componentes humanos e tecnológicos, responsabilidades, controles e informações do ambiente.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0276
+    timestamp: '2026-12-29T19:25:05'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0296
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0304
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0316
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: delimita
+- subject_key: arquitetura/impacto
+  definition: Efeito de novas fontes e avaliações nas decisões de arquitetura.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0158
+    timestamp: '2026-12-28T06:19:45'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0159
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0160
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0165
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0166
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0167
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0188
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0199
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0111
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: arquitetura/implantacao
+  definition: Tarefas, dependências e estado de implantação do ambiente.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0182
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0183
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0230
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+- subject_key: arquitetura/projeto
+  definition: Desenho do ambiente de desenvolvimento orientado ao contexto da tarefa.
+  aliases:
+  - arq-cms-000
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0030
+    timestamp: '2026-12-28T02:03:14'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0035
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0079
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: questiona
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0080
+    timestamp: '2026-12-28T02:38:59'
+    epistemic_role: decide
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0150
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0081
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0082
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0161
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0184
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0189
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: arquitetura/responsabilidades
+  definition: Distribuição de atividades e autoridade entre pessoas e componentes tecnológicos.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0083
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0185
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0255
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0280
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0305
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: contexto/divulgacao-progressiva
+  definition: Disponibilização de instruções e informações por etapas conforme a necessidade da tarefa.
+  aliases:
+  - progressive-disclosure
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0004
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0006
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: restringe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0007
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0147
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0084
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0321
+    timestamp: '2026-12-29T19:25:05'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0307
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: contexto/efeito-tokens-acuracia
+  definition: Relação investigada entre consumo de tokens e acurácia das respostas.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0121
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0137
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0024
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: contesta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0201
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: delimita
+- subject_key: contexto/experimento
+  definition: Desenho de ensaios comparativos para avaliar os efeitos do contexto.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0127
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0195
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0200
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0226
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: contexto/janela
+  definition: Gestão do limite da janela e do consumo de informações pelos agentes.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0005
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0123
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+- subject_key: contexto/metricas
+  definition: Medidas e condições de classificação da suficiência e da minimalidade.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0245
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0246
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0258
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0314
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: contexto/minimo-suficiente
+  definition: Relação entre obrigações da tarefa, suficiência da informação e necessidade de cada unidade.
+  aliases:
+  - contexto-frugal
+  - cms
+  - def-002
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0029
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: define
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0120
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: define
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0010
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0327
+    timestamp: '2026-12-29T15:50:01'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0240
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: define
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0243
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0328
+    timestamp: '2026-12-29T17:09:34'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0253
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: define
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0256
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0329
+    timestamp: '2026-12-29T17:27:19'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0279
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0285
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: define
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0331
+    timestamp: '2026-12-29T17:44:52'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0294
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0325
+    timestamp: '2026-12-29T19:25:05'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0311
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0313
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: define
+- subject_key: contexto/retirada
+  definition: Avaliação da necessidade de uma unidade por exclusão em condições equivalentes.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0238
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0244
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: define
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0257
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0259
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0281
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: contexto/selecao
+  definition: Determinação do conjunto de informações pertinente à tarefa.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0153
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0343
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0336
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0223
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: contexto/simulacao
+  definition: Ensaios do seletor com dados fictícios.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0154
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0086
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: contexto/transferencia
+  definition: Entrega controlada da seleção de informações ao ambiente remoto.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0173
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0174
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: decisoes/acervo
+  definition: Origem, estado documental e aplicabilidade de decisões já registradas.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0215
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: decisoes/catalogo
+  definition: Organização das decisões arquiteturais candidatas e vínculo com o desenho anterior.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0219
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0227
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0232
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0234
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: delimita
+- subject_key: decisoes/implementacao
+  definition: Critérios e evidências de aplicação de uma decisão arquitetural.
+  aliases:
+  - adr
+  - architecture-decision-record
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0212
+    timestamp: '2026-12-29T14:52:46'
+    epistemic_role: questiona
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0213
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0214
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0216
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0217
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0218
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0228
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: define
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0231
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0233
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: documentacao/ancoras
+  definition: Identificação e resolução de destinos de seções em documentos.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0062
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0076
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: documentacao/atomicidade
+  definition: Divisão do conteúdo documental por responsabilidade.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0065
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: documentacao/ciclo-de-vida
+  definition: Convenções de criação, organização, manutenção e auditoria da documentação.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0113
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0124
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0221
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: documentacao/identidade
+  definition: Identificação estável e inequívoca de unidades documentais.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0178
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0179
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: documentacao/links
+  definition: Representação e manutenção de referências navegáveis entre documentos.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0060
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0061
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0063
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0064
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0148
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0074
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0075
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: documentacao/metadados
+  definition: Campos de identificação, classificação e controle de vigência de documentos.
+  aliases:
+  - frontmatter-yaml
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0051
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0053
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0054
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0319
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0340
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0146
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: documentacao/migracao
+  definition: Transformações automatizadas de arquivos e referências em um acervo.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0073
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0077
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: documentacao/modelos
+  definition: Estrutura reutilizável para criação de notas técnicas.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0055
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: documentacao/modelos/decisao
+  definition: Campos de um registro de decisão arquitetural.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0056
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: documentacao/modelos/interface
+  definition: Campos para especificar contratos de interfaces de programação.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0057
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: documentacao/modelos/requisito
+  definition: Estrutura de requisitos, cenários de aceite e vínculos com outros registros.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0058
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0326
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: documentacao/sincronizacao
+  definition: Atualização coordenada da documentação e do código.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0342
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0149
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: documentacao/versionamento
+  definition: Controle de inclusão e publicação das versões documentais.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0132
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0172
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: governanca/autoridade
+  definition: Competência de pessoas, sistemas e fontes para autorizar ações e estabelecer regras vigentes.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0162
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0163
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0171
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0334
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0187
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0220
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0299
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: governanca/controle-execucao
+  definition: Condições para iniciar ou prosseguir com uma operação do agente.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0322
+    timestamp: '2026-12-29T19:25:05'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0308
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0312
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: governanca/credenciais
+  definition: Segregação das credenciais de acesso à governança.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0175
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: governanca/criterio-aprovacao-pesquisa
+  definition: Condição declarada para aceitar a pesquisa sobre os mecanismos de busca.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0031
+    timestamp: '2026-12-28T02:03:14'
+    epistemic_role: decide
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0142
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0032
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0036
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: governanca/homologacao
+  definition: Verificação de adequação ao uso e autoridade para aceitar o resultado.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0164
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0339
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0186
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0190
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0324
+    timestamp: '2026-12-29T19:25:05'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0310
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: governanca/integridade-testes
+  definition: Proteção dos testes e validadores contra alterações destinadas a forçar aprovação.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0118
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: restringe
+- subject_key: governanca/permissoes
+  definition: Limites entre autorização da tarefa e privilégios efetivos dos agentes.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0126
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0341
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0320
+    timestamp: '2026-12-29T19:25:05'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0298
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0300
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0306
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: governanca/protecao-configuracoes
+  definition: Restrições de alteração dos mecanismos de controle pelos próprios agentes.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0117
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: restringe
+- subject_key: governanca/veracidade-conclusao
+  definition: Correspondência entre relatos de conclusão e evidências de execução.
+  aliases:
+  - a31-13
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0119
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: restringe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0025
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: contesta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0103
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: contesta
+- subject_key: governanca/verificacao-independente
+  definition: Conferência das alterações e execuções por mecanismo independente do executor.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0344
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0180
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0181
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: contesta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0338
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0225
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0323
+    timestamp: '2026-12-29T19:25:05'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0309
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: grafo/alcance
+  definition: Expansão das consultas conforme tipos de vínculo e distância da origem.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0208
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0108
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+- subject_key: grafo/auditoria
+  definition: Controles de integridade do conjunto de registros e vínculos.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0207
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0101
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0110
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0210
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: grafo/cardinalidade
+  definition: Quantidades mínimas e máximas de relações por registro.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0104
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: grafo/ciclos
+  definition: Percursos fechados no grafo e consequências para a navegação e a ordem de execução.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0106
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: grafo/dicionario
+  definition: Definições normativas dos tipos de registro e dos relacionamentos.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0105
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: grafo/governanca
+  definition: Relações transversais de substituição, dependência, contradição e lacuna.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0206
+    timestamp: '2026-12-28T15:39:57'
+    epistemic_role: especifica
+- subject_key: grafo/predicados
+  definition: Significado de uma relação conforme predicado e tipos de origem e destino.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0097
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0102
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: grafo/rastreabilidade
+  definition: Modelo de registros e relacionamentos para reconstruir a cadeia de decisões e resultados.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0203
+    timestamp: '2026-12-28T15:39:57'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0205
+    timestamp: '2026-12-28T15:39:57'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0093
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0094
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0095
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0096
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0112
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0222
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: grafo/reciprocidade
+  definition: Correspondência entre declarações diretas e inversas.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0204
+    timestamp: '2026-12-28T15:39:57'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0098
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0099
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: contesta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0100
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+- subject_key: grafo/recuperacao
+  definition: Política de travessia e seleção do conteúdo do grafo para a tarefa.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0176
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0177
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0107
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0209
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0109
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0211
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0229
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: isolamento/ambiente-execucao
+  definition: Distribuição de autoria, preparação e execução em ambientes isolados.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0168
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: contesta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0169
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0337
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0224
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0297
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: isolamento/restricao-acesso-arquivos
+  definition: Mecanismos físicos ou lógicos de restrição do acesso dos agentes a arquivos fora do escopo.
+  aliases:
+  - dev-containers
+  - isolamento-filesystem
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0114
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0116
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: restringe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0125
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0170
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: contesta
+- subject_key: obsidian/ambiente-local
+  definition: Estado operacional do cofre e dos serviços no Ubuntu sob o Subsistema do Windows para Linux.
+  aliases:
+  - wsl
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0039
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0040
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0041
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: obsidian/consulta
+  definition: Recuperação de notas por propriedades e filtros de conteúdo.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0049
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0052
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0145
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: obsidian/estrutura-cofre
+  definition: Organização dos caminhos do cofre e do repositório no editor.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0129
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0131
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0152
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: obsidian/incorporacao
+  definition: Exibição de conteúdo de outra nota e distinção de campos de metadados.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0050
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: obsidian/instalacao
+  definition: Identificação, obtenção e atualização do pacote do Obsidian.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0042
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0043
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0044
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0045
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: obsidian/integracao
+  definition: Integração do acervo local com o editor e os agentes de desenvolvimento.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0037
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: evidencia
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0038
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: evidencia
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0066
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0067
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0068
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0078
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0335
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: obsidian/linha-de-comando
+  definition: Acesso à aplicação e interpretação das saídas pelo terminal.
+  aliases:
+  - obsidian-cli
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0046
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0144
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: obsidian/links-simbolicos
+  definition: Acesso às regras e à documentação por vínculos no sistema de arquivos.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0130
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0151
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0156
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: obsidian/relatorio
+  definition: Extração e agendamento de informações sobre o cofre.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0047
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0048
+    timestamp: '2026-12-28T02:38:08'
+    epistemic_role: especifica
+- subject_key: pesquisa/aderencia
+  definition: Fidelidade entre a exigência original, a atividade planejada e a entrega.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0022
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0028
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: pesquisa/analise
+  definition: Exame semântico, lógico, arquitetural e metodológico do material de pesquisa.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0015
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: pesquisa/avaliacao
+  definition: Objetos, modalidades e sequência de avaliação do relatório.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0133
+    timestamp: '2026-12-28T00:24:02'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0014
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: define
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0020
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0140
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: pesquisa/cobertura
+  definition: Correspondência quantitativa entre os enunciados solicitados e os resultados documentados.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0134
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0018
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0021
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0026
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: pesquisa/escopo
+  definition: Limites da investigação sobre o funcionamento dos agentes.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0001
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: evidencia
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0002
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0033
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: delimita
+- subject_key: pesquisa/evidencias
+  definition: Natureza e suficiência das provas necessárias para avaliar a pesquisa.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0019
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0135
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: delimita
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0318
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: contesta
+- subject_key: pesquisa/plano
+  definition: Atividades e resultados previstos para a pesquisa.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0009
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: evidencia
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0011
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0012
+    timestamp: '2026-12-28T01:32:40'
+    epistemic_role: especifica
+- subject_key: pesquisa/rastreabilidade
+  definition: Relações verificáveis entre pedido, planejamento, relatório e evidências.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0139
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0027
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0141
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: evidencia
+- subject_key: pesquisa/validacao
+  definition: Avaliação da adequação da solução ao objetivo e ao uso.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0017
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: pesquisa/verificacao
+  definition: Conferência do relatório contra critérios especificados.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0016
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: propoe
+- subject_key: resposta/cobertura
+  definition: Medição da completude documental da resposta perante o pedido.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0332
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0248
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0261
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0283
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0290
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0301
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0315
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: verifica
+- subject_key: resposta/deducao
+  definition: Derivação de conclusões a partir de premissas explícitas do histórico.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0265
+    timestamp: '2026-12-29T17:27:19'
+    epistemic_role: restringe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0282
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0270
+    timestamp: '2026-12-29T17:44:52'
+    epistemic_role: restringe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0289
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0275
+    timestamp: '2026-12-29T19:25:05'
+    epistemic_role: restringe
+- subject_key: resposta/precisao
+  definition: Requisitos de interpretação inequívoca e atomicidade das afirmações.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0235
+    timestamp: '2026-12-29T15:50:01'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0249
+    timestamp: '2026-12-29T17:09:34'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0263
+    timestamp: '2026-12-29T17:27:19'
+    epistemic_role: restringe
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0268
+    timestamp: '2026-12-29T17:44:52'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0273
+    timestamp: '2026-12-29T19:25:05'
+    epistemic_role: especifica
+- subject_key: resposta/rastreabilidade
+  definition: Vínculos entre o pedido, o escopo, o objetivo e o resultado produzido.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0262
+    timestamp: '2026-12-29T17:27:19'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0277
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0267
+    timestamp: '2026-12-29T17:44:52'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0286
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0272
+    timestamp: '2026-12-29T19:25:05'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0303
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+- subject_key: resposta/sustentacao
+  definition: Critérios de classificação das afirmações e exposição das evidências e fontes.
+  aliases: []
+  occurrences:
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0236
+    timestamp: '2026-12-29T15:50:01'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0247
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0333
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0250
+    timestamp: '2026-12-29T17:09:34'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0260
+    timestamp: '[DEFINIR: timestamp ausente]'
+    epistemic_role: fundamenta
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0264
+    timestamp: '2026-12-29T17:27:19'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0269
+    timestamp: '2026-12-29T17:44:52'
+    epistemic_role: especifica
+  - history_id: HIST-20261228-avt
+    topic_id: ASS-0274
+    timestamp: '2026-12-29T19:25:05'
+    epistemic_role: especifica

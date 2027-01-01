@@ -1,19 +1,53 @@
+---
+id: DOC-005
+title: Análise e validação textual da arquitetura do ambiente de desenvolvimento
+type: guia
+status: em-revisao
+version: 1.0.0
+system: validacao-textual
+owner: '[DEFINIR: responsável pela manutenção]'
+created: '2026-12-31'
+updated: '2026-12-31'
+tags:
+- historico-conversacional
+- arquitetura
+- contexto
+aliases:
+- Análise validação textual
+source: https://chatgpt.com/c/6b31d63e-8fa0-83b0-b546-a410bb23e7f0
+---
+
+> Navegação analítica: [Registro de mensagens](./registro-historico-mensagens.yml) · [Catálogo de assuntos](../catalogo-assuntos-canonicos.yml)
+
 > From: https://chatgpt.com/c/6b31d63e-8fa0-83b0-b546-a410bb23e7f0
+
+<a id="msg-u-0001"></a>
+## MSG-U-0001 — Utilizador — posição 1 — 2026-12-28T00:24:02
 
 # you asked
 
 message time: 2026-12-28 00:24:02
 
+<a id="assunto-ass-0133"></a>
+**Assunto [pesquisa/avaliacao]: Avaliação do anexo**
+
 Leia o conteúdo do texto anexado, e identifique as possibilidades de analise, verificação e validação.
 
 ---
 
+<a id="msg-ia-0001"></a>
+## MSG-IA-0001 — IA — posição 2 — responde a MSG-U-0001 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0134"></a>
+**Assunto [pesquisa/cobertura]: Divergência entre declarações e provas**
 
 Vou ler o anexo e separar o que dá para analisar no próprio texto, o que pode ser verificado por critérios objetivos e o que precisaria de evidências adicionais para ser validado.
 
 Li o anexo inteiro e contei 77 identificadores distintos no Apêndice A. Encontrei uma diferença importante entre o que o texto declara e o que apresenta como prova. Vou mostrar onde isso afeta o inventário de ferramentas, a proteção dos arquivos e a economia de tokens.
 
+<a id="assunto-ass-0014"></a>
 # 1. Identificação das possibilidades de avaliação
 
 Li integralmente as 595 linhas do documento **Arquitetura, Governança e Contexto Frugal para OpenAI Codex e Anthropic Claude Code no VS Code**.
@@ -34,6 +68,7 @@ Identifiquei **36 possibilidades de avaliação**, distribuídas entre análise,
 | **Verificação** | O que foi produzido está de acordo com o especificado? | Conformidade com requisitos, regras e critérios. |
 | **Validação** | O que foi produzido resolve efetivamente o problema pretendido? | Adequação ao uso e resultados observados. |
 
+<a id="assunto-ass-0015"></a>
 # 2. Possibilidades de análise
 
 | ID | Tipo de análise | O que pode ser analisado |
@@ -53,6 +88,7 @@ Identifiquei **36 possibilidades de avaliação**, distribuídas entre análise,
 | ANA-13 | Riscos | Possíveis falhas, efeitos indesejados, dependências e pontos de falha. |
 | ANA-14 | Metodológica | Adequação do método de pesquisa e do experimento apresentado para demonstrar as hipóteses. |
 
+<a id="assunto-ass-0016"></a>
 # 3. Possibilidades de verificação
 
 | ID | Tipo de verificação | Critério verificável |
@@ -72,6 +108,7 @@ Identifiquei **36 possibilidades de avaliação**, distribuídas entre análise,
 | VER-13 | Determinismo | Cada decisão automatizada possui condições objetivas de entrada, transição, aprovação e bloqueio. |
 | VER-14 | Testabilidade | Cada requisito possui condições observáveis que permitem determinar seu atendimento. |
 
+<a id="assunto-ass-0017"></a>
 # 4. Possibilidades de validação
 
 | ID | Tipo de validação | Resultado que precisa ser demonstrado |
@@ -85,6 +122,7 @@ Identifiquei **36 possibilidades de avaliação**, distribuídas entre análise,
 | VAL-07 | Minimalidade contextual | A retirada de informações adicionais compromete o resultado dentro das condições avaliadas. |
 | VAL-08 | Eficácia experimental | O contexto frugal reduz o consumo de tokens preservando ou aumentando a precisão, conforme cada hipótese. |
 
+<a id="assunto-ass-0018"></a>
 # 5. Evidências preliminares encontradas no próprio documento
 
 A leitura já revelou situações concretas que justificam essas avaliações.
@@ -102,6 +140,7 @@ A leitura já revelou situações concretas que justificam essas avaliações.
 | OBS-09 | O experimento modifica simultaneamente documentação, isolamento, permissões e estratégia de leitura, dificultando identificar a contribuição individual de cada mecanismo. | ANA-08, ANA-14 |  |
 | OBS-10 | A35 e A36 estabelecem hipóteses de aumento de precisão, enquanto A40 aceita a manutenção da precisão. São resultados diferentes. | ANA-07, VER-04 |   |
 
+<a id="assunto-ass-0019"></a>
 # 6. Possibilidades de execução conforme as evidências necessárias
 
 | Avaliação | Apenas o texto | Fontes externas | Ambiente real | Experimento controlado |
@@ -123,6 +162,7 @@ A leitura já revelou situações concretas que justificam essas avaliações.
 | Economia de tokens | | | ✓ | ✓ |
 | Aumento de precisão | | | ✓ | ✓ |
 
+<a id="assunto-ass-0020"></a>
 # 7. Ordem recomendada de avaliação
 
 | Ordem | Etapa | Resultado esperado |
@@ -138,6 +178,7 @@ A leitura já revelou situações concretas que justificam essas avaliações.
 | 9 | Validação experimental | Resultados mensuráveis das hipóteses de contexto, tokens e precisão. |
 | 10 | Consolidação | Parecer individual por requisito, hipótese e critério de aceitação. |
 
+<a id="assunto-ass-0029"></a>
 # 8. Questão central da avaliação
 
 A afirmação mais importante do documento é a definição apresentada em A33.
@@ -155,21 +196,32 @@ Essa definição exige demonstrar quatro propriedades independentes.
 
 **A redução de tokens, isoladamente, não comprova nenhuma das quatro propriedades em sua integralidade.**
 
+<a id="assunto-ass-0135"></a>
+**Assunto [pesquisa/evidencias]: Limites do parecer sobre eficácia**
+
 O documento apresenta uma proposta de arquitetura e protocolos para investigação. A comprovação de sua eficácia permanece pendente.
 
 Nesta avaliação preliminar, examinei o conteúdo do anexo, sua estrutura, seus registros e exemplos internos. As fontes externas, a execução dos códigos e os experimentos no ambiente real ainda não foram verificados.
 
 ---
 
+<a id="msg-u-0005"></a>
+## MSG-U-0005 — Utilizador — posição 3 — 2026-12-28T01:32:40
+
 # you asked
 
 message time: 2026-12-28 01:32:40
 
+<a id="assunto-ass-0001"></a>
 ## Pedido para Pesquisa
 
 
 
 O pedido para que a pesquisa fosse realizada foi:&#x20;
+
+<a id="assunto-ass-0002"></a>
+**Assunto [pesquisa/escopo]: Escopo da investigação no VS Code**
+
 ```
 Realize a pesquisa aprofundada para atender a todas as atomicidades abaixo:
 
@@ -273,8 +325,12 @@ A46. Deve-se garantir que as instruções de uso estejam em conformidade com os 
 
 
 
+<a id="assunto-ass-0009"></a>
 ## Plano Executado
 
+
+<a id="assunto-ass-0010"></a>
+**Assunto [contexto/minimo-suficiente]: Contexto frugal para Codex e Claude**
 
 ```
 Codex e Claude: Contexto Frugal 
@@ -310,7 +366,13 @@ Criar relatório
 
 ---
 
+<a id="msg-ia-0005"></a>
+## MSG-IA-0005 — IA — posição 4 — responde a MSG-U-0005 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0139"></a>
+**Assunto [pesquisa/rastreabilidade]: Comparação do pedido com o plano e o relatório**
 
 Vou comparar o pedido original, o plano e o relatório para identificar onde cada exigência foi preservada, reduzida ou ficou sem evidência de cumprimento.
 
@@ -328,6 +390,7 @@ Preparei a matriz completa, com rastreabilidade nos dois sentidos entre os 77 re
 
 [](sandbox:/workspace/scratch/439df958eebf/matriz-pedido-plano-relatorio.md)
 
+<a id="assunto-ass-0140"></a>
 ## 1. Novas possibilidades de avaliação
 
 Além das 36 possibilidades identificadas anteriormente, os novos documentos permitem avaliar as seguintes relações.
@@ -345,6 +408,7 @@ Além das 36 possibilidades identificadas anteriormente, os novos documentos per
 | VAL-09 | Adequação do método | O método empregado permite demonstrar o resultado pretendido? |
 | VAL-10 | Satisfação da necessidade | A pesquisa produzida resolve o problema que motivou sua realização? |
 
+<a id="assunto-ass-0021"></a>
 ## 2. Resultado da comparação documental
 
 | Objeto verificado | Resultado |
@@ -363,8 +427,10 @@ Além das 36 possibilidades identificadas anteriormente, os novos documentos per
 
 O Apêndice A preservou todos os enunciados originais. Inclusive a redundância entre A31 e A31.01 já existia no pedido. 
 
+<a id="assunto-ass-0022"></a>
 ## 3. Onde ocorreram os principais desvios
 
+<a id="assunto-ass-0023"></a>
 ### 3.1. Substituição da execução pela elaboração de um protocolo
 
 | Elemento | Conteúdo |
@@ -377,6 +443,7 @@ O Apêndice A preservou todos os enunciados originais. Inclusive a redundância 
 
 O próprio relatório reconhece que a confirmação depende de execução posterior na máquina do usuário. 
 
+<a id="assunto-ass-0024"></a>
 ### 3.2. Substituição da comprovação experimental pela proposta de experimento
 
 | Elemento | Conteúdo |
@@ -389,6 +456,7 @@ O próprio relatório reconhece que a confirmação depende de execução poster
 
 O relatório apresenta as condições para realizar o experimento, mas não apresenta os resultados das execuções comparativas. 
 
+<a id="assunto-ass-0025"></a>
 ### 3.3. Substituição da prevenção pela detecção
 
 | Elemento | Conteúdo |
@@ -403,6 +471,7 @@ Existe uma diferença lógica entre impedir uma declaração falsa, detectar uma
 
 O script apresentado sequer recebe o relato do agente para confrontá-lo com os registros de execução. 
 
+<a id="assunto-ass-0026"></a>
 ## 4. Classificação preliminar dos 77 registros
 
 Aplicando os critérios de classificação descritos na matriz que produzi, obtive a seguinte distribuição.
@@ -419,6 +488,7 @@ Aplicando os critérios de classificação descritos na matriz que produzi, obti
 
 Não atribuí uma nota geral porque os registros possuem naturezas diferentes. Uma definição, uma hipótese e um critério de validação exigem avaliações distintas.
 
+<a id="assunto-ass-0027"></a>
 ## 5. Cadeia de rastreabilidade que agora pode ser investigada
 
 ```mermaid
@@ -449,8 +519,12 @@ flowchart TD
     K -.-> A
 ```
 
+<a id="assunto-ass-0318"></a>
+**Assunto [pesquisa/evidencias]: Lacuna entre plano e execução**
+
 A principal lacuna documental está entre **atividades planejadas, execução efetiva e evidências produzidas**. O plano fornecido descreve as atividades, mas sua denominação de “Plano Executado” não comprova individualmente a execução de cada uma delas.
 
+<a id="assunto-ass-0028"></a>
 ## 6. Parecer preliminar
 
 | Dimensão | Situação |
@@ -470,30 +544,50 @@ A próxima avaliação que considero prioritária é a **análise de suficiênci
 
 Mesmo que todas as afirmações técnicas do relatório fossem verdadeiras, permaneceria a necessidade de demonstrar que as atividades planejadas eram capazes de produzir todos os resultados exigidos pelo pedido original.
 
+<a id="assunto-ass-0141"></a>
+**Assunto [pesquisa/rastreabilidade]: Registro de entrega da matriz comparativa**
+
 📦 **Files delivered** · 2026-12-28 01:38
 - 📎 **matriz-pedido-plano-relatorio.md** · 439df958eebf · MD
 
 ---
 
+<a id="msg-u-0002"></a>
+## MSG-U-0002 — Utilizador — posição 5 — responde a MSG-IA-0005 — 2026-12-28T02:03:14
+
 # you asked
 
 message time: 2026-12-28 02:03:14
 
+<a id="assunto-ass-0030"></a>
+**Assunto [arquitetura/projeto]: Finalidade do ambiente de desenvolvimento**
+
 O objetivo é criar a arquitetura do ambiente de desenvolvimento onde os agentes Codex e Claude Code, consomem o Contexto mínimo e suficiente. 
  
+<a id="assunto-ass-0031"></a>
+**Assunto [governanca/criterio-aprovacao-pesquisa]: Aprovação condicional pelo mapeamento da busca**
+
 A pesquisa feita, teve como escopo, identificar o funcionamento do mecanismo utilizado por Codex e por Claude Code, para buscar informações. 
 Se a pesquisa responde quais ferramentas são usadas e quais comandos são rodados por Codex e Claude Code, então está aprovada.
 
 ---
 
+<a id="msg-ia-0002"></a>
+## MSG-IA-0002 — IA — posição 6 — responde a MSG-U-0002 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0142"></a>
+**Assunto [governanca/criterio-aprovacao-pesquisa]: Aplicação do critério de busca**
 
 Vou conferir no relatório quais ferramentas e comandos ele identifica para cada agente e aplicar o critério de aprovação que você acabou de definir.
 
+<a id="assunto-ass-0032"></a>
 # Resultado da avaliação — PESQUISA APROVADA
 
 Considerando o critério de aprovação que você estabeleceu, a pesquisa atende à finalidade pretendida.
 
+<a id="assunto-ass-0033"></a>
 ## 1. Delimitação do escopo
 
 | Elemento | Definição |
@@ -504,6 +598,7 @@ Considerando o critério de aprovação que você estabeleceu, a pesquisa atende
 | **Critério de aprovação** | A pesquisa responde quais ferramentas e comandos são utilizados para buscar informações. |
 | **Situação** | **APROVADA** |
 
+<a id="assunto-ass-0034"></a>
 ## 2. Evidências que sustentam a aprovação
 
 A pesquisa apresenta o seguinte mapeamento.
@@ -521,8 +616,12 @@ Essas informações estão presentes no inventário e na estratégia de leitura 
 
 A matriz produzida anteriormente também classificou como documentadas todas as atomicidades diretamente relacionadas a esse objetivo, de A08 a A13. 
 
+<a id="assunto-ass-0143"></a>
+**Assunto [agentes/confirmacao-local]: Confirmação local ainda necessária**
+
 A identificação documental está atendida. A confirmação dos comandos efetivamente executados na sua instalação permanece uma questão de validação operacional.
 
+<a id="assunto-ass-0035"></a>
 ## 3. Posicionamento da pesquisa na arquitetura
 
 ```mermaid
@@ -554,6 +653,7 @@ flowchart TD
 
 **Verde** representa o conhecimento obtido pela pesquisa aprovada. **Azul** representa a próxima etapa do projeto.
 
+<a id="assunto-ass-0036"></a>
 ## 4. Consequência da aprovação
 
 A pesquisa passa a constituir uma fonte de conhecimento para a elaboração da arquitetura.
@@ -564,18 +664,27 @@ A minha avaliação anterior considerava o atendimento integral das 77 atomicida
 
 ---
 
+<a id="msg-u-0003"></a>
+## MSG-U-0003 — Utilizador — posição 7 — 2026-12-28T02:38:08
+
 # you asked
 
 message time: 2026-12-28 02:38:08
 
+<a id="assunto-ass-0037"></a>
 # Fonte Única de Verdade (SSOT): Obsidian Nativo no Ubuntu/WSL, Metadados YAML e Integração com VS Code, Claude Code e Codex
+
+<a id="assunto-ass-0038"></a>
+**Assunto [obsidian/integracao]: Abrangência do registro operacional**
 
 Este documento consolida, sem perda de conteúdo semântico, o estado operacional verificado do **Obsidian** nativo no Ubuntu/WSL (`davis@Serrmenho`, data de referência: **27/12/2026**), os fundamentos de metadados (`Properties`) e Busca Global, a convenção universal de links e títulos (Obsidian + VS Code + GitHub), a arquitetura de integração em sistema de arquivos `ext4` com **Claude Code** e **OpenAI Codex**, os templates técnicos, os *Slash Commands* e os scripts Python de migração.
 
 ---
 
+<a id="assunto-ass-0039"></a>
 ## 1. Ambiente Local Verificado no WSL (Ubuntu)
 
+<a id="assunto-ass-0040"></a>
 ### 1.1. Estado Final Consolidado
 
 | Atributo | Valor Verificado |
@@ -595,8 +704,10 @@ Este documento consolida, sem perda de conteúdo semântico, o estado operaciona
 
 ---
 
+<a id="assunto-ass-0041"></a>
 ### 1.2. Trilha Auditada de Execução e Evidências (Etapas 1 a 7)
 
+<a id="assunto-ass-0042"></a>
 #### Etapa 1: Diagnóstico Inicial do Método de Instalação e Versão
 
 **[Instruções]**
@@ -634,6 +745,7 @@ O status `ii` retornado por `dpkg -l` indica pacote instalado e configurado corr
 
 ---
 
+<a id="assunto-ass-0043"></a>
 #### Etapa 2: Inspeção Profunda de Metadados, Arquivos, Vaults e Processos
 
 **[Instruções]**
@@ -676,6 +788,7 @@ O Obsidian atualiza sua camada de interface baixando arquivos `.asar` em `~/.con
 
 ---
 
+<a id="assunto-ass-0044"></a>
 #### Etapa 3: Diagnóstico da Falha de Atualização e Download do `.deb` Oficial
 
 **[Instruções]**
@@ -726,6 +839,7 @@ A presença exclusiva de arquivos `.AppImage` em `~/Downloads` confirma o compor
 
 ---
 
+<a id="assunto-ass-0045"></a>
 #### Etapa 4: Upgrade do Pacote `.deb` e Limpeza de Arquivos Obsoletos
 
 **[Instruções]**
@@ -762,6 +876,7 @@ O comando `sudo apt install /tmp/obsidian_latest.deb` resolve dependências auto
 
 ---
 
+<a id="assunto-ass-0046"></a>
 #### Etapa 5: Configuração do `obsidian-cli` no `PATH` do WSL
 
 **[Instruções]**
@@ -795,6 +910,7 @@ Posicionar `/opt/Obsidian` no **final** do `PATH` (`$PATH:/opt/Obsidian`) preser
 
 ---
 
+<a id="assunto-ass-0047"></a>
 #### Etapa 6: Validação Prática da CLI, `jq`, Script de Relatório e `cron`
 
 **[Instruções]**
@@ -876,6 +992,9 @@ rm -f ~/obsidian-cron.log
 
 **[Conclusões]**
 
+<a id="assunto-ass-0144"></a>
+**Assunto [obsidian/linha-de-comando]: Formato do resultado de busca**
+
 - `obsidian-cli search ... format=json` retorna um **array JSON de strings** (caminhos de arquivo), não um array de objetos com chave `.path`.
 - O script `/home/davis/bin/obs-check.sh` está criado, executável e funcional.
 - O job agendado no `crontab` está instalado com guarda de processo ativo e log limpo.
@@ -886,6 +1005,7 @@ O erro de indexação do `jq` (`Cannot index string with string "path"`) confirm
 
 ---
 
+<a id="assunto-ass-0048"></a>
 #### Etapa 7: Persistência de Aliases e Ativação de `systemd` no WSL
 
 **[Instruções]**
@@ -951,8 +1071,10 @@ A verificação executada após `wsl --shutdown` e reabertura limpa do `wsl` eli
 
 ---
 
+<a id="assunto-ass-0049"></a>
 ## 2. Fundamentos do Obsidian: `include::`, Metadados e Busca Global
 
+<a id="assunto-ass-0050"></a>
 ### 2.1. O recurso `include::` (Dataview) versus Incorporação Nativa
 
 No Obsidian, a sintaxe `include::` **não é um recurso nativo**, mas sim um campo em linha (*inline field*) utilizado principalmente pelo plugin comunitário [Dataview][4] ou por templates e scripts personalizados.
@@ -961,6 +1083,7 @@ No Obsidian, a sintaxe `include::` **não é um recurso nativo**, mas sim um cam
 - **Usos comuns:** filtragem em tabelas/listas do Dataview (`WHERE include = true`) ou marcação para scripts externos de exportação e compilação de documentos.
 - **Incorporação nativa (*Embed*):** para exibir o conteúdo de uma nota dentro de outra sem plugins, usa-se exclamação antes do link: `![[Nome da Nota]]` (nota inteira) ou `![[Nome da Nota#Subtítulo]]` (seção específica).
 
+<a id="assunto-ass-0051"></a>
 ### 2.2. Metadados (`Properties` / Propriedades)
 
 Os metadados ficam em um bloco *YAML frontmatter* delimitado por `---` no início do arquivo e são exibidos como formulário editável:
@@ -970,6 +1093,7 @@ Os metadados ficam em um bloco *YAML frontmatter* delimitado por `---` no iníci
 - **Propriedades padrão:** `tags`, `aliases` e `cssclasses`.
 - **Gerenciamento global:** o painel *All properties* lista todos os metadados do cofre, mostra frequência de uso e permite renomear chaves em massa.
 
+<a id="assunto-ass-0052"></a>
 ### 2.3. Busca Global e Cruzamento com Metadados
 
 Acessada via `Ctrl + Shift + F`, a [Busca do Obsidian][5] indexa arquivos em tempo real:
@@ -993,8 +1117,10 @@ Para cruzar Busca Global com Propriedades, envolva chave e valor entre colchetes
 
 ---
 
+<a id="assunto-ass-0053"></a>
 ## 3. Padrão de Metadados YAML e Templates Técnicos
 
+<a id="assunto-ass-0054"></a>
 ### 3.1. Esquema YAML Base e Vocabulário Controlado
 
 ```yaml
@@ -1025,20 +1151,28 @@ aliases: []
 | `created` / `updated` | Data | Auditoria de atualização e revisão periódica. |
 | `tags` | Lista | Tópicos transversais (ex.: `seguranca`, `deploy`). Nunca duplicar o valor de `system` em `tags`. |
 
+<a id="assunto-ass-0145"></a>
+**Assunto [obsidian/consulta]: Auditoria de documentos por estado**
+
 **Consultas de auditoria na Busca Global:**
 
 - Documentos válidos de um sistema: `[system:pagamentos] [status:aprovado]`
 - Pendentes de revisão do usuário: `[owner:"@seu-usuario"] [status:rascunho OR em-revisao]`
 - ADRs ativos: `[type:adr] -[status:obsoleto]`
 
+<a id="assunto-ass-0319"></a>
+**Assunto [documentacao/metadados]: Vocabulário de propriedades técnicas**
+
 > **Vocabulário controlado:** use sempre letras minúsculas e hifens nos valores de `type`, `status` e `system` (ex.: `em-revisao`).
 
 ---
 
+<a id="assunto-ass-0055"></a>
 ### 3.2. Templates Completos (ADR, API e Requisitos)
 
 Salve os modelos na pasta de templates do cofre (ex.: `_templates/`). Com os plugins **Templates** ou **Templater**, `{{date}}` e `{{title}}` são preenchidos automaticamente.
 
+<a id="assunto-ass-0056"></a>
 #### Template de ADR (`template-adr.md`)
 
 ```markdown
@@ -1086,6 +1220,7 @@ O que foi decidido e por que essa abordagem resolve o problema melhor que as alt
 - **Negativas / Trade-offs:** complexidade adicional ou limitações aceitas.
 ```
 
+<a id="assunto-ass-0057"></a>
 #### Template de Especificação de API (`template-api.md`)
 
 ~~~markdown
@@ -1152,6 +1287,7 @@ Objetivo deste endpoint e regras de negócio principais.
 - [ ] Deve persistir o registro e disparar evento de auditoria.
 ~~~
 
+<a id="assunto-ass-0058"></a>
 #### Template de Requisitos (`template-requisito.md`)
 
 ```markdown
@@ -1207,8 +1343,10 @@ Como [perfil de usuário], quero [ação desejada] para que [benefício/valor de
 
 ---
 
+<a id="assunto-ass-0060"></a>
 ## 4. Convenção Universal de Links, Títulos, TOC e Notas Atômicas
 
+<a id="assunto-ass-0061"></a>
 ### 4.1. Compatibilidade Simultânea (Obsidian + VS Code + GitHub)
 
 Para funcionar nos três ambientes simultaneamente, os links internos devem seguir CommonMark / GFM com caminhos relativos, extensão `.md` explícita e nomes de arquivo em `kebab-case` (minúsculas, sem acentos, sem espaços):
@@ -1224,6 +1362,7 @@ Para funcionar nos três ambientes simultaneamente, os links internos devem segu
 
 **Recursos exclusivos do Obsidian (proibidos em documentação portável):** `[[Wikilinks]]`, referências de bloco (`#^id`), embeds de notas (`![[...]]`) e links de referência com rodapé (`[Texto][1]`).
 
+<a id="assunto-ass-0062"></a>
 ### 4.2. Regra de Precedência para Títulos, Âncoras (`#`) e TOC
 
 GitHub e VS Code convertem espaços de cabeçalhos em hifens (`#como-configurar`), enquanto o Obsidian preserva espaços como `%20`, mantém maiúsculas e `/`, e remove `:` (`#Como%20Configurar`). Para eliminar esse conflito sem sacrificar a legibilidade nem o consumo de tokens:
@@ -1232,17 +1371,20 @@ GitHub e VS Code convertem espaços de cabeçalhos em hifens (`#como-configurar`
 2. **Exceção para Âncora Cross-Plataforma (`#secao` obrigatória):** quando um link clicável direto para subtítulo precisar funcionar simultaneamente no Obsidian, VS Code e GitHub, escreva o cabeçalho referenciado como *slug puro* (tudo minúsculo, sem acentos, sem pontuação e com hifens, ex.: `## configuracao-inicial` -> `[Configuração](#configuracao-inicial)`).
 3. **Table of Contents (TOC):** não criar TOC manual por padrão; usar o índice nativo do GitHub e o painel *Outline* do VS Code e do Obsidian. Quando obrigatória, listar apenas `##` (H2) curtos ou em *slug puro*.
 
+<a id="assunto-ass-0063"></a>
 ### 4.3. Por que eliminar `%20` e como tratar Crases em Links
 
 - **Eliminação de `%20` (`kebab-case` nos nomes de arquivo):** evita divergência de âncoras, reduz alucinações de caminho e consumo de tokens na IA (`%20` gasta 2–3 tokens contra 1 do hífen), evita quebras em scripts Bash/WSL e melhora a legibilidade de *diffs* no Git.
 - **Links entre crases:** no Obsidian, `` `[[Nota]]` `` ou `` `[Texto](arquivo.md)` `` são tratados como código literal e ignorados pelo grafo e *backlinks*. Use crases apenas para caminhos de código ou exemplos sintáticos em arquivos de instrução (como `AGENTS.md`); em notas reais, nunca envolva links internos em crases.
 
+<a id="assunto-ass-0064"></a>
 ### 4.4. Configuração Nativa de Ambiente e Link Converter
 
 - **Obsidian (*Arquivos e links*):** `Usar [[Wikilinks]]` = Desativado | `Formato do novo link` = Caminho relativo ao arquivo | `Atualizar automaticamente links internos` = Ativado.
 - **VS Code:** `"markdown.updateLinksOnFileMove.enabled": "always"`.
 - **Conversão em massa de Wikilinks antigos:** usar o plugin [Obsidian Link Converter][6] (`ozntel`), já ativo no ambiente (`0.1.6`), com *Final Link Format* = `Relative`, executando `Link Converter: Convert all links in Vault to Markdown` pela Paleta de Comandos (`Ctrl + P`).
 
+<a id="assunto-ass-0065"></a>
 ### 4.5. Notas Atômicas (50–150 Linhas) e Padrão MOC
 
 Manter cada nota focada em um único assunto (50 a 150 linhas) evita o fenômeno *Lost in the Middle* em LLMs, reduz o consumo de tokens, permite roteamento cirúrgico por `paths:` e preserva a confiabilidade do campo `status` no Obsidian.
@@ -1253,17 +1395,35 @@ Manter cada nota focada em um único assunto (50 a 150 linhas) evita o fenômeno
 
 ---
 
+<a id="assunto-ass-0066"></a>
 ## 5. Arquitetura de Integração Nativa em `ext4` (Obsidian + VS Code + Claude Code + Codex)
 
 Como o Obsidian e todos os `14` vaults residem nativamente no Ubuntu/WSL (`ext4`, sob `/home/davis/...`), toda a ponte opera sem cruzamento Windows (`/mnt/c/`), com I/O nativo e permissões POSIX completas.
 
+<a id="assunto-ass-0067"></a>
 ### 5.1. Decomposição Semântica Atômica da Conexão em `ext4`
 
+<a id="assunto-ass-0129"></a>
+**Assunto [obsidian/estrutura-cofre]: Separação entre repositório e cofre**
+
 1. **Átomo 1 — Segregação Lógica em `ext4`:** o cofre do Obsidian (ex.: `~/obsidian-vault/projetos/davis`) e o repositório de código (`~/davis`) permanecem em diretórios distintos dentro de `/home/davis/`, eliminando overhead de ponte NTFS/ext4 e mantendo `.obsidian/` fora do código.
+
+<a id="assunto-ass-0130"></a>
+**Assunto [obsidian/links-simbolicos]: Espelhamento de documentação por links simbólicos**
+
 2. **Átomo 2 — Espelhamento Direto via Symlinks POSIX:** na raiz `~/davis`, criam-se dois links simbólicos apontando para a subpasta do projeto no cofre: `docs` (acesso geral de Codex, Claude Code e terminal) e `.claude/rules/obsidian-docs` (carregamento condicional por `paths:` no Claude Code), com sincronização *zero-latency* sobre o mesmo inode.
+
+<a id="assunto-ass-0131"></a>
+**Assunto [obsidian/estrutura-cofre]: Acesso do editor às duas pastas**
+
 3. **Átomo 3 — Autorização de Escopo via Multi-root Workspace:** o arquivo `davis.code-workspace` declara ambas as pastas em `"folders"` e ativa `"search.followSymlinks": true`, autorizando leitura/escrita na sandbox dos agentes e unificando a busca global do VS Code.
+
+<a id="assunto-ass-0132"></a>
+**Assunto [documentacao/versionamento]: Exclusões do Git na ponte local**
+
 4. **Átomo 4 — Blindagem via `.gitignore`:** `docs`, `.claude/rules/obsidian-docs` e `*.code-workspace` são listados no `.gitignore`, impedindo que caminhos absolutos locais (`/home/davis/...`) quebrem em outros ambientes ou pipelines de CI.
 
+<a id="assunto-ass-0068"></a>
 ### 5.2. Script de Configuração Nativa no Ubuntu/WSL (`setup-obsidian-bridge.sh`)
 
 ```bash
@@ -1314,9 +1474,14 @@ EOF
 echo "Integração concluída! Abra no VS Code com: code ${PROJECT_NAME}.code-workspace"
 ```
 
+<a id="assunto-ass-0069"></a>
 ### 5.3. Slash Commands do Claude Code (`.claude/commands/`)
 
+<a id="assunto-ass-0070"></a>
 #### `.claude/commands/implementar-doc.md`
+
+<a id="assunto-ass-0340"></a>
+**Assunto [documentacao/metadados]: Validação do estado pelo comando de implementação**
 
 ```markdown
 ---
@@ -1344,6 +1509,7 @@ Siga rigorosamente este fluxo antes e depois de escrever código:
    - Se houver checkboxes (`- [ ]`) nos critérios de aceite que foram validados pelos testes, marque-os como concluídos (`- [x]`).
 ```
 
+<a id="assunto-ass-0071"></a>
 #### `.claude/commands/documentar-codigo.md`
 
 ~~~markdown
@@ -1394,13 +1560,20 @@ Siga exatamente estas etapas para gerar a documentação técnica na pasta `docs
    - Salve via symlink `docs/` e retorne o caminho criado e um resumo do que precisa ser revisado.
 ~~~
 
+<a id="assunto-ass-0326"></a>
+**Assunto [documentacao/modelos/requisito]: Inspeção de critérios pendentes**
+
 **Auditoria rápida de critérios pendentes no WSL:**
 
 ```bash
 grep -rn "\- $$ $$" docs/ --include="*.md"
 ```
 
+<a id="assunto-ass-0072"></a>
 ### 5.4. `AGENTS.md` Consolidado (Codex + Claude Code)
+
+<a id="assunto-ass-0146"></a>
+**Assunto [documentacao/metadados]: Elegibilidade de especificações para implementação**
 
 ```markdown
 # Diretrizes de Documentação Técnica e Desenvolvimento Assistido por IA
@@ -1444,10 +1617,12 @@ Antes de implementar qualquer funcionalidade ou alterar arquivos em `src/`, loca
 
 ---
 
+<a id="assunto-ass-0073"></a>
 ## 6. Scripts Python de Migração e Padronização
 
 Todos os scripts percorrem o repositório inteiro (atravessando symlinks via `os.walk(..., followlinks=True)`), ignoram `.git`, `.obsidian`, `.venv`, `venv`, `node_modules` e `__pycache__`, e executam em modo **simulação (*dry-run*)** por padrão (use `--apply` para gravar).
 
+<a id="assunto-ass-0074"></a>
 ### 6.1. Conversão de Links de Referência para Inline (`convert_links.py`)
 
 Parser linha a linha sem regex que protege blocos de código (`` ``` `` / `~~~`), converte `[Texto](arquivo.md)[1]`, `[Texto (arquivo.md)][2]` e `` [Texto (`arquivo.md`)][3] `` preservando citações `§`, e remove apenas rodapés efetivamente utilizados.
@@ -1642,6 +1817,7 @@ EOF
 python3 convert_links.py
 ```
 
+<a id="assunto-ass-0075"></a>
 ### 6.2. Limpeza de Rótulos Redundantes e Seções Internas (`clean_labels.py`)
 
 Remove o nome do arquivo repetido dentro dos colchetes quando idêntico ao destino e move citações de seção (ex.: `§9.4`) para fora do link, ignorando blocos de código.
@@ -1717,6 +1893,7 @@ EOF
 python3 clean_labels.py
 ```
 
+<a id="assunto-ass-0076"></a>
 ### 6.3. Correção Unificada de Âncoras e Referências Soltas (`fix_all_links.py`)
 
 Sincroniza âncoras com os cabeçalhos reais de cada arquivo (preservando maiúsculas e `/`, removendo `:` e codificando espaços como `%20`), corrige âncoras hifenizadas e converte referências numéricas soltas (`[8]`, `[30]`) em `[[8]](url)`.
@@ -1987,6 +2164,7 @@ EOF
 python3 fix_all_links.py
 ```
 
+<a id="assunto-ass-0077"></a>
 ### 6.4. Renomeação para `kebab-case` com Atualização de Links (`rename_kebab.py`)
 
 Feche o Obsidian antes de rodar com `--apply` para evitar conflito com o indexador automático do aplicativo. Preserva `README.md`, `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md` e `LICENSE.md`.
@@ -2100,6 +2278,7 @@ python3 rename_kebab.py
 
 ---
 
+<a id="assunto-ass-0078"></a>
 ## 7. Referências
 
 - [Página Oficial do Obsidian][1]
@@ -2120,7 +2299,13 @@ python3 rename_kebab.py
 
 ---
 
+<a id="msg-ia-0003"></a>
+## MSG-IA-0003 — IA — posição 8 — responde a MSG-U-0003 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0079"></a>
+**Assunto [arquitetura/projeto]: Escolha da finalidade do documento operacional**
 
 [DEC:PRAG]
 
@@ -2134,35 +2319,67 @@ python3 rename_kebab.py
 
 ---
 
+<a id="msg-u-0004"></a>
+## MSG-U-0004 — Utilizador — posição 9 — responde a MSG-IA-0003 — 2026-12-28T02:38:59
+
 # you asked
 
 message time: 2026-12-28 02:38:59
+
+<a id="assunto-ass-0080"></a>
+**Assunto [arquitetura/projeto]: Seleção do projeto e das duas fontes**
 
 Projetar a arquitetura do ambiente de desenvolvimento utilizando este documento e a pesquisa aprovada como fontes.
 
 ---
 
+<a id="msg-ia-0004"></a>
+## MSG-IA-0004 — IA — posição 10 — responde a MSG-U-0004 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0150"></a>
+**Assunto [arquitetura/projeto]: Cruzamento das fontes do projeto**
 
 Vou cruzar o documento do Obsidian com a pesquisa aprovada e conferir na documentação oficial os pontos que afetam a busca e a leitura. A entrega será uma proposta de arquitetura em Markdown, com o fluxo dos dois agentes e critérios para testar se o contexto é suficiente.
 
+<a id="assunto-ass-0151"></a>
+**Assunto [obsidian/links-simbolicos]: Limitações das regras externas do Claude Code**
+
 Encontrei um ponto que muda o desenho da integração. A documentação do Claude Code informa que regras externas ligadas por atalho simbólico só carregam, após autorização, quando não têm `paths`. Vou manter o acervo no Obsidian e propor uma seleção explícita dos trechos da tarefa, comum aos dois agentes. genui{"citation":{"ref":"turn215045511view1"}}
+
+<a id="assunto-ass-0152"></a>
+**Assunto [obsidian/estrutura-cofre]: Coincidência dos caminhos locais**
 
 O texto identifica `/home/davis/davis` como cofre ativo e também usa `~/davis` como exemplo de repositório. Para a conta `davis`, os dois caminhos coincidem. Vou separar essas funções no projeto e marcar os novos caminhos como sugestões, sem mover arquivos.
 
+<a id="assunto-ass-0153"></a>
+**Assunto [contexto/selecao]: Distinção entre acesso, retorno e consumo**
+
 A proposta já separa o que fica disponível na pasta, o que as ferramentas devolvem ao agente e os tokens contabilizados. Vou testar a lógica de seleção com dados fictícios, incluindo ID duplicado, dependência ausente e versão alterada. Esses testes não acessam seu cofre.
+
+<a id="assunto-ass-0154"></a>
+**Assunto [contexto/simulacao]: Comportamento simulado do seletor**
 
 Os nove casos da simulação produziram as respostas esperadas. No caso básico, o seletor entregou três trechos. Quando faltou uma dependência ou o orçamento ficou pequeno demais, ele bloqueou a seleção incompleta. Ainda faltam os ensaios nas extensões reais para medir tokens e confirmar o isolamento.
 
+<a id="assunto-ass-0155"></a>
+**Assunto [arquitetura/entrega]: Preparação das notas e do documento consolidado**
+
 O desenho e as 15 partes da proposta estão montados. Estou conferindo a leitura do PDF e os links entre as notas do Obsidian. Também vou incluir no pacote os dados fictícios e o modelo da simulação, para que os resultados possam ser reproduzidos.
 
+<a id="assunto-ass-0081"></a>
 # Arquitetura do ambiente de desenvolvimento — v0.1.0
 
 Projetei a arquitetura utilizando o documento do Obsidian e a pesquisa aprovada sobre os mecanismos de busca e leitura do Codex e do Claude Code.
 
 **O componente central da proposta é um seletor local de contexto**, responsável por identificar, selecionar e disponibilizar as informações pertinentes à tarefa antes da execução pelos agentes.
 
+<a id="assunto-ass-0082"></a>
 ## 1. Arquitetura proposta
+
+<a id="assunto-ass-0343"></a>
+**Assunto [contexto/selecao]: Entradas do seletor local**
 
 ```mermaid
 flowchart TD
@@ -2197,6 +2414,7 @@ flowchart TD
     style K fill:#fef3c7,stroke:#d97706,color:#000
 ```
 
+<a id="assunto-ass-0083"></a>
 ## 2. Responsabilidades dos componentes
 
 | Componente | Responsabilidade |
@@ -2210,6 +2428,7 @@ flowchart TD
 | Verificador independente | Conferência das alterações, testes e evidências. |
 | Usuário | Autoridade sobre decisões, aprovações e incorporação das alterações. |
 
+<a id="assunto-ass-0084"></a>
 ## 3. Estratégia de consumo de contexto
 
 A arquitetura estabelece três níveis de disponibilização de informações.
@@ -2220,8 +2439,12 @@ A arquitetura estabelece três níveis de disponibilização de informações.
 | **N1** | Objetivo, escopo, restrições e índice da tarefa | Por tarefa |
 | **N2** | Requisitos, decisões, contratos, critérios e trechos de código pertinentes | Sob demanda |
 
+<a id="assunto-ass-0156"></a>
+**Assunto [obsidian/links-simbolicos]: Seleção explícita de documentos para os agentes**
+
 Uma decisão importante da proposta é substituir o espelhamento integral do cofre em `.claude/rules/` pela seleção explícita de documentos. A documentação oficial do Claude Code estabelece limitações para regras externas vinculadas por links simbólicos quando possuem `paths`. ([code.claude.com](https://code.claude.com/docs/en/memory?utm_source=chatgpt.com))
 
+<a id="assunto-ass-0085"></a>
 ## 4. Documentação produzida
 
 | Arquivo | Conteúdo |
@@ -2232,6 +2455,7 @@ Uma decisão importante da proposta é substituir o espelhamento integral do cof
 
 O pacote modular foi preparado para utilização no Obsidian e no VS Code.
 
+<a id="assunto-ass-0086"></a>
 ## 5. Estado atual
 
 | Item | Situação |
@@ -2249,6 +2473,9 @@ Os nove ensaios utilizaram dados fictícios. Nenhuma alteração foi realizada n
 
 **A arquitetura está em estado de proposta para revisão**, preservando sua autoridade sobre a aprovação das decisões arquiteturais.
 
+<a id="assunto-ass-0157"></a>
+**Assunto [arquitetura/entrega]: Registro dos arquivos da arquitetura**
+
 📦 **Files delivered** · 2026-12-28 02:51
 - 📎 **arquitetura-contexto-minimo.pdf** · entregas · PDF
 - 📎 **arquitetura-contexto-minimo.md** · entregas · MD
@@ -2256,16 +2483,28 @@ Os nove ensaios utilizaram dados fictícios. Nenhuma alteração foi realizada n
 
 ---
 
+<a id="msg-u-0006"></a>
+## MSG-U-0006 — Utilizador — posição 11 — 2026-12-28T06:19:45
+
 # you asked
 
 message time: 2026-12-28 06:19:45
+
+<a id="assunto-ass-0158"></a>
+**Assunto [arquitetura/impacto]: Impacto da governança dos repositórios**
 
 @GitHub - Arquitetura Repo 
 Leia o conteúdo do arquivo anexado e analise o impacto gerado na arquitetura proposta
 
 ---
 
+<a id="msg-ia-0006"></a>
+## MSG-IA-0006 — IA — posição 12 — responde a MSG-U-0006 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0159"></a>
+**Assunto [arquitetura/impacto]: Conflito com o local de execução proposto**
 
 Vou ler o anexo e compará-lo com a proposta v0.1.0, indicando quais decisões permanecem válidas, quais precisam de ajuste e o que muda para o Codex e o Claude Code.
 
@@ -2273,12 +2512,14 @@ O anexo distingue o desenho escolhido para o CEPRAEA BEACH PRO daquilo que foi c
 
 Conferi a matriz do anexo. As 11 tarefas formam 29 dependências sem ciclos. Também encontrei quatro identificadores de navegação repetidos em seções diferentes. Isso afeta diretamente como o seletor localiza o trecho certo para cada agente.
 
+<a id="assunto-ass-0160"></a>
 # Análise de impacto na arquitetura proposta
 
 **Documento analisado:** *GitHub - Arquitetura Repo.docx*  
 **Arquitetura avaliada:** `ARQ-CMS-000`, versão 0.1.0, de 28/12/2026.  
 **Resultado:** impacto arquitetural alto, com necessidade de revisão antes da implantação.
 
+<a id="assunto-ass-0161"></a>
 ## 1. Parecer executivo
 
 O documento anexado altera significativamente a arquitetura proposta porque apresenta decisões anteriores sobre **onde os agentes devem executar, quais informações podem acessar, quem pode autorizar alterações e como os resultados devem ser verificados**.
@@ -2299,12 +2540,14 @@ Identifiquei três consequências principais.
 
 ---
 
+<a id="assunto-ass-0162"></a>
 ## 2. Decisões identificadas no documento anexado
 
 O arquivo contém 7.602 parágrafos e 86 tabelas, incluindo decisões humanas, propostas de IA, transcrições de conversas, resultados de ensaios e pareceres técnicos.
 
 Essas categorias possuem diferentes níveis de autoridade.
 
+<a id="assunto-ass-0163"></a>
 ### 2.1. Decisões com manifestação explícita do usuário
 
 | ID da fonte | Data | Decisão identificada |
@@ -2320,6 +2563,7 @@ O registro `F2-M075` contém uma manifestação particularmente relevante.
 
 Essa manifestação sustenta a escolha arquitetural e preserva a exigência de comprovação técnica.
 
+<a id="assunto-ass-0164"></a>
 ### 2.2. Estado de homologação
 
 O parecer de consolidação de 10/11/2026 estabelece expressamente que a arquitetura integral permanecia **não homologada**.
@@ -2338,6 +2582,7 @@ Portanto, a revisão da arquitetura precisa respeitar as decisões registradas e
 
 ---
 
+<a id="assunto-ass-0165"></a>
 ## 3. Matriz de impacto sobre a arquitetura v0.1.0
 
 A arquitetura anterior possui oito decisões estruturantes, identificadas de D01 a D08. 
@@ -2360,6 +2605,7 @@ Adotei quatro classificações para avaliar o impacto.
 | D07 | Medir suficiência e consumo por agente | 🟢 Preservado | Executar as comparações também no ambiente remoto de destino. | C6, RF-12 |
 | D08 | Manter índice reconstruível | 🟡 Moderado | Integrar os relacionamentos de rastreabilidade e preservar as fontes oficiais de cada informação. | R2, RF-16, RNF-04 |
 
+<a id="assunto-ass-0166"></a>
 ### Resultado consolidado
 
 | Classificação | Quantidade |
@@ -2374,8 +2620,10 @@ Seis das oito decisões precisam de alguma adaptação. Essa contagem representa
 
 ---
 
+<a id="assunto-ass-0167"></a>
 # 4. Impactos estruturais identificados
 
+<a id="assunto-ass-0168"></a>
 ## 4.1. IMP-001 — Local de execução dos agentes
 
 **Severidade crítica.**
@@ -2390,6 +2638,7 @@ O documento anexado registra uma decisão anterior motivada por problemas concre
 - Falhas observadas nos mecanismos locais de isolamento.
 - Possibilidade de alteração dos mecanismos de controle pelos agentes.
 
+<a id="assunto-ass-0169"></a>
 ### Consequência arquitetural
 
 O WSL continua adequado para atividades de autoria, organização e preparação documental. A execução dos agentes deve ser reposicionada conforme a decisão registrada sobre o Codespaces, condicionada à comprovação de seu funcionamento.
@@ -2411,6 +2660,7 @@ Essa distribuição constitui uma recomendação de integração, ainda sujeita 
 
 ---
 
+<a id="assunto-ass-0170"></a>
 ## 4.2. IMP-002 — Codespaces e Contexto Mínimo
 
 **Severidade crítica.**
@@ -2439,6 +2689,7 @@ O documento anexado amplia a necessidade de verificar os três.
 
 ---
 
+<a id="assunto-ass-0171"></a>
 ## 4.3. IMP-003 — Fonte Única de Verdade
 
 **Severidade alta.**
@@ -2463,6 +2714,7 @@ A revisão precisa estabelecer uma fonte competente para cada categoria de infor
 | Resultado das verificações | GitHub Checks e registros de execução |
 | Aceite funcional | Usuário |
 
+<a id="assunto-ass-0172"></a>
 ### Consequência para o Obsidian
 
 O Obsidian permanece como interface de produção, organização e exploração do conhecimento de engenharia.
@@ -2473,6 +2725,7 @@ A arquitetura deverá evitar que uma regra possua duas versões vigentes diverge
 
 ---
 
+<a id="assunto-ass-0173"></a>
 ## 4.4. IMP-004 — Transferência do contexto para os agentes
 
 **Severidade alta.**
@@ -2487,6 +2740,7 @@ O histórico `F3-M045` já apresenta uma decisão compatível com esse objetivo.
 
 O mecanismo de seleção da v0.1.0 permite aperfeiçoar essa abordagem mediante a preparação de um conjunto reduzido de informações.
 
+<a id="assunto-ass-0174"></a>
 ### Fluxo recomendado
 
 ```mermaid
@@ -2516,6 +2770,7 @@ O agente receberia somente o conjunto autorizado para a tarefa.
 
 A seleção integral, as justificativas de inclusão e os registros de aprovação permaneceriam fora da área controlada pelo agente.
 
+<a id="assunto-ass-0175"></a>
 ### Risco encontrado no documento
 
 O parecer técnico identifica uma configuração de inicialização que referencia a variável `GOVERNANCE_READ_TOKEN` para recuperar regras do Repositório B.
@@ -2528,6 +2783,7 @@ O mecanismo de transferência deverá evitar conceder aos agentes acesso direto 
 
 ---
 
+<a id="assunto-ass-0176"></a>
 ## 4.5. IMP-005 — Rastreabilidade bidirecional e seleção de contexto
 
 **Severidade alta.**
@@ -2569,6 +2825,7 @@ flowchart TD
     V -.-> S
 ```
 
+<a id="assunto-ass-0177"></a>
 ### Aplicação ao Contexto Mínimo e Suficiente
 
 Ao iniciar uma tarefa, o seletor poderá recuperar de maneira dirigida:
@@ -2591,6 +2848,7 @@ Por exemplo, o histórico completo de uma decisão pode continuar disponível pa
 
 ---
 
+<a id="assunto-ass-0178"></a>
 ## 4.6. IMP-006 — Problema concreto de identificação encontrado no anexo
 
 Durante a análise, identifiquei uma inconsistência relevante para o funcionamento do seletor proposto.
@@ -2612,6 +2870,7 @@ Se o agente solicitar `NAV-ARCH-001`, qual conteúdo deverá receber?
 
 A v0.1.0 já prevê o bloqueio de identidades ambíguas, mas sua convenção precisa abranger também as unidades internas dos documentos consolidados.
 
+<a id="assunto-ass-0179"></a>
 ### Ajuste recomendado
 
 Utilizar uma identidade composta para localizar a unidade.
@@ -2629,6 +2888,7 @@ Os identificadores históricos podem ser preservados mediante a qualificação d
 
 ---
 
+<a id="assunto-ass-0180"></a>
 ## 4.7. IMP-007 — Verificação independente
 
 **Severidade alta.**
@@ -2647,6 +2907,7 @@ O documento anexado fornece uma arquitetura específica para implementar essa se
 
 O GitHub permite exigir que uma verificação seja emitida por uma aplicação específica e esteja associada à revisão de código pertinente. ([docs.github.com](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks?utm_source=chatgpt.com))
 
+<a id="assunto-ass-0181"></a>
 ### Problema concreto
 
 O parecer registra que:
@@ -2662,6 +2923,7 @@ Esse é um ponto bloqueante para a homologação integral.
 
 ---
 
+<a id="assunto-ass-0182"></a>
 # 5. Impacto no planejamento de implantação
 
 O documento anexado registra um planejamento de implantação composto por 11 tarefas distribuídas entre os dois repositórios.
@@ -2678,6 +2940,7 @@ Reconstruí e conferi as dependências descritas na matriz R7.
 
 A consistência da matriz documental foi verificada nesta análise. O cadastro efetivo dessas relações no GitHub permanece fora da comprovação realizada.
 
+<a id="assunto-ass-0183"></a>
 ## 5.1. Relação entre as tarefas existentes e a arquitetura proposta
 
 | ID | Tarefa registrada | Impacto sobre o Contexto Mínimo e Suficiente |
@@ -2700,6 +2963,7 @@ Os ensaios de consumo de tokens e suficiência precisam ser incorporados ao plan
 
 ---
 
+<a id="assunto-ass-0184"></a>
 # 6. Arquitetura resultante da análise de impacto
 
 O desenho abaixo representa a integração que considero tecnicamente pertinente entre os três conjuntos de informações fornecidos.
@@ -2709,6 +2973,9 @@ O desenho abaixo representa a integração que considero tecnicamente pertinente
 - Documento de governança e arquitetura dos repositórios GitHub.
 
 **Estado do desenho abaixo — proposta de integração, pendente de aprovação.**
+
+<a id="assunto-ass-0334"></a>
+**Assunto [governanca/autoridade]: Planejamento orientado pelo utilizador**
 
 ```mermaid
 flowchart TD
@@ -2783,6 +3050,7 @@ flowchart TD
     EN -->|"Evidências"| IS
 ```
 
+<a id="assunto-ass-0185"></a>
 ### Responsabilidade de cada camada
 
 | Camada | Pergunta que responde |
@@ -2796,6 +3064,7 @@ flowchart TD
 
 ---
 
+<a id="assunto-ass-0186"></a>
 # 7. O que ainda precisa ser verificado e validado
 
 A integração das arquiteturas exige avaliações independentes.
@@ -2819,6 +3088,7 @@ Os nove ensaios de mesa registrados na v0.1.0 permanecem úteis para o mecanismo
 
 ---
 
+<a id="assunto-ass-0187"></a>
 # 8. Elementos que não devem ser incorporados automaticamente
 
 O arquivo também contém propostas adicionais que precisam conservar seu estado de origem.
@@ -2836,6 +3106,7 @@ Essa distinção é particularmente importante porque o arquivo consolida uma ex
 
 ---
 
+<a id="assunto-ass-0188"></a>
 # 9. Conclusão
 
 | Questão | Parecer |
@@ -2849,6 +3120,7 @@ Essa distinção é particularmente importante porque o arquivo consolida uma ex
 | A v0.1.0 está pronta para implantação no CEPRAEA BEACH PRO? | **Ainda não.** |
 | A arquitetura GitHub está integralmente homologada segundo o anexo? | **Não.** |
 
+<a id="assunto-ass-0189"></a>
 ## Recomendação arquitetural
 
 Recomendo preservar a v0.1.0 como proposta do **subsistema de gestão do Contexto Mínimo e Suficiente**, incorporando-o à arquitetura mais abrangente de desenvolvimento e governança do CEPRAEA BEACH PRO.
@@ -2864,13 +3136,22 @@ E que o resultado produzido precisa ser submetido a verificação independente, 
 
 **O objetivo arquitetural passa a reunir minimização de contexto, suficiência de conhecimento, limitação de privilégios e comprovação independente dos resultados.**
 
+<a id="assunto-ass-0190"></a>
+**Assunto [governanca/homologacao]: Alcance documental da análise de impacto**
+
 Esta análise não alterou a arquitetura v0.1.0, os repositórios ou as configurações existentes. O estado operacional atual do GitHub também não foi reinspecionado. As conclusões sobre sua implantação respeitam os limites das evidências registradas no anexo.
 
 ---
 
+<a id="msg-u-0007"></a>
+## MSG-U-0007 — Utilizador — posição 13 — 2026-12-28T09:35:05
+
 # you asked
 
 message time: 2026-12-28 09:35:05
+
+<a id="assunto-ass-0191"></a>
+**Assunto [agentes/comparacao]: Conjunto de imagens anexadas**
 
 ![image(8).webp](https://chatgpt.com/backend-api/estuary/content?id=file_00000000bfc8920ea0374341754ca48f&ts=499656&p=fsns&cid=1&sig=2ef57ffe946cce27b9457056ec80ad2fee3a4d2f4f36ea29a1ff27a230691fa2&v=0)
 
@@ -2898,7 +3179,13 @@ message time: 2026-12-28 09:35:05
 
 ---
 
+<a id="msg-ia-0007"></a>
+## MSG-IA-0007 — IA — posição 14 — responde a MSG-U-0007 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0087"></a>
+**Assunto [agentes/comparacao]: Alternativas para análise dos gráficos**
 
 [DEC:PRAG]
 
@@ -2912,15 +3199,27 @@ Qual resultado você pretende obter com os 12 gráficos da Artificial Analysis?
 
 ---
 
+<a id="msg-u-0008"></a>
+## MSG-U-0008 — Utilizador — posição 15 — responde a MSG-IA-0007 — 2026-12-28T11:51:35
+
 # you asked
 
 message time: 2026-12-28 11:51:35
+
+<a id="assunto-ass-0192"></a>
+**Assunto [agentes/comparacao]: Escolha de um parecer integrado**
 
 **Realizar todas as análises anteriores**, integrando os resultados em um único parecer técnico.
 
 ---
 
+<a id="msg-ia-0008"></a>
+## MSG-IA-0008 — IA — posição 16 — responde a MSG-U-0008 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0193"></a>
+**Assunto [agentes/comparacao]: Diferenças entre configurações de esforço**
 
 Vou conferir os 12 gráficos e a metodologia da Artificial Analysis, depois cruzar os resultados com a arquitetura v0.1.0. O parecer vai separar o que os testes externos mostram do que ainda precisa ser medido no seu VS Code.
 
@@ -2928,18 +3227,26 @@ Encontrei um ponto importante nos gráficos. A configuração do Codex com GPT�
 
 A tabela da Artificial Analysis trouxe um dado que muda a comparação. No Claude Code, os níveis Max e Xhigh do Opus 5.6 aparecem com 60 pontos, mas usam 21,9 e 4,51 milhões de tokens por tarefa. As notas por tipo de tarefa também mudam. Vou incluir no parecer como testar o nível de esforço separadamente da seleção de documentos.
 
+<a id="assunto-ass-0194"></a>
+**Assunto [agentes/custos]: Divergência de moedas nos gráficos**
+
 Conferi os rótulos das 12 capturas. Nos gráficos de custo, o subtítulo indica USD e algumas barras exibem R$. Para evitar uma conversão indevida, usei os valores em dólares da tabela original e mantive as franquias das suas assinaturas como uma medida separada.
+
+<a id="assunto-ass-0195"></a>
+**Assunto [contexto/experimento]: Risco de regressão por tipo de tarefa**
 
 O parecer já reúne a comparação, as oito decisões da arquitetura e o protocolo de validação. Na revisão final, estou conferindo se os critérios detectam dois erros que poderiam dar uma falsa impressão de economia, contar o cache duas vezes e deixar a média esconder uma tarefa que passou a falhar.
 
 A revisão confirmou que a mesma pontuação geral pode esconder perdas em tarefas específicas. Incluí um exemplo de como detectar essa regressão e uma página que liga as buscas dos agentes às evidências que o ambiente precisa guardar.
 
+<a id="assunto-ass-0196"></a>
 # Parecer técnico integrado
 
 Consolidei as análises em um único documento de 10 páginas, considerando as 12 capturas da Artificial Analysis, a pesquisa aprovada, a arquitetura v0.1.0 e a governança dos repositórios GitHub.
 
 **[](sandbox:/workspace/scratch/439df958eebf/parecer-work/output/pdf/parecer-contexto-codex-claude-code.pdf)**
 
+<a id="assunto-ass-0197"></a>
 ## 1. Principais resultados
 
 Comparação das configurações de esforço máximo publicadas pela Artificial Analysis. ([artificialanalysis.ai](https://artificialanalysis.ai/agents/coding-agents/comparisons/claude-code-vs-codex?utm_source=chatgpt.com))
@@ -2953,8 +3260,12 @@ Comparação das configurações de esforço máximo publicadas pela Artificial 
 | Turnos por tarefa | 90,2 | 69,9 |
 | Custo estimado de API | US$ 6,20 | US$ 10,92 |
 
+<a id="assunto-ass-0198"></a>
+**Assunto [agentes/comparacao]: Variação de consumo por esforço do Claude Code**
+
 O resultado mais relevante para a arquitetura está na comparação entre diferentes níveis de esforço do próprio Claude Code. A configuração Xhigh consumiu **79,4% menos tokens** que a Max, mantendo os mesmos 60 pontos no índice agregado, embora com diferenças de desempenho entre os tipos de tarefa. ([artificialanalysis.ai](https://artificialanalysis.ai/agents/coding-agents/comparisons/claude-code-vs-codex?utm_source=chatgpt.com))
 
+<a id="assunto-ass-0199"></a>
 ## 2. Impacto na arquitetura proposta
 
 | Decisão arquitetural | Parecer |
@@ -2968,6 +3279,7 @@ O resultado mais relevante para a arquitetura está na comparação entre difere
 | D07 — Medição de consumo e suficiência | **Revisar** |
 | D08 — Índice reconstruível | Aprimorar |
 
+<a id="assunto-ass-0200"></a>
 ## 3. Veredito técnico
 
 **Recomendo preservar a arquitetura de Contexto Mínimo e Suficiente e revisar seu método de validação experimental.**
@@ -2980,21 +3292,36 @@ O parecer propõe avaliar separadamente três variáveis que podem influenciar o
 
 Também apresenta um protocolo experimental com 12 tarefas reproduzíveis e critérios revisados para VAL-10 e VAL-11.
 
+<a id="assunto-ass-0201"></a>
+**Assunto [contexto/efeito-tokens-acuracia]: Economia local ainda sem comprovação**
+
 **A economia de tokens proporcionada pela arquitetura permanece uma hipótese pendente de comprovação local.** Os gráficos externos fundamentam as recomendações, mas os ensaios no seu VS Code ainda precisam ser realizados.
 
 Nenhuma configuração, repositório ou decisão arquitetural foi alterada. O parecer permanece sujeito à sua aprovação.
+
+<a id="assunto-ass-0202"></a>
+**Assunto [agentes/comparacao]: Registro do arquivo do parecer**
 
 📦 **Files delivered** · 2026-12-28 12:06
 - 📎 **parecer-contexto-codex-claude-code.pdf** · pdf · PDF
 
 ---
 
+<a id="msg-u-0009"></a>
+## MSG-U-0009 — Utilizador — posição 17 — 2026-12-28T15:39:57
+
 # you asked
 
 message time: 2026-12-28 15:39:57
 
+<a id="assunto-ass-0203"></a>
+**Assunto [grafo/rastreabilidade]: Análise do diagrama de vínculos**
+
 analise o diagrama abaixo:&#x20;
 
+
+<a id="assunto-ass-0204"></a>
+**Assunto [grafo/reciprocidade]: Auditoria dos vínculos recíprocos**
 
 ```
 flowchart TB
@@ -3158,14 +3485,25 @@ flowchart TB
 
 ---
 
+<a id="msg-ia-0009"></a>
+## MSG-IA-0009 — IA — posição 18 — responde a MSG-U-0009 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0207"></a>
+**Assunto [grafo/auditoria]: Teste dos limites da reciprocidade**
 
 Vou conferir quais vínculos o diagrama permite e testar a regra da Etapa 7 com exemplos válidos e inválidos. O ponto central é descobrir quais falhas poderiam passar pela auditoria mesmo com os dois sentidos do vínculo presentes.
 
+<a id="assunto-ass-0208"></a>
+**Assunto [grafo/alcance]: Expansão a partir de um requisito**
+
 Encontrei um efeito importante para o contexto mínimo. Partindo de `REQ` e seguindo todos os vínculos nos dois sentidos, bastam dois passos para alcançar os 15 tipos da cadeia principal. Isso mostra por que o agente precisa distinguir o que pode consultar do que precisa ler para a tarefa.
 
+<a id="assunto-ass-0093"></a>
 # Parecer técnico — Análise do diagrama de rastreabilidade bidirecional
 
+<a id="assunto-ass-0094"></a>
 ## 1. Identificação da arquitetura representada
 
 O diagrama representa um **modelo de conhecimento estruturado por registros e relacionamentos semânticos bidirecionais**, associado a um mecanismo de auditoria de integridade.
@@ -3184,10 +3522,12 @@ Entretanto, existem lacunas que impedem considerar o diagrama uma especificaçã
 
 ---
 
+<a id="assunto-ass-0095"></a>
 ## 2. Análise estrutural
 
 Realizei uma verificação programática das relações declaradas no diagrama.
 
+<a id="assunto-ass-0096"></a>
 ### 2.1. Inventário quantitativo
 
 | Elemento | Quantidade |
@@ -3205,6 +3545,7 @@ As 44 combinações resultam da interpretação de que cada origem conectada a u
 
 Essa interpretação precisa ser confirmada pela convenção normativa.
 
+<a id="assunto-ass-0097"></a>
 ### 2.2. Matriz das relações permitidas
 
 | ID | Relacionamento | Origem | Destino | Combinações |
@@ -3225,8 +3566,10 @@ Essa interpretação precisa ser confirmada pela convenção normativa.
 
 ---
 
+<a id="assunto-ass-0098"></a>
 ## 3. Análise da reciprocidade obrigatória
 
+<a id="assunto-ass-0099"></a>
 ### 3.1. Correção conceitual
 
 A exigência de reciprocidade é adequada para permitir a recuperação bidirecional do conhecimento.
@@ -3250,6 +3593,7 @@ $$
 
 Em que $r^{-1}$ representa o relacionamento inverso previamente definido.
 
+<a id="assunto-ass-0100"></a>
 ### 3.2. Verificação experimental da Etapa 7
 
 Simulei oito cenários com registros fictícios, aplicando exclusivamente a regra de correspondência recíproca descrita no diagrama.
@@ -3271,8 +3615,10 @@ A simulação verifica a lógica proposta. Nenhum validador real do projeto foi 
 
 ---
 
+<a id="assunto-ass-0101"></a>
 ## 4. Lacunas semânticas identificadas
 
+<a id="assunto-ass-0102"></a>
 ### 4.1. Relações diferentes entre os mesmos registros
 
 Identifiquei dois pares de tipos que admitem mais de um relacionamento direto.
@@ -3286,6 +3632,7 @@ Isso exige que o relacionamento seja identificado pelo conjunto completo de orig
 
 Um validador que confira apenas os IDs relacionados poderá aprovar vínculos semanticamente incorretos.
 
+<a id="assunto-ass-0103"></a>
 ### 4.2. Ausência de ligação explícita entre verificação, validação e evidência
 
 O diagrama estabelece que uma ação pode produzir evidência.
@@ -3312,6 +3659,7 @@ O modelo atual permite registrar que uma verificação ocorreu sem estabelecer d
 
 Isso afeta especialmente o requisito **A31.13**, referente à prevenção de falsas declarações de conclusão pelos agentes.
 
+<a id="assunto-ass-0104"></a>
 ### 4.3. Ausência de cardinalidade
 
 Cardinalidade significa a quantidade mínima e máxima de relacionamentos que um registro deve possuir.
@@ -3327,6 +3675,7 @@ O diagrama não responde objetivamente às seguintes questões.
 
 Sem essas definições, os agentes ainda precisam tomar decisões interpretativas durante a produção dos registros.
 
+<a id="assunto-ass-0105"></a>
 ### 4.4. Ausência de um dicionário semântico
 
 Os identificadores aparecem sem definições normativas no próprio diagrama.
@@ -3348,6 +3697,7 @@ As expansões das siglas acima são interpretações adotadas para esta análise
 
 ---
 
+<a id="assunto-ass-0106"></a>
 ## 5. Análise dos ciclos do grafo
 
 A cadeia lógica principal contém ciclos mesmo quando considerados exclusivamente os relacionamentos diretos.
@@ -3386,8 +3736,10 @@ Uma pesquisa recursiva também precisa registrar os elementos já visitados para
 
 ---
 
+<a id="assunto-ass-0107"></a>
 # 6. Impacto na arquitetura de Contexto Mínimo e Suficiente
 
+<a id="assunto-ass-0108"></a>
 ## 6.1. A descoberta mais relevante da análise
 
 Simulei uma busca iniciada em um requisito (`REQ`), permitindo percorrer todos os relacionamentos diretos e inversos da cadeia principal.
@@ -3416,6 +3768,9 @@ Isso revela um risco arquitetural importante.
 
 Se Codex e Claude Code receberem a instrução de consultar recursivamente todos os registros relacionados, a própria rastreabilidade bidirecional poderá ampliar excessivamente o contexto consumido.
 
+<a id="assunto-ass-0209"></a>
+**Assunto [grafo/recuperacao]: Critérios de travessia e entrega**
+
 A arquitetura precisa separar explicitamente:
 
 - Relacionamentos existentes.
@@ -3423,6 +3778,7 @@ A arquitetura precisa separar explicitamente:
 - Relacionamentos obrigatórios para determinada tarefa.
 - Conteúdos efetivamente entregues ao agente.
 
+<a id="assunto-ass-0109"></a>
 ## 6.2. Arquitetura de recuperação recomendada
 
 ```mermaid
@@ -3461,6 +3817,7 @@ Esse desenho é compatível com a divulgação progressiva investigada anteriorm
 
 ---
 
+<a id="assunto-ass-0110"></a>
 ## 7. Ampliação recomendada da auditoria da Etapa 7
 
 A reciprocidade deve integrar uma auditoria composta por verificações independentes.
@@ -3486,6 +3843,7 @@ Os identificadores e controles acima constituem uma proposta para avaliação.
 
 ---
 
+<a id="assunto-ass-0111"></a>
 ## 8. Impacto nas decisões arquiteturais anteriores
 
 | Decisão | Impacto do diagrama | Recomendação |
@@ -3501,6 +3859,7 @@ Os identificadores e controles acima constituem uma proposta para avaliação.
 
 ---
 
+<a id="assunto-ass-0112"></a>
 # 9. Parecer técnico conclusivo
 
 | Dimensão avaliada | Resultado |
@@ -3515,6 +3874,9 @@ Os identificadores e controles acima constituem uma proposta para avaliação.
 | Controle do consumo de contexto | Pendente de especificação e ensaio |
 | Homologação operacional | Não demonstrada |
 
+<a id="assunto-ass-0210"></a>
+**Assunto [grafo/auditoria]: Condições para adoção do modelo semântico**
+
 **Recomendo aproveitar o diagrama como base do modelo semântico de rastreabilidade da arquitetura.**
 
 Antes de sua adoção normativa, considero prioritário especificar cinco componentes.
@@ -3525,26 +3887,42 @@ Antes de sua adoção normativa, considero prioritário especificar cinco compon
 4. Política de recuperação seletiva por natureza da tarefa.
 5. Contrato de produção, armazenamento e verificação das evidências.
 
+<a id="assunto-ass-0211"></a>
+**Assunto [grafo/recuperacao]: Recuperação seletiva com histórico completo**
+
 A principal conclusão desta análise é que **a rastreabilidade deve ser abrangente, enquanto a recuperação do conhecimento deve ser seletiva**.
 
 Essa separação permite preservar a capacidade de reconstruir toda a cadeia lógica de uma decisão, inclusive anos depois, e simultaneamente limitar o conhecimento consumido pelo Codex e pelo Claude Code durante cada tarefa de desenvolvimento.
 
 ---
 
+<a id="msg-u-0010"></a>
+## MSG-U-0010 — Utilizador — posição 19 — 2026-12-29T14:52:46
+
 # you asked
 
 message time: 2026-12-29 14:52:46
+
+<a id="assunto-ass-0212"></a>
+**Assunto [decisoes/implementacao]: Garantia de implementação das decisões**
 
 Quais são as ADRs que garantem, implementação da arquitetura do ambiente de desenvolvimento?
 
 ---
 
+<a id="msg-ia-0010"></a>
+## MSG-IA-0010 — IA — posição 20 — responde a MSG-U-0010 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0213"></a>
+**Assunto [decisoes/implementacao]: Distinção entre decisões registradas e propostas**
 
 Vou conferir quais decisões já estão registradas, quais ainda são propostas e que evidência demonstraria a implementação de cada uma. Também vou separar o papel das ADRs do papel dos testes e controles do ambiente.
 
 Encontrei duas referências sobre como aplicar decisões arquiteturais e conferi as 11 tarefas de implantação no GitHub. Todas aparecem abertas com a etiqueta `status:todo`. Vou cruzar essas tarefas com as decisões de contexto para mostrar o que cada uma conseguiria comprovar.
 
+<a id="assunto-ass-0214"></a>
 # ADRs necessárias para a implementação da arquitetura do ambiente de desenvolvimento
 
 Uma **ADR (*Architecture Decision Record*)** registra uma decisão arquitetural, sua justificativa, suas consequências e os critérios pelos quais sua implementação poderá ser verificada.
@@ -3553,6 +3931,7 @@ Para o ambiente de desenvolvimento do CEPRAEA BEACH PRO, uma ADR precisa estar a
 
 Identifiquei decisões já documentadas e outras que precisam ser formalizadas considerando a arquitetura de Contexto Mínimo e Suficiente e o diagrama de rastreabilidade analisado anteriormente.
 
+<a id="assunto-ass-0215"></a>
 ## 1. ADRs já existentes no seu acervo
 
 | Identificador | Decisão arquitetural | Estado documental | Fonte |
@@ -3569,8 +3948,10 @@ Identifiquei decisões já documentadas e outras que precisam ser formalizadas c
 
 Os estados apresentados são os declarados nos documentos. Não encontrei comprovação suficiente de que todos esses registros estejam implantados nos repositórios atuais.
 
+<a id="assunto-ass-0216"></a>
 ## 2. A ADR mais importante para garantir a implementação
 
+<a id="assunto-ass-0217"></a>
 ### ADR-GOV-001 — Aplicação das decisões arquiteturais pelos agentes
 
 Esse documento já prevê seis invariantes. Uma invariante é uma condição que deve permanecer verdadeira durante a operação do sistema.
@@ -3586,18 +3967,23 @@ Esse documento já prevê seis invariantes. Uma invariante é uma condição que
 
 Fonte documental dos seis invariantes. 
 
+<a id="assunto-ass-0218"></a>
+**Assunto [decisoes/implementacao]: Verificações executáveis de arquitetura**
+
 Existe ainda uma decisão complementar sobre **Architecture Fitness Functions**, verificações executáveis que detectam violações das propriedades arquiteturais. O documento prevê testes automatizados e revisão humana das propriedades que não puderem ser verificadas automaticamente. 
 
 Esses dois documentos fornecem a base metodológica para tornar as decisões arquiteturais verificáveis.
 
 ---
 
+<a id="assunto-ass-0219"></a>
 # 3. Catálogo de ADRs necessárias para a arquitetura proposta
 
 Considerando conjuntamente a pesquisa aprovada, o Obsidian, a arquitetura de contexto, a governança do GitHub e o diagrama de rastreabilidade, proponho o seguinte catálogo.
 
 Os identificadores abaixo são **propostos**, preservando os identificadores dos documentos existentes.
 
+<a id="assunto-ass-0220"></a>
 ## 3.1. Governança e autoridade
 
 | ID proposto | Decisão arquitetural | Propriedade a garantir |
@@ -3608,6 +3994,7 @@ Os identificadores abaixo são **propostos**, preservando os identificadores dos
 | ADR-DEV-004 | Separação entre execução e governança | O executor não controla os mecanismos que avaliam sua entrega |
 | ADR-DEV-005 | Gestão do ciclo de vida das decisões | Aprovação, revisão, substituição e obsolescência preservam o histórico |
 
+<a id="assunto-ass-0221"></a>
 ## 3.2. Organização e estruturação do conhecimento
 
 | ID proposto | Decisão arquitetural | Propriedade a garantir |
@@ -3619,6 +4006,7 @@ Os identificadores abaixo são **propostos**, preservando os identificadores dos
 | ADR-DEV-010 | Convenção de produção documental | Codex e Claude Code produzem registros segundo regras comuns |
 | ADR-DEV-011 | Obsidian como interface de autoria | Produção e manutenção humana do conhecimento desacopladas da execução dos agentes |
 
+<a id="assunto-ass-0222"></a>
 ## 3.3. Rastreabilidade e grafo de conhecimento
 
 Este grupo incorpora diretamente os resultados da análise do diagrama anterior.
@@ -3633,6 +4021,7 @@ Este grupo incorpora diretamente os resultados da análise do diagrama anterior.
 | ADR-DEV-017 | Gestão de contradições, lacunas e substituições | Divergências permanecem identificáveis e auditáveis |
 | ADR-DEV-018 | Índice reconstruível de conhecimento | O índice pode ser regenerado a partir das fontes oficiais |
 
+<a id="assunto-ass-0223"></a>
 ## 3.4. Contexto Mínimo e Suficiente
 
 Este grupo representa o objetivo central da arquitetura investigada.
@@ -3648,6 +4037,7 @@ Este grupo representa o objetivo central da arquitetura investigada.
 | ADR-DEV-025 | Manifesto de contexto por tarefa | É possível reconstruir quais informações foram disponibilizadas e por quê |
 | ADR-DEV-026 | Núcleo compartilhado de instruções | Codex e Claude Code recebem orientações compatíveis e sem duplicação normativa |
 
+<a id="assunto-ass-0224"></a>
 ## 3.5. Ambiente de execução e isolamento
 
 | ID proposto | Decisão arquitetural | Propriedade a garantir |
@@ -3660,6 +4050,7 @@ Este grupo representa o objetivo central da arquitetura investigada.
 | ADR-DEV-032 | Segregação de credenciais | Credenciais administrativas permanecem fora do alcance do executor |
 | ADR-DEV-033 | Controle de recursos e custos | Limites de utilização e contratação permanecem sob autoridade humana |
 
+<a id="assunto-ass-0225"></a>
 ## 3.6. Integração, verificação e homologação
 
 | ID proposto | Decisão arquitetural | Propriedade a garantir |
@@ -3674,6 +4065,7 @@ Este grupo representa o objetivo central da arquitetura investigada.
 | ADR-DEV-041 | Rastreabilidade ponta a ponta | Necessidade, decisão, implementação, teste e aceite permanecem relacionados |
 | ADR-DEV-042 | Homologação humana | Aprovação técnica e aceite funcional possuem autoridades e registros definidos |
 
+<a id="assunto-ass-0226"></a>
 ## 3.7. Eficiência e validação experimental
 
 | ID proposto | Decisão arquitetural | Propriedade a garantir |
@@ -3687,6 +4079,7 @@ Este grupo representa o objetivo central da arquitetura investigada.
 
 ---
 
+<a id="assunto-ass-0227"></a>
 # 4. Relação entre as ADRs e a arquitetura anterior
 
 A arquitetura `ARQ-CMS-000 v0.1.0` contém oito decisões propostas para revisão, identificadas como D01 a D08. 
@@ -3708,6 +4101,7 @@ O catálogo também incorpora responsabilidades que não estavam individualizada
 
 ---
 
+<a id="assunto-ass-0228"></a>
 # 5. O que efetivamente garante a implementação de uma ADR?
 
 Para cada decisão arquitetural, proponho exigir uma cadeia de comprovação.
@@ -3745,6 +4139,7 @@ flowchart TB
 
 O fluxo acima é uma proposta de processo de comprovação. Ele complementa o grafo de relacionamentos semânticos analisado anteriormente.
 
+<a id="assunto-ass-0229"></a>
 ## Exemplo aplicado à ADR-DEV-021
 
 | Registro | Conteúdo ilustrativo |
@@ -3763,6 +4158,7 @@ O fluxo acima é uma proposta de processo de comprovação. Ele complementa o gr
 
 ---
 
+<a id="assunto-ass-0230"></a>
 # 6. Estado atual da implementação no GitHub
 
 Consultei diretamente os dois repositórios do CEPRAEA BEACH PRO em 29/12/2026.
@@ -3783,6 +4179,9 @@ As onze tarefas de implantação da arquitetura estão abertas e classificadas c
 | [ARQ-10](https://github.com/cepraea/cepraea-beach-pro/issues/12) | Revalidação integrada | A fazer |
 | [ARQ-11](https://github.com/cepraea/cepraea-governance/issues/5) | Homologação da arquitetura | A fazer |
 
+<a id="assunto-ass-0231"></a>
+**Assunto [decisoes/implementacao]: Lacuna no índice oficial de decisões**
+
 Também verifiquei que o caminho `.ai/decisions/INDEX.md`, definido como índice oficial pela ADR-GOV-001, retornou `404` nos dois repositórios consultados.
 
 O [AGENTS.md do repositório de produto](https://github.com/cepraea/cepraea-beach-pro/blob/main/AGENTS.md) contém restrições de edição e tratamento de dúvidas, mas ainda não apresenta o mecanismo de consulta e aplicação das ADRs descrito naquele documento.
@@ -3791,6 +4190,7 @@ Isso evidencia uma lacuna entre a documentação disponível e a implementação
 
 ---
 
+<a id="assunto-ass-0232"></a>
 # 7. Parecer conclusivo
 
 O catálogo proposto contém **48 decisões arquiteturais candidatas**, distribuídas em sete grupos.
@@ -3808,6 +4208,9 @@ O catálogo proposto contém **48 decisões arquiteturais candidatas**, distribu
 
 A quantidade representa uma decomposição proposta. Algumas decisões poderão ser consolidadas durante a revisão, evitando duplicidade com ADRs existentes.
 
+<a id="assunto-ass-0233"></a>
+**Assunto [decisoes/implementacao]: Critérios de conclusão de uma decisão**
+
 **Minha recomendação é estabelecer como condição de conclusão de cada ADR a existência de seis elementos.**
 
 1. Decisão formalmente aprovada.
@@ -3819,13 +4222,22 @@ A quantidade representa uma decomposição proposta. Algumas decisões poderão 
 
 A arquitetura somente poderá ser considerada integralmente implementada quando todas as decisões aplicáveis estiverem vinculadas às respectivas evidências de conformidade e os critérios globais de integração estiverem atendidos.
 
+<a id="assunto-ass-0234"></a>
+**Assunto [decisoes/catalogo]: Limite da elaboração do catálogo**
+
 O catálogo apresentado permanece como proposta. Nenhuma ADR foi criada, aprovada ou alterada nos repositórios durante esta análise.
 
 ---
 
+<a id="msg-u-0011"></a>
+## MSG-U-0011 — Utilizador — posição 21 — 2026-12-29T15:50:01
+
 # you asked
 
 message time: 2026-12-29 15:50:01
+
+<a id="assunto-ass-0235"></a>
+**Assunto [resposta/precisao]: Requisitos de precisão e atomicidade**
 
 [SAÍDA OBRIGATÓRIA]
 
@@ -3837,6 +4249,10 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
   - A especificação, a granulidade e a completude estão classificadas como  suficientes pois são sustentadas adequadamente por métricas observáveis, ao ponto de impedir que o resultado pretendido seja alterado.
 - Não houve acréscimo de prosas, ressalvas, distinções, explicações ou informações adicionais que não modificam o resultado pretendido.
 - A resposta está decomposta semanticamente a nível atômica, onde 1 átomo equivale a 1 afirmação (1 verbo).
+
+<a id="assunto-ass-0236"></a>
+**Assunto [resposta/sustentacao]: Classificação e fontes das afirmações**
+
 - As afirmações estão explicitamente classificadas como:
   - [FORTEMENTE SUSTENTADAS]\: A afirmação possui mais de 10 evidências capazes de sustentar o que está sendo afirmado.
   - [PARCIALMENTE SUSTENDADAS]\: A afirmação possui 5 evidências capazes de sustentar o que está sendo afirmado.
@@ -3852,24 +4268,41 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
 
 
 
+<a id="assunto-ass-0237"></a>
+**Assunto [arquitetura/definicao]: Definição dos conceitos do ambiente**
+
 A partir do histórico dessa conversa, entregue a definição inequívoca para:&#x20;
 
 - Arquitetura do ambiente de desenvolvimento
+
+<a id="assunto-ass-0327"></a>
+**Assunto [contexto/minimo-suficiente]: Conceito de contexto solicitado**
+
 - Contexto Mínimo Suficiente
 
 ---
 
+<a id="msg-ia-0011"></a>
+## MSG-IA-0011 — IA — posição 22 — responde a MSG-U-0011 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0238"></a>
+**Assunto [contexto/retirada]: Diferença entre suficiência e minimalidade**
 
 Vou conferir as definições no pedido original e nos documentos desta conversa. Vou separar o significado de cada termo dos testes que permitem verificar sua aplicação a uma tarefa.
 
 O histórico dá critérios diferentes para suficiência e mínimo. O aceite da tarefa demonstra suficiência naquela execução. Para avaliar o mínimo, o protocolo testa a retirada de um trecho por vez, com as obrigações e proteções preservadas.
+
+<a id="assunto-ass-0239"></a>
+**Assunto [arquitetura/definicao]: Organização do ambiente até a homologação**
 
 | ID | Conceito | Definição operacional | Classificação | Fundamentação |
 |---|---|---|---|---|
 | DEF-001 | **Arquitetura do ambiente de desenvolvimento** | É a organização dos componentes, das responsabilidades, das permissões, dos fluxos de informação e dos mecanismos de controle das atividades de desenvolvimento de software, desde a definição da tarefa até a homologação humana da entrega. | [LOGICAMENTE SUSTENTADA] | A01 → A02 → A03 → A04 → A05 |
 | DEF-002 | **Contexto Mínimo Suficiente** | É o conjunto de informações autorizadas para a execução integral de uma tarefa específica por determinado agente, com cobertura de todas as obrigações aplicáveis e sem nenhuma unidade de informação dispensável nas condições de execução estabelecidas. | [LOGICAMENTE SUSTENTADA] | C01 → C02 → C03 → C04 → C05 → C06 → C07 |
 
+<a id="assunto-ass-0241"></a>
 ## 1. Fundamentação da definição de Arquitetura do Ambiente de Desenvolvimento
 
 | ID | Dimensão | Afirmação atômica | Classificação | Evidência |
@@ -3880,6 +4313,7 @@ O histórico dá critérios diferentes para suficiência e mínimo. O aceite da 
 | A04 | Controle | Um verificador independente testa a implementação. | [MINIMAMENTE SUSTENTADAS] | ARQ-CMS-000, §9.  |
 | A05 | Autoridade | Somente o responsável humano autoriza a incorporação da alteração. | [MINIMAMENTE SUSTENTADAS] | ARQ-CMS-000, §9.  |
 
+<a id="assunto-ass-0242"></a>
 ### 1.1. Critérios de especificação da arquitetura
 
 | ID | Dimensão | Elemento obrigatório | Métrica proposta | Limiar de suficiência | Fundamentação lógica |
@@ -3893,6 +4327,7 @@ O histórico dá critérios diferentes para suficiência e mínimo. O aceite da 
 
 **Classificação dos critérios ARQ-C01 a ARQ-C06:** [LOGICAMENTE SUSTENTADA].
 
+<a id="assunto-ass-0243"></a>
 ## 2. Fundamentação da definição de Contexto Mínimo Suficiente
 
 | ID | Dimensão | Afirmação atômica | Classificação | Evidência ou cadeia lógica |
@@ -3905,6 +4340,7 @@ O histórico dá critérios diferentes para suficiência e mínimo. O aceite da 
 | C06 | Minimalidade local | A minimalidade local exige perda reproduzível de suficiência após cada retirada individual admissível. | [LOGICAMENTE SUSTENTADA] | C03 + C04 + C05 |
 | C07 | Comprovação | Uma retirada inconclusiva impede a confirmação da minimalidade. | [LOGICAMENTE SUSTENTADA] | C06 + ausência de resultado conclusivo |
 
+<a id="assunto-ass-0244"></a>
 ### 2.1. Definição operacional dos componentes do conceito
 
 | ID | Componente | Definição atômica | Classificação | Fundamentação |
@@ -3915,6 +4351,7 @@ O histórico dá critérios diferentes para suficiência e mínimo. O aceite da 
 | CMS-D04 | Dispensável | É a propriedade de uma unidade cuja retirada preserva repetidamente a suficiência nas mesmas condições. | [LOGICAMENTE SUSTENTADA] | C03 + C04 + C05 |
 | CMS-D05 | Obrigatória | É a propriedade de uma unidade de informação exigida expressamente pelas regras vigentes. | [MINIMAMENTE SUSTENTADAS] | ARQ-CMS-000, §12.  |
 
+<a id="assunto-ass-0245"></a>
 ### 2.2. Métricas de identificação do Contexto Mínimo Suficiente
 
 | ID | Métrica | Método de cálculo | Resultado necessário | Fundamentação lógica |
@@ -3930,6 +4367,7 @@ O histórico dá critérios diferentes para suficiência e mínimo. O aceite da 
 
 **Classificação dos critérios CMS-M01 a CMS-M08:** [LOGICAMENTE SUSTENTADA].
 
+<a id="assunto-ass-0246"></a>
 ### 2.3. Regra de classificação do contexto
 
 | Condição observável | Classificação do contexto | Fundamentação lógica |
@@ -3942,6 +4380,7 @@ O histórico dá critérios diferentes para suficiência e mínimo. O aceite da 
 
 **Classificação das regras:** [LOGICAMENTE SUSTENTADA].
 
+<a id="assunto-ass-0247"></a>
 ## 3. Método de sustentação e verificação das definições
 
 | ID | Elemento metodológico | Especificação |
@@ -3957,6 +4396,7 @@ O histórico dá critérios diferentes para suficiência e mínimo. O aceite da 
 | MET-09 | Denominador zero | Métrica inaplicável, sem atribuição automática de 100% |
 | MET-10 | Evidência ausente | Resultado indeterminado, sem atribuição automática de aprovação |
 
+<a id="assunto-ass-0248"></a>
 ## 4. Verificação da qualidade das definições entregues
 
 | Dimensão | Critério de avaliação | Resultado observável | Classificação | Sustentação |
@@ -3971,9 +4411,15 @@ O histórico dá critérios diferentes para suficiência e mínimo. O aceite da 
 
 ---
 
+<a id="msg-u-0012"></a>
+## MSG-U-0012 — Utilizador — posição 23 — responde a MSG-IA-0011 — 2026-12-29T17:09:34
+
 # you asked
 
 message time: 2026-12-29 17:09:34
+
+<a id="assunto-ass-0249"></a>
+**Assunto [resposta/precisao]: Precisão em função do resultado pretendido**
 
 [SAÍDA OBRIGATÓRIA]
 
@@ -3985,6 +4431,10 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
   - A especificação, a granulidade e a completude das afirmações estão identificadas e são suficientes para comprovação.
 - Não houve acréscimo de prosas, ressalvas, distinções, explicações ou informações adicionais que não modificam o resultado pretendido.
 - A resposta está decomposta semanticamente a nível atômica, onde 1 átomo equivale a 1 afirmação (1 verbo).
+
+<a id="assunto-ass-0250"></a>
+**Assunto [resposta/sustentacao]: Classificação explícita de cada afirmação**
+
 - As afirmações estão explicitamente classificadas como:
   - [FORTEMENTE SUSTENTADAS]\: A afirmação possui mais de 10 evidências capazes de sustentar o que está sendo afirmado.
   - [PARCIALMENTE SUSTENDADAS]\: A afirmação possui 5 evidências capazes de sustentar o que está sendo afirmado.
@@ -4000,20 +4450,34 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
 
 
 
+<a id="assunto-ass-0251"></a>
+**Assunto [arquitetura/definicao]: Reformulação das duas definições**
+
 A partir do histórico dessa conversa, entregue a definição inequívoca para:&#x20;
 
 - Arquitetura do ambiente de desenvolvimento
+
+<a id="assunto-ass-0328"></a>
+**Assunto [contexto/minimo-suficiente]: Definição inequívoca de contexto**
+
 - Contexto Mínimo Suficiente
 
 ---
 
+<a id="msg-ia-0012"></a>
+## MSG-IA-0012 — IA — posição 24 — responde a MSG-U-0012 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0252"></a>
+**Assunto [arquitetura/definicao]: Elementos humanos e tecnológicos do ambiente**
 
 | ID | Conceito | Definição inequívoca no âmbito deste projeto | Classificação | Fundamentação lógica |
 |---|---|---|---|---|
 | DEF-001 | **Arquitetura do Ambiente de Desenvolvimento** | É a organização dos componentes humanos e tecnológicos, das responsabilidades, das permissões, dos fluxos de informação e dos mecanismos de controle necessários à execução, à verificação e à validação das atividades de desenvolvimento de software. | [LOGICAMENTE SUSTENTADA] | ARQ-01 ∧ ARQ-02 ∧ ARQ-03 ∧ ARQ-04 ∧ ARQ-05 |
 | DEF-002 | **Contexto Mínimo Suficiente** | É o conjunto de informações necessárias ao cumprimento integral das obrigações de uma tarefa específica, sem nenhuma unidade de informação dispensável nas condições de execução estabelecidas. | [LOGICAMENTE SUSTENTADA] | CMS-01 ∧ CMS-02 ∧ CMS-03 ∧ CMS-04 ∧ CMS-05 ∧ CMS-06 |
 
+<a id="assunto-ass-0254"></a>
 ## 1. Fundamentação de DEF-001 — Arquitetura do Ambiente de Desenvolvimento
 
 | ID | Dimensão semântica | Afirmação atômica | Classificação | Evidência documental |
@@ -4024,6 +4488,7 @@ A partir do histórico dessa conversa, entregue a definição inequívoca para:&
 | ARQ-04 | Fluxos de informação | A arquitetura estabelece a transferência de informações entre os componentes. | [MINIMAMENTE SUSTENTADAS] | ARQ-CMS-000, §1.  |
 | ARQ-05 | Controle | A arquitetura estabelece mecanismos independentes de verificação e decisão. | [MINIMAMENTE SUSTENTADAS] | ARQ-CMS-000, §9.  |
 
+<a id="assunto-ass-0255"></a>
 ### 1.1. Correspondência entre definição e arquitetura proposta
 
 | ID | Elemento da definição | Representação concreta no histórico | Fonte |
@@ -4034,6 +4499,7 @@ A partir do histórico dessa conversa, entregue a definição inequívoca para:&
 | ARQ-04 | Fluxos | Necessidade → tarefa → contexto → execução → evidência → decisão humana |  |
 | ARQ-05 | Controles | Isolamento, verificação independente, testes de aceitação, auditoria e autorização humana |  |
 
+<a id="assunto-ass-0256"></a>
 ## 2. Fundamentação de DEF-002 — Contexto Mínimo Suficiente
 
 | ID | Dimensão semântica | Afirmação atômica | Classificação | Evidência documental ou derivação lógica |
@@ -4045,6 +4511,7 @@ A partir do histórico dessa conversa, entregue a definição inequívoca para:&
 | CMS-05 | Necessidade | A necessidade de uma unidade de informação depende da perda de suficiência decorrente de sua ausência. | [LOGICAMENTE SUSTENTADA] | CMS-03 + CMS-04 + teste de retirada.  |
 | CMS-06 | Minimalidade local | A minimalidade local exige a ausência de unidades individualmente dispensáveis. | [LOGICAMENTE SUSTENTADA] | CMS-04 ∧ CMS-05.  |
 
+<a id="assunto-ass-0257"></a>
 ### 2.1. Formalização lógica
 
 | Símbolo | Significado operacional |
@@ -4064,6 +4531,7 @@ A partir do histórico dessa conversa, entregue a definição inequívoca para:&
 | LOG-03 | Unidade necessária | $S(C,T,K)\land\neg S(C\setminus\{u\},T,K)$ | [LOGICAMENTE SUSTENTADA] |
 | LOG-04 | Contexto mínimo suficiente local | $S(C,T,K)\land\forall u\in R:\neg S(C\setminus\{u\},T,K)$ | [LOGICAMENTE SUSTENTADA] |
 
+<a id="assunto-ass-0258"></a>
 ### 2.2. Critérios e métricas de comprovação
 
 | ID | Propriedade | Métrica observável | Critério de aprovação | Fundamentação |
@@ -4076,6 +4544,7 @@ A partir do histórico dessa conversa, entregue a definição inequívoca para:&
 | MET-06 | Redundância | Quantidade de unidades comprovadamente dispensáveis | 0 | LOG-02 |
 | MET-07 | Incerteza experimental | Quantidade de testes de retirada inconclusivos | 0 | LOG-03 e LOG-04 |
 
+<a id="assunto-ass-0259"></a>
 ### 2.3. Método de validação experimental
 
 | ID | Procedimento | Classificação | Evidência ou fundamentação |
@@ -4089,6 +4558,7 @@ A partir do histórico dessa conversa, entregue a definição inequívoca para:&
 | EXP-07 | Classificar cada unidade conforme o efeito reproduzível de sua retirada. | [LOGICAMENTE SUSTENTADA] | LOG-02 e LOG-03 |
 | EXP-08 | Reavaliar o conjunto após cada exclusão definitiva. | [MINIMAMENTE SUSTENTADAS] | ARQ-CMS-000, §12.  |
 
+<a id="assunto-ass-0260"></a>
 ## 3. Método de classificação das afirmações
 
 | Classificação | Critério de atribuição |
@@ -4100,6 +4570,7 @@ A partir do histórico dessa conversa, entregue a definição inequívoca para:&
 | [NAÕ SUSTENTADA] | Ausência de suporte documental e lógico |
 | [NÃO CLASSIFICADA] | Impossibilidade de classificação por limitação do modelo |
 
+<a id="assunto-ass-0261"></a>
 ## 4. Verificação da especificação, granularidade e completude das definições
 
 | Dimensão | Método de verificação | Resultado | Classificação | Sustentação |
@@ -4114,9 +4585,15 @@ A partir do histórico dessa conversa, entregue a definição inequívoca para:&
 
 ---
 
+<a id="msg-u-0013"></a>
+## MSG-U-0013 — Utilizador — posição 25 — responde a MSG-IA-0012 — 2026-12-29T17:27:19
+
 # you asked
 
 message time: 2026-12-29 17:27:19
+
+<a id="assunto-ass-0262"></a>
+**Assunto [resposta/rastreabilidade]: Vínculo das conclusões com o pedido**
 
 [SAÍDA OBRIGATÓRIA]
 
@@ -4129,6 +4606,10 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
     - escopo e prompt do usuário +  justificativas e as garantias verificáveis.
     - objetivo e prompt do usuário +  justificativas e as garantias verificáveis.
     - resultado pretendido e prompt do usuário + justificativas e as garantias verificáveis.
+
+<a id="assunto-ass-0263"></a>
+**Assunto [resposta/precisao]: Atomicidade e ausência de ambiguidade**
+
 - As informações estão escritas de maneira inequívoca.
   - A resposta é uma conclusão dada a partir do uso adequados de métodos, análises, critérios e métricas que quantificam, medem, avaliam, classificam e sustentam as afirmações.
   - A escrita adotada não permite uma interpretação que altere o resultado pretendido
@@ -4140,6 +4621,10 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
   - 1 afirmação possui 1 classificação de sustentação.
   - 1 afirmação possui evidencias verificáveis
   - 1 evidência possui o trecho com o texto exato e a fonte de origem.
+
+<a id="assunto-ass-0264"></a>
+**Assunto [resposta/sustentacao]: Critérios de sustentação das proposições**
+
 - As afirmações estão explicitamente classificadas como:
   - [FORTEMENTE SUSTENTADAS]\: A afirmação possui mais de 10 evidências capazes de sustentar o que está sendo afirmado.
   - [PARCIALMENTE SUSTENDADAS]\: A afirmação possui 5 evidências capazes de sustentar o que está sendo afirmado.
@@ -4151,6 +4636,10 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
 - As fontes de onde as evidências foram extraídas, estão explícitas.
 - Os métodos, os critérios e as métricas utilizados para quantificar, avaliar, classificar, e justificar as afirmações, estão devidamente explicados e especificados e permitem a verificação e validação das afirmações.
 - A resposta identifica e expõe um referencial fundamentado pelo escopo, pelo objetivo e pelo resultado pretendido e a partir dele, mede a suficiência das afirmações.
+
+<a id="assunto-ass-0265"></a>
+**Assunto [resposta/deducao]: Dedução a partir de premissas explícitas**
+
 - Liste apenas as regras gerais, definições ou axiomas fornecidos no contexto ou estritamente estabelecidos.&#x20;
 - Liste os fatos específicos do caso analisado que se enquadram nas regras acima.
 - Demonstre passo a passo como a aplicação da premissa menor na premissa maior leva à próxima etapa (formato: \*Se A implica B, e A é verdadeiro, logo B\*).
@@ -4168,15 +4657,26 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
 
 
 
+<a id="assunto-ass-0266"></a>
+**Assunto [arquitetura/definicao]: Definições deduzidas do histórico**
+
 A partir do histórico dessa conversa, entregue a definição inequívoca para:&#x20;
 
 - Arquitetura do ambiente de desenvolvimento
+
+<a id="assunto-ass-0329"></a>
+**Assunto [contexto/minimo-suficiente]: Definição dedutiva de contexto**
+
 - Contexto Mínimo Suficiente
 
 ---
 
+<a id="msg-ia-0013"></a>
+## MSG-IA-0013 — IA — posição 26 — responde a MSG-U-0013 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
 
+<a id="assunto-ass-0277"></a>
 ## 1. Referencial de análise
 
 | ID | Elemento | Afirmação atômica | Evidência literal do prompt atual | Justificativa | Garantia verificável | Classificação |
@@ -4185,6 +4685,7 @@ A partir do histórico dessa conversa, entregue a definição inequívoca para:&
 | REF-02 | Objetivo | O objetivo consiste na determinação inequívoca do significado dos conceitos solicitados. | “entregue a definição inequívoca” | Eliminação de interpretações com impacto no resultado | Correspondência integral entre definição e propriedades constitutivas | [MINIMAMENTE SUSTENTADAS] |
 | REF-03 | Resultado pretendido | A entrega compreende duas definições independentes. | “Arquitetura do ambiente de desenvolvimento” e “Contexto Mínimo Suficiente” | Enumeração explícita dos objetos solicitados | Duas definições identificadas individualmente | [MINIMAMENTE SUSTENTADAS] |
 
+<a id="assunto-ass-0278"></a>
 ## 2. Premissas maiores — Regras e definições estabelecidas no histórico
 
 | ID | Afirmação atômica | Evidência literal | Fonte de origem | Classificação |
@@ -4196,6 +4697,7 @@ A partir do histórico dessa conversa, entregue a definição inequívoca para:&
 | PM-05 | A dispensabilidade corresponde à preservação reproduzível da suficiência após a retirada de uma unidade de informação. | “É a propriedade de uma unidade cuja retirada preserva repetidamente a suficiência nas mesmas condições.” | Histórico desta conversa, CMS-D04 | [MINIMAMENTE SUSTENTADAS] |
 | PM-06 | A minimalidade local exclui unidades individualmente dispensáveis. | “A minimalidade local exige a ausência de unidades individualmente dispensáveis.” | Resposta imediatamente anterior, CMS-06 | [MINIMAMENTE SUSTENTADAS] |
 
+<a id="assunto-ass-0280"></a>
 ## 3. Premissas menores — Fatos específicos do caso analisado
 
 | ID | Afirmação atômica | Evidência literal | Fonte de origem | Classificação |
@@ -4209,6 +4711,7 @@ A partir do histórico dessa conversa, entregue a definição inequívoca para:&
 | FM-07 | A proposta estabelece um procedimento de avaliação da necessidade informacional. | “A necessidade de cada trecho precisa de um teste de retirada.” | ARQ-CMS-000, §12.  | [MINIMAMENTE SUSTENTADAS] |
 | FM-08 | O procedimento proposto preserva as condições de comparação experimental. | “Fixar pedido, entradas, revisão do código, testes, agente, modelo, nível de esforço, ferramentas, versão da extensão, limite de tempo e ambiente.” | PT-CMS-001, §8.  | [MINIMAMENTE SUSTENTADAS] |
 
+<a id="assunto-ass-0282"></a>
 ## 4. Demonstração dedutiva
 
 **Método:** aplicação das definições estabelecidas mediante *modus ponens*.
@@ -4227,6 +4730,7 @@ $$
 | DED-06 | Minimalidade local ⇒ ausência de unidades individualmente dispensáveis | PM-06 + DED-05 | O contexto mínimo local exclui unidades individualmente dispensáveis. | [LOGICAMENTE SUSTENTADA] |
 | DED-07 | Suficiência ∧ minimalidade local ⇒ contexto mínimo suficiente local | DED-03 + DED-04 + DED-06 | O Contexto Mínimo Suficiente reúne suficiência funcional e minimalidade informacional local. | [LOGICAMENTE SUSTENTADA] |
 
+<a id="assunto-ass-0283"></a>
 ## 5. Verificação da suficiência das afirmações
 
 | Dimensão | Referencial | Método de medição | Resultado observável | Classificação de suficiência | Sustentação |
@@ -4239,6 +4743,7 @@ $$
 | Completude | REF-03 | Definições entregues ÷ definições solicitadas | 2/2 | SUFICIENTE | [LOGICAMENTE SUSTENTADA] |
 | Rastreabilidade documental | PM-01 a PM-06 e FM-01 a FM-08 | Premissas com evidência literal e origem ÷ total de premissas | 14/14 | SUFICIENTE | [LOGICAMENTE SUSTENTADA] |
 
+<a id="assunto-ass-0284"></a>
 ## 6. Resultado final — Definições inequívocas
 
 | ID | Conceito | Definição | Classificação | Fundamentação |
@@ -4248,9 +4753,15 @@ $$
 
 ---
 
+<a id="msg-u-0014"></a>
+## MSG-U-0014 — Utilizador — posição 27 — responde a MSG-IA-0013 — 2026-12-29T17:44:52
+
 # you asked
 
 message time: 2026-12-29 17:44:52
+
+<a id="assunto-ass-0267"></a>
+**Assunto [resposta/rastreabilidade]: Justificativa do escopo do diagrama**
 
 [SAÍDA OBRIGATÓRIA]
 
@@ -4263,6 +4774,10 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
     - escopo e prompt do usuário +  justificativas e as garantias verificáveis.
     - objetivo e prompt do usuário +  justificativas e as garantias verificáveis.
     - resultado pretendido e prompt do usuário + justificativas e as garantias verificáveis.
+
+<a id="assunto-ass-0268"></a>
+**Assunto [resposta/precisao]: Atomicidade das afirmações do diagrama**
+
 - As informações estão escritas de maneira inequívoca.
   - A resposta é uma conclusão dada a partir do uso adequados de métodos, análises, critérios e métricas que quantificam, medem, avaliam, classificam e sustentam as afirmações.
   - A escrita adotada não permite uma interpretação que altere o resultado pretendido
@@ -4274,6 +4789,10 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
   - 1 afirmação possui 1 classificação de sustentação.
   - 1 afirmação possui evidencias verificáveis
   - 1 evidência possui o trecho com o texto exato e a fonte de origem.
+
+<a id="assunto-ass-0269"></a>
+**Assunto [resposta/sustentacao]: Sustentação documental do diagrama**
+
 - As afirmações estão explicitamente classificadas como:
   - [FORTEMENTE SUSTENTADAS]\: A afirmação possui mais de 10 evidências capazes de sustentar o que está sendo afirmado.
   - [PARCIALMENTE SUSTENDADAS]\: A afirmação possui 5 evidências capazes de sustentar o que está sendo afirmado.
@@ -4285,6 +4804,10 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
 - As fontes de onde as evidências foram extraídas, estão explícitas.
 - Os métodos, os critérios e as métricas utilizados para quantificar, avaliar, classificar, e justificar as afirmações, estão devidamente explicados e especificados e permitem a verificação e validação das afirmações.
 - A resposta identifica e expõe um referencial fundamentado pelo escopo, pelo objetivo e pelo resultado pretendido e a partir dele, mede a suficiência das afirmações.
+
+<a id="assunto-ass-0270"></a>
+**Assunto [resposta/deducao]: Restrições sobre as premissas do diagrama**
+
 - Liste apenas as regras gerais, definições ou axiomas fornecidos no contexto ou estritamente estabelecidos.&#x20;
 - Liste os fatos específicos do caso analisado que se enquadram nas regras acima.
 - Demonstre passo a passo como a aplicação da premissa menor na premissa maior leva à próxima etapa (formato: \*Se A implica B, e A é verdadeiro, logo B\*).
@@ -4302,15 +4825,29 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
 
 
 
+<a id="assunto-ass-0271"></a>
+**Assunto [arquitetura/diagrama]: Representação das definições em Mermaid**
+
 A partir do histórico dessa conversa, entregue o diagrama em mermaid com a definição inequívoca para:&#x20;
 
+<a id="assunto-ass-0330"></a>
+**Assunto [arquitetura/definicao]: Arquitetura no diagrama**
+
 - Arquitetura do ambiente de desenvolvimento
+
+<a id="assunto-ass-0331"></a>
+**Assunto [contexto/minimo-suficiente]: Contexto no diagrama**
+
 - Contexto Mínimo Suficiente
 
 ---
 
+<a id="msg-ia-0014"></a>
+## MSG-IA-0014 — IA — posição 28 — responde a MSG-U-0014 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
 
+<a id="assunto-ass-0286"></a>
 ## 1. Referencial de análise
 
 | ID | Elemento | Afirmação atômica | Evidência literal do prompt | Justificativa | Garantia verificável | Classificação |
@@ -4319,6 +4856,7 @@ A partir do histórico dessa conversa, entregue o diagrama em mermaid com a defi
 | REF-02 | Objetivo | O objetivo consiste na representação inequívoca dos conceitos solicitados. | “com a definição inequívoca” | Preservação do significado | Cobertura integral das propriedades constitutivas | [MINIMAMENTE SUSTENTADAS] |
 | REF-03 | Resultado pretendido | A entrega compreende um diagrama Mermaid com dois conceitos. | “entregue o diagrama em mermaid” | Formato explicitamente solicitado | Um diagrama e duas definições | [MINIMAMENTE SUSTENTADAS] |
 
+<a id="assunto-ass-0287"></a>
 ## 2. Premissas maiores — Definições estabelecidas
 
 | ID | Evidência literal | Fonte de origem | Classificação |
@@ -4327,6 +4865,7 @@ A partir do histórico dessa conversa, entregue o diagrama em mermaid com a defi
 | E02 | “É o conjunto de informações necessárias ao cumprimento integral das obrigações de uma tarefa específica, dentro do escopo autorizado, sem nenhuma unidade de informação individualmente dispensável nas mesmas condições de execução.” | Resposta anterior, §6, DEF-002 | [MINIMAMENTE SUSTENTADAS] |
 | E03 | “A dispensabilidade corresponde à preservação reproduzível da suficiência após a retirada de uma unidade de informação.” | Resposta anterior, §2, PM-05 | [MINIMAMENTE SUSTENTADAS] |
 
+<a id="assunto-ass-0288"></a>
 ## 3. Premissas menores — Fatos específicos
 
 | ID | Afirmação atômica | Evidência literal | Fonte de origem | Classificação |
@@ -4336,6 +4875,7 @@ A partir do histórico dessa conversa, entregue o diagrama em mermaid com a defi
 | F03 | A tarefa delimita a finalidade do contexto. | “O Contexto Frugal é definido como o contexto mínimo, porém suficiente, para a execução das tarefas.” | Pedido original de pesquisa, A33 | [MINIMAMENTE SUSTENTADAS] |
 | F04 | A verificação da necessidade informacional exige um teste de retirada. | “A necessidade de cada trecho precisa de um teste de retirada.” | ARQ-CMS-000, §12.  | [MINIMAMENTE SUSTENTADAS] |
 
+<a id="assunto-ass-0289"></a>
 ## 4. Demonstração dedutiva
 
 | ID | Premissa maior — Se A implica B | Premissa menor — A verdadeiro | Conclusão — Logo B | Classificação |
@@ -4347,6 +4887,7 @@ A partir do histórico dessa conversa, entregue o diagrama em mermaid com a defi
 | D05 | E02 ∧ E03 ⇒ ausência de unidades dispensáveis | F04 | A minimalidade local exige indispensabilidade individual sob condições equivalentes. | [LOGICAMENTE SUSTENTADA] |
 | D06 | E01 ∧ E02 ⇒ possibilidade de relacionamento entre os conceitos | F01 ∧ F02 | A arquitetura pretendida orienta o consumo de contexto mínimo suficiente pelos agentes. | [LOGICAMENTE SUSTENTADA] |
 
+<a id="assunto-ass-0290"></a>
 ## 5. Referencial de verificação do diagrama
 
 | Dimensão | Método | Referencial | Resultado | Suficiência | Classificação |
@@ -4359,7 +4900,11 @@ A partir do histórico dessa conversa, entregue o diagrama em mermaid com a defi
 | Completude | Conceitos representados ÷ conceitos solicitados | REF-03 | 2/2 | SUFICIENTE | [LOGICAMENTE SUSTENTADA] |
 | Rastreabilidade | Premissas documentais com evidência literal e origem | E01–E03 e F01–F04 | 7/7 | SUFICIENTE | [LOGICAMENTE SUSTENTADA] |
 
+<a id="assunto-ass-0291"></a>
 ## 6. Resultado final — Diagrama Mermaid
+
+<a id="assunto-ass-0292"></a>
+**Assunto [arquitetura/definicao]: Dimensões estruturais no diagrama**
 
 ```mermaid
 flowchart TB
@@ -4479,6 +5024,7 @@ flowchart TB
     style SG_CMS fill:#F0FDF4,stroke:#059669,stroke-width:1px
 ```
 
+<a id="assunto-ass-0295"></a>
 ## 7. Legenda semântica
 
 | Cor | Significado |
@@ -4496,9 +5042,15 @@ flowchart TB
 
 ---
 
+<a id="msg-u-0015"></a>
+## MSG-U-0015 — Utilizador — posição 29 — responde a MSG-IA-0014 — 2026-12-29T19:25:05
+
 # you asked
 
 message time: 2026-12-29 19:25:05
+
+<a id="assunto-ass-0272"></a>
+**Assunto [resposta/rastreabilidade]: Delimitação da especificação pelo pedido**
 
 [SAÍDA OBRIGATÓRIA]
 
@@ -4509,6 +5061,10 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
     - escopo e prompt do usuário +  justificativas e as garantias verificáveis.
     - objetivo e prompt do usuário +  justificativas e as garantias verificáveis.
     - resultado pretendido e prompt do usuário + justificativas e as garantias verificáveis.
+
+<a id="assunto-ass-0273"></a>
+**Assunto [resposta/precisao]: Granularidade da especificação**
+
 - As informações estão escritas de maneira inequívoca.
   - A resposta é uma conclusão dada a partir do uso adequados de métodos, análises, critérios e métricas que quantificam, medem, avaliam, classificam e sustentam as afirmações.
   - A escrita adotada não permite uma interpretação que altere o resultado pretendido
@@ -4520,6 +5076,10 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
   - 1 afirmação possui 1 classificação de sustentação.
   - 1 afirmação possui evidencias verificáveis
   - 1 evidência possui o trecho com o texto exato e a fonte de origem.
+
+<a id="assunto-ass-0274"></a>
+**Assunto [resposta/sustentacao]: Evidências para a especificação**
+
 - As afirmações estão explicitamente classificadas como:
   - [FORTEMENTE SUSTENTADAS]\: A afirmação possui mais de 10 evidências capazes de sustentar o que está sendo afirmado.
   - [PARCIALMENTE SUSTENDADAS]\: A afirmação possui 5 evidências capazes de sustentar o que está sendo afirmado.
@@ -4531,6 +5091,10 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
 - As fontes de onde as evidências foram extraídas, estão explícitas.
 - Os métodos, os critérios e as métricas utilizados para quantificar, avaliar, classificar, e justificar as afirmações, estão devidamente explicados e especificados e permitem a verificação e validação das afirmações.
 - A resposta identifica e expõe um referencial fundamentado pelo escopo, pelo objetivo e pelo resultado pretendido e a partir dele, mede a suficiência das afirmações.
+
+<a id="assunto-ass-0275"></a>
+**Assunto [resposta/deducao]: Limite dedutivo da especificação**
+
 - Liste apenas as regras gerais, definições ou axiomas fornecidos no contexto ou estritamente estabelecidos.&#x20;
 - Liste os fatos específicos do caso analisado que se enquadram nas regras acima.
 - Demonstre passo a passo como a aplicação da premissa menor na premissa maior leva à próxima etapa (formato: \*Se A implica B, e A é verdadeiro, logo B\*).
@@ -4544,36 +5108,87 @@ Antes de entregar sua resposta, você DEVE, garantir que:&#x20;
 
 ---
 
+<a id="assunto-ass-0276"></a>
+**Assunto [arquitetura/especificacao]: Especificação das dez dimensões do ambiente**
+
 A partir do histórico dessa conversa, especifique:
 
 - os componentes humanos;
 - os componentes tecnológicos, 
 - as responsabilidades, 
+
+<a id="assunto-ass-0320"></a>
+**Assunto [governanca/permissoes]: Permissões para o desenvolvimento assistido**
+
 - as permissões dadas aos agentes para executarem as ações no desenvolvimento de software assistido por ia.
 - os mecanismos de controle das permissões dadas aos agentes para as atividades de desenvolvimento de software assistido por ia.
+
+<a id="assunto-ass-0321"></a>
+**Assunto [contexto/divulgacao-progressiva]: Fluxos de contexto na execução**
+
 - os fluxos de informação (contexto) para que os agentes executem as atividades no desenvolvimento de software assistido por ia.
+
+<a id="assunto-ass-0322"></a>
+**Assunto [governanca/controle-execucao]: Controles sobre as ações dos agentes**
+
 - os mecanismos de controle de execução das ações realizadas pelos agentes no desenvolvimento de software assistido por ia.
+
+<a id="assunto-ass-0323"></a>
+**Assunto [governanca/verificacao-independente]: Controles para verificar as atividades**
+
 - os mecanismos de controle para a verificação das atividades realizadas pelos agentes no desenvolvimento de software assistido por ia.
+
+<a id="assunto-ass-0324"></a>
+**Assunto [governanca/homologacao]: Controles para validar as atividades**
+
 - os mecanismos de controle para a validação das atividades realizadas pelos agentes no desenvolvimento de software assistido por ia.
+
+<a id="assunto-ass-0325"></a>
+**Assunto [contexto/minimo-suficiente]: Informação necessária dentro da autorização**
+
 - o conjunto de informações necessárias ao cumprimento integral das obrigações de uma tarefa específica, dentro do escopo autorizado, sem nenhuma unidade de informação individualmente dispensável nas mesmas condições de execução.
 
 ---
 
+<a id="msg-ia-0015"></a>
+## MSG-IA-0015 — IA — posição 30 — responde a MSG-U-0015 — [DEFINIR: timestamp ausente]
+
 # chatgpt response
+
+<a id="assunto-ass-0296"></a>
+**Assunto [arquitetura/especificacao]: Separação entre regra e funcionamento**
 
 Vou mapear os dez itens às fontes desta conversa. Para cada permissão e controle, vou separar a regra documentada da evidência de funcionamento e identificar os dados que faltam para determinar o contexto mínimo de uma tarefa real.
 
+<a id="assunto-ass-0297"></a>
+**Assunto [isolamento/ambiente-execucao]: Papéis dos ambientes local e remoto**
+
 O parecer de governança destina o Codespaces à execução no repositório A. A proposta local usa o WSL para preparar o contexto e fazer ensaios fictícios. Vou manter esses usos separados na especificação e indicar a prova exigida para cada controle.
+
+<a id="assunto-ass-0298"></a>
+**Assunto [governanca/permissoes]: Diferença entre conta, tarefa e extensão**
 
 A documentação distingue o acesso de uma conta, a autorização da tarefa e o acesso efetivo da extensão. Vou registrar os três separadamente. Isso evita atribuir ao Codex ou ao Claude Code os privilégios observados em uma conta do GitHub.
 
+<a id="assunto-ass-0299"></a>
+**Assunto [governanca/autoridade]: Separação entre edição, revisão e aceite**
+
 A matriz já liga cada operação ao trecho de origem. Para a validação, vou separar três decisões que o histórico trata de forma diferente — a permissão de editar, a aprovação técnica da revisão e o aceite humano do produto.
 
+<a id="assunto-ass-0300"></a>
+**Assunto [governanca/permissoes]: Limites de autorização na tarefa fictícia**
+
 Encontrei no histórico um exemplo útil para demonstrar o limite da autorização. Na tarefa fictícia TAR-007, o agente pode ler dois arquivos e editar a cópia de apenas um. Vou usá-la para mostrar também por que três trechos obrigatórios ainda não comprovam um contexto mínimo.
+
+<a id="assunto-ass-0301"></a>
+**Assunto [resposta/cobertura]: Conferência dos trechos de origem**
 
 A especificação cobre os dez itens. Agora estou conferindo os trechos literais, as referências entre os registros e as contas de cobertura. Os nove casos do ensaio de mesa ficarão separados dos testes previstos nas extensões do VS Code.
 
 Conferi 195 trechos nos arquivos de origem e identifiquei outros 17 nas mensagens. As 27 tabelas mantiveram as colunas e as citações após a conversão de teste do Markdown. Estou finalizando as conclusões sobre permissões e contexto mínimo.
+
+<a id="assunto-ass-0302"></a>
+**Assunto [arquitetura/entrega]: Estado documental da especificação do projeto**
 
 | Entregável | Especificação técnica |
 |---|---|
@@ -4583,6 +5198,7 @@ Conferi 195 trechos nos arquivos de origem e identifiquei outros 17 nas mensagen
 | Data de referência | 29/12/2026 |
 | Estado | Especificação documental sem homologação operacional integral |
 
+<a id="assunto-ass-0303"></a>
 ## 1. Escopo, objetivo e resultado pretendido
 
 | ID | Tipo | Afirmação | Fundamentação | Sustentação |
@@ -4591,6 +5207,7 @@ Conferi 195 trechos nos arquivos de origem e identifiquei outros 17 nas mensagen
 | Z2 | Objetivo | A arquitetura visa ao consumo do Contexto Mínimo Suficiente pelos dois agentes. | “O objetivo é criar a arquitetura do ambiente de desenvolvimento onde os agentes Codex e Claude Code, consomem o Contexto mínimo e suficiente.” | [MINIMAMENTE SUSTENTADAS] |
 | Z3 | Resultado | A especificação abrange as dez dimensões solicitadas. | U1–U10 do pedido atual. | [LOGICAMENTE SUSTENTADA] |
 
+<a id="assunto-ass-0304"></a>
 ## 2. Especificação consolidada
 
 Os identificadores da última coluna remetem às afirmações atômicas, às evidências literais e às respectivas fontes no documento completo.
@@ -4608,6 +5225,7 @@ Os identificadores da última coluna remetem às afirmações atômicas, às evi
 | 09 | Controle da validação | A governança reserva o aceite final à autoridade humana. | [MINIMAMENTE SUSTENTADAS] | L01–L14 |
 | 10 | Contexto Mínimo Suficiente | A definição exige suficiência integral e indispensabilidade individual das informações. | [LOGICAMENTE SUSTENTADA] | K01–K28 |
 
+<a id="assunto-ass-0312"></a>
 ## 3. Condições de execução dos agentes
 
 | Etapa | Condição obrigatória | Consequência da ausência | Sustentação |
@@ -4619,6 +5237,7 @@ Os identificadores da última coluna remetem às afirmações atômicas, às evi
 
 **Fonte:** ARQ-CMS-000, seção 05, condições de passagem. 
 
+<a id="assunto-ass-0313"></a>
 ## 4. Definição formal do Contexto Mínimo Suficiente
 
 | Símbolo | Definição |
@@ -4641,6 +5260,9 @@ S(t,e,C)
 }
 $$
 
+<a id="assunto-ass-0314"></a>
+**Assunto [contexto/metricas]: Critérios quantitativos do conjunto candidato**
+
 | ID | Critério | Resultado obrigatório |
 |---|---|---|
 | CMS-01 | Cumprimento das obrigações | 100% |
@@ -4652,6 +5274,7 @@ $$
 
 **Fundamentação:** item 10 do pedido atual e protocolo de retirada individual da ARQ-CMS-000. 
 
+<a id="assunto-ass-0315"></a>
 ## 5. Verificação da completude documental
 
 | Métrica | Resultado | Sustentação |
@@ -4666,6 +5289,7 @@ $$
 | Deduções com referências identificadas | 18/18 | [LOGICAMENTE SUSTENTADA] |
 | Conclusões dependentes de premissas ausentes | 10 | [LOGICAMENTE SUSTENTADA] |
 
+<a id="assunto-ass-0316"></a>
 ## 6. Resultado final
 
 | Objeto | Conclusão | Sustentação |
@@ -4677,6 +5301,9 @@ $$
 | Contexto mínimo efetivo de uma tarefa real | Conclusão indeterminada por falta de premissa. | [LOGICAMENTE SUSTENTADA] |
 
 As premissas ausentes estão individualizadas nos registros **I01–I10**, na seção 16 do documento completo.
+
+<a id="assunto-ass-0317"></a>
+**Assunto [arquitetura/entrega]: Registro da entrega da especificação**
 
 📦 **Files delivered** · 2026-12-29 19:38
 - 📎 **especificacao-ambiente-ia.md** · especificacao · MD
