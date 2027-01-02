@@ -3,7 +3,7 @@ id: REF-SCR-001
 title: Operacao dos Scripts, Portao de Validacao e Tratamento de Erros
 type: guia
 status: ativo
-version: 2.0.0
+version: 2.1.0
 system: validacao-textual
 owner: "@davis"
 paths:
@@ -45,7 +45,7 @@ python3 scripts/compilar_indice.py --root . --dry-run
 python3 scripts/consultar_contexto.py --stats
 python3 scripts/consultar_contexto.py --list-keys --min-histories 2
 python3 scripts/consultar_contexto.py --key "contexto/minimo-suficiente"
-python3 scripts/consultar_contexto.py --decisoes --estado aceita
+python3 scripts/consultar_contexto.py --decisoes --estado aceita --prefix "arquitetura/" --format md
 python3 scripts/consultar_contexto.py --ref "HIST-20261228-avt#ASS-0010"
 python3 scripts/consultar_contexto.py --search "Codespaces" --limit 10
 ```

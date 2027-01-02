@@ -5,6 +5,10 @@ Este repositorio e um cofre Obsidian dedicado exclusivamente a historicos conver
 ## 1. Regra de Consumo Minimo (Contexto Frugal)
 
 1. **Nunca abra arquivos YAML de historico inteiros** para responder perguntas transversais: use `python3 scripts/consultar_contexto.py` sobre `indice-historicos.sqlite`.
+   - Ocorrencias de chave: `python3 scripts/consultar_contexto.py --key "<dominio/tema>" --limit 100 --format md`
+   - Decisoes por dominio: `python3 scripts/consultar_contexto.py --decisoes --estado aceita --prefix "<dominio>/" --format md` *(estados: `proposta`, `pendente`, `aceita`, `rejeitada`, `substituida`)*
+   - Descobrir chaves: `python3 scripts/consultar_contexto.py --list-keys --prefix "<dominio>/" --min-histories 1`
+   - Ao citar fontes na resposta, **preserve sempre a ancora `#assunto-ass-nnnn`** devolvida pela CLI e informe quando `verification.status` for `pendente`.
 2. **Antes de catalogar ou corrigir um historico**, leia o nucleo normativo em [Guia de Catalogacao de Historicos](./docs/guia-catalogacao-historicos.md) e consulte `taxonomia-assuntos.yml` para reutilizar chaves `subject_key` existentes.
 3. **Carregue modulos N2 apenas sob demanda**:
    - Schemas fechados: [Referencia de Schemas](./docs/ref-schemas.md)

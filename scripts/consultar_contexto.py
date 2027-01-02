@@ -5,11 +5,11 @@ Zero dependencias externas (apenas biblioteca padrao Python).
 
 Exemplos:
     python3 scripts/consultar_contexto.py --stats
-    python3 scripts/consultar_contexto.py --list-keys --min-histories 2
-    python3 scripts/consultar_contexto.py --key "contexto/minimo-suficiente"
-    python3 scripts/consultar_contexto.py --decisoes --estado aceita
+    python3 scripts/consultar_contexto.py --list-keys --prefix "arquitetura/" --min-histories 1
+    python3 scripts/consultar_contexto.py --key "contexto/minimo-suficiente" --format md
+    python3 scripts/consultar_contexto.py --decisoes --estado aceita --prefix "arquitetura/" --format md
     python3 scripts/consultar_contexto.py --ref "HIST-20261228-avt#ASS-0010"
-    python3 scripts/consultar_contexto.py --search "Codespaces" --limit 10
+    python3 scripts/consultar_contexto.py --search "Codespaces" --prefix "isolamento/" --limit 10
 """
 
 from __future__ import annotations
@@ -19,7 +19,15 @@ import json
 import pathlib
 import sqlite3
 import sys
-from typing import Any, cast
+from typing import Any
+
+DECISION_STATES = ("proposta", "pendente", "aceita", "rejeitada", "substituida")
+
+
+def md_cell(val: Any) -> str:
+    if val is None:
+        return ""
+    return str(val).replace("|", "\\|").replace("\r", " ").replace("\n", " ").strip()
 
 
 def connect_db(db_path: pathlib.Path) -> sqlite3.Connection:
@@ -36,22 +44,19 @@ def connect_db(db_path: pathlib.Path) -> sqlite3.Connection:
 
 
 def cmd_stats(conn: sqlite3.Connection, fmt: str) -> int:
-    meta: dict[str, str] = {
-        str(key): str(value)
-        for key, value in conn.execute("SELECT key, value FROM meta").fetchall()
-    }
-    histories: list[dict[str, object]] = [cast(dict[str, object], dict(r)) for r in conn.execute(
+    meta = dict(conn.execute("SELECT key, value FROM meta").fetchall())
+    histories = [dict(r) for r in conn.execute(
         "SELECT h.history_id, h.title, h.date_start, h.date_end, h.verification_status, "
         "(SELECT COUNT(*) FROM messages m WHERE m.history_id = h.history_id) AS messages, "
         "(SELECT COUNT(*) FROM topics t WHERE t.history_id = h.history_id) AS topics, "
         "(SELECT COUNT(*) FROM annotations a WHERE a.history_id = h.history_id) AS annotations "
         "FROM histories h ORDER BY h.date_start"
     ).fetchall()]
-    shared = int(conn.execute(
+    shared = conn.execute(
         "SELECT COUNT(*) FROM (SELECT subject_key FROM topics GROUP BY subject_key HAVING COUNT(DISTINCT history_id) >= 2)"
-    ).fetchone()[0])
+    ).fetchone()[0]
 
-    payload: dict[str, object] = {"meta": meta, "shared_subject_keys": shared, "histories": histories}
+    payload = {"meta": meta, "shared_subject_keys": shared, "histories": histories}
     if fmt == "json":
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return 0
@@ -88,8 +93,14 @@ def cmd_list_keys(conn: sqlite3.Connection, prefix: str | None, min_histories: i
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         return 0
     print(f"# Chaves canonicas retornadas: {len(rows)}")
-    for r in rows:
-        print(f"- {r['subject_key']} ({r['occurrences']} occ / {r['histories']} hist): {r['definition']}")
+    if fmt == "md":
+        print("| Chave (`subject_key`) | Ocorrencias | Historicos | Definicao |")
+        print("| --- | ---: | ---: | --- |")
+        for r in rows:
+            print(f"| `{md_cell(r['subject_key'])}` | {r['occurrences']} | {r['histories']} | {md_cell(r['definition'])} |")
+    else:
+        for r in rows:
+            print(f"- {r['subject_key']} ({r['occurrences']} occ / {r['histories']} hist): {r['definition']}")
     return 0
 
 
@@ -146,8 +157,9 @@ def cmd_key(conn: sqlite3.Connection, key: str, history: str | None, role: str |
         print("| --- | --- | --- | --- | --- |")
         for r in rows:
             print(
-                f"| `{r['global_id']}` | `{r['timestamp']}` | {r['epistemic_role']} / {r['epistemic_status']} | "
-                f"{r['claim']} | `{r['source_path']}#{r['anchor']}` |"
+                f"| `{md_cell(r['global_id'])}` | `{md_cell(r['timestamp'])}` | "
+                f"{md_cell(r['epistemic_role'])} / {md_cell(r['epistemic_status'])} | "
+                f"{md_cell(r['claim'])} | `{md_cell(r['source_path'])}#{md_cell(r['anchor'])}` |"
             )
     else:
         for r in rows:
@@ -159,8 +171,8 @@ def cmd_key(conn: sqlite3.Connection, key: str, history: str | None, role: str |
     return 0
 
 
-def cmd_annotations(conn: sqlite3.Connection, atype: str | None, key: str | None, history: str | None,
-                    estado: str | None, with_excerpt: bool, limit: int, fmt: str) -> int:
+def cmd_annotations(conn: sqlite3.Connection, atype: str | None, key: str | None, prefix: str | None,
+                    history: str | None, estado: str | None, with_excerpt: bool, limit: int, fmt: str) -> int:
     clauses = ["1=1"]
     params: list[Any] = []
     join_subj = ""
@@ -173,10 +185,14 @@ def cmd_annotations(conn: sqlite3.Connection, atype: str | None, key: str | None
     if estado:
         clauses.append("a.estado_aprovacao = ?")
         params.append(estado)
-    if key:
+    if key or prefix:
         join_subj = "JOIN annotation_subjects s ON s.history_id = a.history_id AND s.annotation_id = a.annotation_id"
-        clauses.append("s.subject_key = ?")
-        params.append(key)
+        if key:
+            clauses.append("s.subject_key = ?")
+            params.append(key)
+        if prefix:
+            clauses.append("s.subject_key LIKE ?")
+            params.append(f"{prefix}%")
 
     sql = f"""
         SELECT DISTINCT a.global_id, a.history_id, a.annotation_id, a.message_id, a.type,
@@ -192,26 +208,81 @@ def cmd_annotations(conn: sqlite3.Connection, atype: str | None, key: str | None
     rows = [dict(r) for r in conn.execute(sql, params).fetchall()]
     for r in rows:
         tids = [x[0] for x in conn.execute(
-            "SELECT topic_id FROM annotation_topics WHERE history_id = ? AND annotation_id = ?",
+            "SELECT topic_id FROM annotation_topics WHERE history_id = ? AND annotation_id = ? ORDER BY topic_id",
+            (r["history_id"], r["annotation_id"]),
+        ).fetchall()]
+        skeys = [x[0] for x in conn.execute(
+            "SELECT subject_key FROM annotation_subjects WHERE history_id = ? AND annotation_id = ? ORDER BY subject_key",
             (r["history_id"], r["annotation_id"]),
         ).fetchall()]
         r["topic_ids"] = tids
+        r["subject_keys"] = skeys
 
     if fmt == "json":
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         return 0
 
-    label = f"type={atype}" if atype else "todas"
-    print(f"# Anotacoes ({label}): {len(rows)} registro(s)")
+    filters = [f"type={atype}" if atype else "todas"]
+    if estado:
+        filters.append(f"estado={estado}")
+    if key:
+        filters.append(f"key={key}")
+    if prefix:
+        filters.append(f"prefix={prefix}")
+    if history:
+        filters.append(f"history={history}")
+    print(f"# Anotacoes ({', '.join(filters)}): {len(rows)} registro(s)")
+
+    if fmt == "md":
+        if atype == "decisao":
+            hdr = "| Global ID | Data | Estado | Decisor | Chaves (`subjects`) | Decisao | Condicao | Fonte |"
+            sep = "| --- | --- | --- | --- | --- | --- | --- | --- |"
+            if with_excerpt:
+                hdr += " Trecho |"
+                sep += " --- |"
+            print(hdr)
+            print(sep)
+            for r in rows:
+                subjs = ", ".join(f"`{s}`" for s in r["subject_keys"])
+                line = (
+                    f"| `{md_cell(r['global_id'])}` | `{md_cell(r['data'])}` | `{md_cell(r['estado_aprovacao'])}` | "
+                    f"{md_cell(r['decisor'])} | {subjs} | {md_cell(r['statement'])} | {md_cell(r['condicao'])} | "
+                    f"`{md_cell(r['source_path'])}#{md_cell(r['anchor'])}` |"
+                )
+                if with_excerpt:
+                    line += f" {md_cell((r['excerpt'] or '')[:260])} |"
+                print(line)
+        else:
+            hdr = "| Global ID | Tipo | Estatuto | Chaves (`subjects`) | Enunciado | Fonte |"
+            sep = "| --- | --- | --- | --- | --- | --- |"
+            if with_excerpt:
+                hdr += " Trecho |"
+                sep += " --- |"
+            print(hdr)
+            print(sep)
+            for r in rows:
+                subjs = ", ".join(f"`{s}`" for s in r["subject_keys"])
+                line = (
+                    f"| `{md_cell(r['global_id'])}` | `{md_cell(r['type'])}` | "
+                    f"{md_cell(r['epistemic_status'] or r['status'])} | {subjs} | {md_cell(r['statement'])} | "
+                    f"`{md_cell(r['source_path'])}#{md_cell(r['anchor'])}` |"
+                )
+                if with_excerpt:
+                    line += f" {md_cell((r['excerpt'] or '')[:260])} |"
+                print(line)
+        return 0
+
     for r in rows:
         extra = ""
         if r["type"] == "decisao":
             extra = f" | decisor={r['decisor']} | estado={r['estado_aprovacao']} | data={r['data']} | condicao={r['condicao']}"
         elif r["limitacao"]:
             extra = f" | limitacao={r['limitacao']}"
+        subj_txt = ",".join(r["subject_keys"])
+        topic_txt = ",".join(r["topic_ids"])
         print(
             f"- {r['global_id']} [{r['type']} | {r['epistemic_status'] or r['status']}] "
-            f"(topics={','.join(r['topic_ids'])}): {r['statement']}{extra} | {r['source_path']}#{r['anchor']}"
+            f"(subjects={subj_txt} | topics={topic_txt}): {r['statement']}{extra} | {r['source_path']}#{r['anchor']}"
         )
         if with_excerpt and r["excerpt"]:
             print(f"    excerpt: {r['excerpt'][:260]}")
@@ -265,6 +336,9 @@ def cmd_ref(conn: sqlite3.Connection, ref: str, fmt: str) -> int:
         out["topic_ids"] = [r[0] for r in conn.execute(
             "SELECT topic_id FROM annotation_topics WHERE history_id = ? AND annotation_id = ?", (hid, local_id)
         ).fetchall()]
+        out["subject_keys"] = [r[0] for r in conn.execute(
+            "SELECT subject_key FROM annotation_subjects WHERE history_id = ? AND annotation_id = ?", (hid, local_id)
+        ).fetchall()]
         out["supported_by"] = [dict(r) for r in conn.execute(
             "SELECT ref, relation FROM annotation_support WHERE history_id = ? AND annotation_id = ?", (hid, local_id)
         ).fetchall()]
@@ -283,7 +357,8 @@ def cmd_ref(conn: sqlite3.Connection, ref: str, fmt: str) -> int:
     return 2
 
 
-def cmd_search(conn: sqlite3.Connection, term: str, history: str | None, key: str | None, limit: int, fmt: str) -> int:
+def cmd_search(conn: sqlite3.Connection, term: str, history: str | None, key: str | None,
+               prefix: str | None, limit: int, fmt: str) -> int:
     like = f"%{term}%"
     clauses = ["(t.semantic_title LIKE ? OR t.claim LIKE ? OR t.locator LIKE ?)"]
     params: list[Any] = [like, like, like]
@@ -293,6 +368,9 @@ def cmd_search(conn: sqlite3.Connection, term: str, history: str | None, key: st
     if key:
         clauses.append("t.subject_key = ?")
         params.append(key)
+    if prefix:
+        clauses.append("t.subject_key LIKE ?")
+        params.append(f"{prefix}%")
 
     sql = f"""
         SELECT t.global_id, t.timestamp, t.subject_key, t.epistemic_role, t.epistemic_status,
@@ -308,11 +386,20 @@ def cmd_search(conn: sqlite3.Connection, term: str, history: str | None, key: st
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         return 0
     print(f"# Busca por '{term}': {len(rows)} ocorrencia(s)")
-    for r in rows:
-        print(
-            f"- [{r['timestamp']}] {r['global_id']} [{r['subject_key']}] ({r['epistemic_role']}) "
-            f"{r['semantic_title']}: {r['claim']} | {r['source_path']}#{r['anchor']}"
-        )
+    if fmt == "md":
+        print("| Global ID | Timestamp | Chave | Papel | Proposicao (claim) | Fonte |")
+        print("| --- | --- | --- | --- | --- | --- |")
+        for r in rows:
+            print(
+                f"| `{md_cell(r['global_id'])}` | `{md_cell(r['timestamp'])}` | `{md_cell(r['subject_key'])}` | "
+                f"{md_cell(r['epistemic_role'])} | {md_cell(r['claim'])} | `{md_cell(r['source_path'])}#{md_cell(r['anchor'])}` |"
+            )
+    else:
+        for r in rows:
+            print(
+                f"- [{r['timestamp']}] {r['global_id']} [{r['subject_key']}] ({r['epistemic_role']}) "
+                f"{r['semantic_title']}: {r['claim']} | {r['source_path']}#{r['anchor']}"
+            )
     return 0
 
 
@@ -322,12 +409,12 @@ def main() -> int:
     parser.add_argument("--stats", action="store_true", help="Exibe estatisticas globais do acervo.")
     parser.add_argument("--list-keys", action="store_true", help="Lista chaves canonicas com contagem de ocorrencias.")
     parser.add_argument("--min-histories", type=int, default=0, help="Filtro de historicos minimos em --list-keys.")
-    parser.add_argument("--prefix", default=None, help="Prefixo de dominio em --list-keys (ex.: grafo/).")
-    parser.add_argument("--key", default=None, help="Consulta ocorrencias de uma subject_key.")
+    parser.add_argument("--prefix", default=None, help="Prefixo de dominio em --list-keys, --decisoes, --anotacoes e --search (ex.: arquitetura/).")
+    parser.add_argument("--key", default=None, help="Consulta ocorrencias de uma subject_key (ou filtra --decisoes/--anotacoes/--search).")
     parser.add_argument("--decisoes", action="store_true", help="Lista decisoes humanas registradas em annotations.")
     parser.add_argument("--anotacoes", action="store_true", help="Lista anotacoes analiticas.")
     parser.add_argument("--type", dest="ann_type", default=None, help="Filtra tipo em --anotacoes.")
-    parser.add_argument("--estado", default=None, help="Filtra estado_aprovacao em --decisoes.")
+    parser.add_argument("--estado", choices=DECISION_STATES, default=None, help="Filtra estado_aprovacao em --decisoes.")
     parser.add_argument("--with-excerpt", action="store_true", help="Inclui excerpt literal em --decisoes/--anotacoes.")
     parser.add_argument("--ref", default=None, help="Consulta referencia composta <history_id>#<id>.")
     parser.add_argument("--search", default=None, help="Busca textual em semantic_title, claim e locator.")
@@ -348,11 +435,11 @@ def main() -> int:
         if args.ref:
             return cmd_ref(conn, args.ref, args.format)
         if args.decisoes:
-            return cmd_annotations(conn, "decisao", args.key, args.history, args.estado, args.with_excerpt, args.limit, args.format)
+            return cmd_annotations(conn, "decisao", args.key, args.prefix, args.history, args.estado, args.with_excerpt, args.limit, args.format)
         if args.anotacoes:
-            return cmd_annotations(conn, args.ann_type, args.key, args.history, args.estado, args.with_excerpt, args.limit, args.format)
+            return cmd_annotations(conn, args.ann_type, args.key, args.prefix, args.history, args.estado, args.with_excerpt, args.limit, args.format)
         if args.search:
-            return cmd_search(conn, args.search, args.history, args.key, args.limit, args.format)
+            return cmd_search(conn, args.search, args.history, args.key, args.prefix, args.limit, args.format)
         if args.key:
             return cmd_key(conn, args.key, args.history, args.role, args.ts_from, args.ts_to, args.limit, args.format)
         parser.print_help()
