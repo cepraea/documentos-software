@@ -43,6 +43,29 @@ def connect_db(db_path: pathlib.Path) -> sqlite3.Connection:
     return conn
 
 
+def get_history_verification_map(conn: sqlite3.Connection, history_ids: set[str]) -> dict[str, str]:
+    if not history_ids:
+        return {}
+    placeholders = ",".join("?" for _ in history_ids)
+    rows = conn.execute(
+        f"SELECT history_id, verification_status FROM histories WHERE history_id IN ({placeholders}) ORDER BY history_id",
+        sorted(history_ids),
+    ).fetchall()
+    return {str(r["history_id"]): str(r["verification_status"]) for r in rows}
+
+
+def format_verification_warning(conn: sqlite3.Connection, history_ids: set[str]) -> str | None:
+    vmap = get_history_verification_map(conn, history_ids)
+    by_status: dict[str, list[str]] = {}
+    for hid, st in vmap.items():
+        if st != "aprovado":
+            by_status.setdefault(st, []).append(hid)
+    if not by_status:
+        return None
+    parts = [f"verification.status={st} em {', '.join(hids)}" for st, hids in sorted(by_status.items())]
+    return "Aviso: " + "; ".join(parts)
+
+
 def cmd_stats(conn: sqlite3.Connection, fmt: str) -> int:
     meta = dict(conn.execute("SELECT key, value FROM meta").fetchall())
     histories = [dict(r) for r in conn.execute(
@@ -145,13 +168,17 @@ def cmd_key(conn: sqlite3.Connection, key: str, history: str | None, role: str |
         ).fetchall()
         r["sustains"] = [f"{s['relation']}:{s['target']}" for s in sust]
 
+    hids = {r["history_id"] for r in rows}
     if fmt == "json":
-        print(json.dumps({"subject": dict(subj), "count": len(rows), "occurrences": rows}, ensure_ascii=False, indent=2))
+        vmap = get_history_verification_map(conn, hids)
+        print(json.dumps({"subject": dict(subj), "verification_status_by_history": vmap, "count": len(rows), "occurrences": rows}, ensure_ascii=False, indent=2))
         return 0
 
-    hcount = len({r["history_id"] for r in rows})
-    print(f"# {subj['subject_key']} ({len(rows)} ocorrencias em {hcount} historico(s))")
+    print(f"# {subj['subject_key']} ({len(rows)} ocorrencias em {len(hids)} historico(s))")
     print(f"Definicao: {subj['definition']}")
+    warn = format_verification_warning(conn, hids)
+    if warn:
+        print(warn)
     if fmt == "md":
         print("| Global ID | Timestamp | Papel / Estatuto | Proposicao (claim) | Fonte |")
         print("| --- | --- | --- | --- | --- |")
@@ -218,6 +245,11 @@ def cmd_annotations(conn: sqlite3.Connection, atype: str | None, key: str | None
         r["topic_ids"] = tids
         r["subject_keys"] = skeys
 
+    hids = {r["history_id"] for r in rows}
+    vmap = get_history_verification_map(conn, hids)
+    for r in rows:
+        r["verification_status"] = vmap.get(r["history_id"], "pendente")
+
     if fmt == "json":
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         return 0
@@ -232,6 +264,9 @@ def cmd_annotations(conn: sqlite3.Connection, atype: str | None, key: str | None
     if history:
         filters.append(f"history={history}")
     print(f"# Anotacoes ({', '.join(filters)}): {len(rows)} registro(s)")
+    warn = format_verification_warning(conn, hids)
+    if warn:
+        print(warn)
 
     if fmt == "md":
         if atype == "decisao":
@@ -316,6 +351,9 @@ def cmd_ref(conn: sqlite3.Connection, ref: str, fmt: str) -> int:
             print(json.dumps(out, ensure_ascii=False, indent=2))
             return 0
         print(f"# {out['global_id']} [{out['subject_key']}] ({out['epistemic_role']} | {out['epistemic_status']})")
+        warn = format_verification_warning(conn, {hid})
+        if warn:
+            print(warn)
         print(f"Titulo: {out['semantic_title']} | Timestamp: {out['timestamp']} | Msg: {out['message_id']}")
         print(f"Claim: {out['claim']}")
         print(f"Fonte: {out['source_path']}#{out['anchor']} ({out['locator']})")
@@ -373,7 +411,7 @@ def cmd_search(conn: sqlite3.Connection, term: str, history: str | None, key: st
         params.append(f"{prefix}%")
 
     sql = f"""
-        SELECT t.global_id, t.timestamp, t.subject_key, t.epistemic_role, t.epistemic_status,
+        SELECT t.global_id, t.history_id, t.timestamp, t.subject_key, t.epistemic_role, t.epistemic_status,
                t.semantic_title, t.claim, t.source_path, t.anchor
         FROM topics t
         WHERE {" AND ".join(clauses)}
@@ -382,10 +420,14 @@ def cmd_search(conn: sqlite3.Connection, term: str, history: str | None, key: st
     """
     params.append(limit)
     rows = [dict(r) for r in conn.execute(sql, params).fetchall()]
+    hids = {r["history_id"] for r in rows}
     if fmt == "json":
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         return 0
     print(f"# Busca por '{term}': {len(rows)} ocorrencia(s)")
+    warn = format_verification_warning(conn, hids)
+    if warn:
+        print(warn)
     if fmt == "md":
         print("| Global ID | Timestamp | Chave | Papel | Proposicao (claim) | Fonte |")
         print("| --- | --- | --- | --- | --- | --- |")
