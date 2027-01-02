@@ -1,0 +1,7 @@
+# language: pt
+Funcionalidade: Soma simples
+
+  Cenário: Somar dois números
+    Dado que tenho o número 2
+    Quando somo com 3
+    Então o resultado deve ser 5

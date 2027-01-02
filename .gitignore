@@ -25,3 +25,10 @@ __pycache__/
 Thumbs.db
 *.code-workspace
 arquivo-legado/
+
+.opencode/
+.taskplane/
+.copilot/
+.vscode/
+.claude
+copilot/

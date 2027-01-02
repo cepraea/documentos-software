@@ -1,0 +1,190 @@
+[{
+"resource": "/home/davis/davis/scripts/compilar_indice.py",
+"owner": "Pylance",
+"code": {
+"value": "reportUnnecessaryIsInstance",
+"target": {
+"$mid": 1,
+"path": "python/diagnostics/reportUnnecessaryIsInstance.md",
+"scheme": "file"
+
+}
+},
+"severity": 8,
+"message": "Chamada de isinstance desnecessária. \"Subject\" é sempre uma instância de \"dict[Unknown, Unknown]\"",
+"source": "Pylance",
+"startLineNumber": 292,
+"startColumn": 24,
+"endLineNumber": 292,
+"endColumn": 46,
+"modelVersionId": 6,
+"origin": "extHost2"
+},{
+"resource": "/home/davis/davis/scripts/compilar_indice.py",
+"owner": "Pylance",
+"code": {
+"value": "reportUnknownMemberType",
+"target": {
+"$mid": 1,
+"path": "python/diagnostics/reportUnknownMemberType.md",
+"scheme": "file"
+
+}
+},
+"severity": 8,
+"message": "O tipo de \"get\" é parcialmente desconhecido\n  O tipo de \"get\" é \"Overload[(key: Unknown, default: None = None, /) -> (Unknown | None), (key: Unknown, default: Unknown, /) -> Unknown, (key: Unknown, default: _T@get, /) -> (Unknown | _T@get)]\"",
+"source": "Pylance",
+"startLineNumber": 327,
+"startColumn": 57,
+"endLineNumber": 327,
+"endColumn": 65,
+"modelVersionId": 6,
+"origin": "extHost2"
+},{
+"resource": "/home/davis/davis/scripts/compilar_indice.py",
+"owner": "Pylance",
+"code": {
+"value": "reportUnknownVariableType",
+"target": {
+"$mid": 1,
+"path": "python/diagnostics/reportUnknownVariableType.md",
+"scheme": "file"
+
+}
+},
+"severity": 8,
+"message": "O tipo de \"topic\" é desconhecido",
+"source": "Pylance",
+"startLineNumber": 356,
+"startColumn": 13,
+"endLineNumber": 356,
+"endColumn": 18,
+"modelVersionId": 6,
+"origin": "extHost2"
+},{
+"resource": "/home/davis/davis/scripts/compilar_indice.py",
+"owner": "Pylance",
+"code": {
+"value": "reportUnknownMemberType",
+"target": {
+"$mid": 1,
+"path": "python/diagnostics/reportUnknownMemberType.md",
+"scheme": "file"
+
+}
+},
+"severity": 8,
+"message": "O tipo de \"get\" é parcialmente desconhecido\n  O tipo de \"get\" é \"Overload[(key: Unknown, default: None = None, /) -> (Unknown | None), (key: Unknown, default: Unknown, /) -> Unknown, (key: Unknown, default: _T@get, /) -> (Unknown | _T@get)]\"",
+"source": "Pylance",
+"startLineNumber": 356,
+"startColumn": 22,
+"endLineNumber": 356,
+"endColumn": 30,
+"modelVersionId": 6,
+"origin": "extHost2"
+},{
+"resource": "/home/davis/davis/scripts/compilar_indice.py",
+"owner": "Pylance",
+"code": {
+"value": "reportUnknownMemberType",
+"target": {
+"$mid": 1,
+"path": "python/diagnostics/reportUnknownMemberType.md",
+"scheme": "file"
+
+}
+},
+"severity": 8,
+"message": "O tipo de \"get\" é parcialmente desconhecido\n  O tipo de \"get\" é \"Overload[(key: Unknown, default: None = None, /) -> (Unknown | None), (key: Unknown, default: Unknown, /) -> Unknown, (key: Unknown, default: _T@get, /) -> (Unknown | _T@get)]\"",
+"source": "Pylance",
+"startLineNumber": 357,
+"startColumn": 44,
+"endLineNumber": 357,
+"endColumn": 53,
+"modelVersionId": 6,
+"origin": "extHost2"
+},{
+"resource": "/home/davis/davis/scripts/compilar_indice.py",
+"owner": "Pylance",
+"code": {
+"value": "reportUnknownArgumentType",
+"target": {
+"$mid": 1,
+"path": "python/diagnostics/reportUnknownArgumentType.md",
+"scheme": "file"
+
+}
+},
+"severity": 8,
+"message": "O tipo de argumento é desconhecido\n  O argumento corresponde ao parâmetro \"object\" na função \"__new__\"",
+"source": "Pylance",
+"startLineNumber": 358,
+"startColumn": 26,
+"endLineNumber": 358,
+"endColumn": 46,
+"modelVersionId": 6,
+"origin": "extHost2"
+},{
+"resource": "/home/davis/davis/scripts/compilar_indice.py",
+"owner": "Pylance",
+"code": {
+"value": "reportUnnecessaryIsInstance",
+"target": {
+"$mid": 1,
+"path": "python/diagnostics/reportUnnecessaryIsInstance.md",
+"scheme": "file"
+
+}
+},
+"severity": 8,
+"message": "Chamada de isinstance desnecessária. \"Sustains\" é sempre uma instância de \"dict[Unknown, Unknown]\"",
+"source": "Pylance",
+"startLineNumber": 464,
+"startColumn": 24,
+"endLineNumber": 464,
+"endColumn": 47,
+"modelVersionId": 6,
+"origin": "extHost2"
+},{
+"resource": "/home/davis/davis/scripts/compilar_indice.py",
+"owner": "Pylance",
+"code": {
+"value": "reportUnnecessaryIsInstance",
+"target": {
+"$mid": 1,
+"path": "python/diagnostics/reportUnnecessaryIsInstance.md",
+"scheme": "file"
+
+}
+},
+"severity": 8,
+"message": "Chamada de isinstance desnecessária. \"Relation\" é sempre uma instância de \"dict[Unknown, Unknown]\"",
+"source": "Pylance",
+"startLineNumber": 470,
+"startColumn": 24,
+"endLineNumber": 470,
+"endColumn": 45,
+"modelVersionId": 6,
+"origin": "extHost2"
+},{
+"resource": "/home/davis/davis/scripts/compilar_indice.py",
+"owner": "Pylance",
+"code": {
+"value": "reportUnnecessaryIsInstance",
+"target": {
+"$mid": 1,
+"path": "python/diagnostics/reportUnnecessaryIsInstance.md",
+"scheme": "file"
+
+}
+},
+"severity": 8,
+"message": "Chamada de isinstance desnecessária. \"SupportedBy\" é sempre uma instância de \"dict[Unknown, Unknown]\"",
+"source": "Pylance",
+"startLineNumber": 526,
+"startColumn": 24,
+"endLineNumber": 526,
+"endColumn": 45,
+"modelVersionId": 6,
+"origin": "extHost2"
+}]
