@@ -1,0 +1,617 @@
+system: validacao-textual
+updated: '2027-01-02'
+subjects:
+- subject_key: agentes/alinhamento-instrucoes
+  definition: Compatibilidade de instruções com as formas de busca e leitura de Codex e Claude Code.
+  aliases: []
+- subject_key: agentes/comandos-documentais
+  definition: Comandos do agente para implementar especificações ou documentar o código.
+  aliases: []
+- subject_key: agentes/comandos-permitidos
+  definition: Operações de leitura e execução autorizadas por tarefa.
+  aliases: []
+- subject_key: agentes/comparacao
+  definition: Comparação de desempenho, consumo e esforço entre agentes e configurações.
+  aliases:
+  - artificial-analysis
+- subject_key: agentes/confirmacao-local
+  definition: Verificação das ferramentas ativas por execução de comandos na instalação do utilizador.
+  aliases: []
+- subject_key: agentes/custos
+  definition: Unidades e valores monetários usados na comparação dos agentes.
+  aliases: []
+- subject_key: agentes/inventario
+  definition: Identificação de ferramentas, interfaces, extensões e comandos de recuperação de informações.
+  aliases: []
+- subject_key: ambiente/estado-repositorios
+  definition: Disponibilidade real dos repositórios e da infraestrutura de desenvolvimento e teste.
+  aliases: []
+- subject_key: ambiente/inventario
+  definition: Ferramentas, versões e dependências disponíveis ou pendentes de instalação.
+  aliases: []
+- subject_key: ambiente/provisionamento
+  definition: Preparação e verificação dos componentes do ambiente remoto do produto.
+  aliases: []
+- subject_key: ambiente/wsl
+  definition: Localização de projetos e preparação do ambiente de desenvolvimento no Linux sob Windows.
+  aliases: []
+- subject_key: arquitetura/automacao-autodev
+  definition: Ciclo, papéis e portões do modelo de desenvolvimento full-auto-dev.
+  aliases: []
+- subject_key: arquitetura/definicao
+  definition: Elementos constitutivos e finalidades da arquitetura do ambiente de desenvolvimento.
+  aliases:
+  - def-001
+- subject_key: arquitetura/diagrama
+  definition: Representação gráfica da arquitetura e de sua relação com o contexto.
+  aliases:
+  - mermaid
+- subject_key: arquitetura/duas-fronteiras
+  definition: Separação entre desenvolvimento do produto e custódia da verificação em repositórios distintos.
+  aliases: []
+- subject_key: arquitetura/entrega
+  definition: Formatos e registros de entrega da documentação arquitetural.
+  aliases: []
+- subject_key: arquitetura/especificacao
+  definition: Descrição dos componentes humanos e tecnológicos, responsabilidades, controles e informações do ambiente.
+  aliases: []
+- subject_key: arquitetura/geracao-mermaid
+  definition: Recursos disponíveis para produzir diagramas Mermaid e limitações de execução.
+  aliases: []
+- subject_key: arquitetura/impacto
+  definition: Efeito de novas fontes e avaliações nas decisões de arquitetura.
+  aliases: []
+- subject_key: arquitetura/implantacao
+  definition: Tarefas, dependências e estado de implantação do ambiente.
+  aliases: []
+- subject_key: arquitetura/projeto
+  definition: Desenho do ambiente de desenvolvimento orientado ao contexto da tarefa.
+  aliases:
+  - arq-cms-000
+- subject_key: arquitetura/reconciliacao
+  definition: Seleção de práticas de automação compatíveis com a divisão de responsabilidades do ambiente.
+  aliases: []
+- subject_key: arquitetura/responsabilidades
+  definition: Distribuição de atividades e autoridade entre pessoas e componentes tecnológicos.
+  aliases: []
+- subject_key: arquitetura/tecnologias
+  definition: Relação entre plataforma de uso, linguagem do produto e integração com o executor de testes.
+  aliases: []
+- subject_key: auditoria/portoes
+  definition: Controles de pré-execução, admissão da entrega e promoção no cofre.
+  aliases:
+  - e1
+  - e2
+- subject_key: auditoria/severidade
+  definition: Classificação dos achados e efeitos conforme a fase de elaboração ou execução.
+  aliases: []
+- subject_key: bdd/configuracao-behave
+  definition: Dependências e opções do executor e do formatador de relatórios do Behave.
+  aliases: []
+- subject_key: bdd/cucumber
+  definition: Natureza e função do Cucumber na automação de cenários.
+  aliases: []
+- subject_key: bdd/documentacao-viva
+  definition: Produção de relatórios de comportamento a partir de especificações e resultados.
+  aliases: []
+- subject_key: bdd/exemplo-carrinho
+  definition: Projeto didático de aplicação de cupons com especificações em português.
+  aliases: []
+- subject_key: bdd/ferramentas
+  definition: Ferramentas para especificação, autoria e execução de cenários.
+  aliases: []
+- subject_key: bdd/fluxo
+  definition: Etapas colaborativas da descoberta à demonstração de comportamentos.
+  aliases: []
+- subject_key: bdd/fundamentos
+  definition: Conceitos, classificação e limites do desenvolvimento orientado a comportamento.
+  aliases: []
+- subject_key: bdd/geracao-projeto
+  definition: Instruções e verificações para agentes criarem um projeto de demonstração.
+  aliases: []
+- subject_key: bdd/gherkin
+  definition: Escrita de exemplos e associação entre passos Gherkin e funções executáveis.
+  aliases: []
+- subject_key: bdd/motor-python
+  definition: Escolha entre Behave e pytest-bdd para interpretar cenários em Python.
+  aliases: []
+- subject_key: bdd/rastreabilidade
+  definition: Associação entre requisitos, critérios de aceitação e cenários por identificadores estáveis.
+  aliases: []
+- subject_key: contexto/consumo-tokens
+  definition: Custo em tokens da leitura de arquivos, ferramentas e instruções durante a sessão.
+  aliases: []
+- subject_key: contexto/divulgacao-progressiva
+  definition: Disponibilização de instruções e informações por etapas conforme a necessidade da tarefa.
+  aliases:
+  - progressive-disclosure
+- subject_key: contexto/efeito-tokens-acuracia
+  definition: Relação investigada entre consumo de tokens e acurácia das respostas.
+  aliases: []
+- subject_key: contexto/experimento
+  definition: Desenho de ensaios comparativos para avaliar os efeitos do contexto.
+  aliases: []
+- subject_key: contexto/ficha-tarefa
+  definition: Definição de objetivos, alvos, restrições e critérios para iniciar uma tarefa.
+  aliases: []
+- subject_key: contexto/fontes
+  definition: Contribuição, disponibilidade e redundância das fontes compartilhadas com o agente.
+  aliases: []
+- subject_key: contexto/janela
+  definition: Gestão do limite da janela e do consumo de informações pelos agentes.
+  aliases: []
+- subject_key: contexto/manifesto
+  definition: Registro dos itens entregues ao agente, níveis, razões de inclusão e limites da seleção.
+  aliases: []
+- subject_key: contexto/metricas
+  definition: Medidas e condições de classificação da suficiência e da minimalidade.
+  aliases: []
+- subject_key: contexto/minimo-suficiente
+  definition: Relação entre obrigações da tarefa, suficiência da informação e necessidade de cada unidade.
+  aliases:
+  - contexto-frugal
+  - cms
+  - def-002
+- subject_key: contexto/retirada
+  definition: Avaliação da necessidade de uma unidade por exclusão em condições equivalentes.
+  aliases: []
+- subject_key: contexto/selecao
+  definition: Determinação do conjunto de informações pertinente à tarefa.
+  aliases: []
+- subject_key: contexto/simulacao
+  definition: Ensaios do seletor com dados fictícios.
+  aliases: []
+- subject_key: contexto/transferencia
+  definition: Entrega controlada da seleção de informações ao ambiente remoto.
+  aliases: []
+- subject_key: decisoes/acervo
+  definition: Origem, estado documental e aplicabilidade de decisões já registradas.
+  aliases: []
+- subject_key: decisoes/catalogo
+  definition: Organização das decisões arquiteturais candidatas e vínculo com o desenho anterior.
+  aliases: []
+- subject_key: decisoes/implementacao
+  definition: Critérios e evidências de aplicação de uma decisão arquitetural.
+  aliases:
+  - adr
+  - architecture-decision-record
+- subject_key: documentacao/ancoras
+  definition: Identificação e resolução de destinos de seções em documentos.
+  aliases: []
+- subject_key: documentacao/atomicidade
+  definition: Divisão do conteúdo documental por responsabilidade.
+  aliases: []
+- subject_key: documentacao/ciclo-de-vida
+  definition: Convenções de criação, organização, manutenção e auditoria da documentação.
+  aliases: []
+- subject_key: documentacao/extensao
+  definition: Orientação editorial de tamanho das notas e limites por nível de leitura.
+  aliases: []
+- subject_key: documentacao/identidade
+  definition: Identificação estável e inequívoca de unidades documentais.
+  aliases: []
+- subject_key: documentacao/idioma-propriedades
+  definition: Idioma das chaves de metadados e exceções para nomes nativos do Obsidian.
+  aliases: []
+- subject_key: documentacao/leitura-yaml
+  definition: Leitura e normalização de propriedades antes da validação e indexação.
+  aliases: []
+- subject_key: documentacao/links
+  definition: Representação e manutenção de referências navegáveis entre documentos.
+  aliases: []
+- subject_key: documentacao/metadados
+  definition: Campos de identificação, classificação e controle de vigência de documentos.
+  aliases:
+  - frontmatter-yaml
+- subject_key: documentacao/migracao
+  definition: Transformações automatizadas de arquivos e referências em um acervo.
+  aliases: []
+- subject_key: documentacao/modelos
+  definition: Estrutura reutilizável para criação de notas técnicas.
+  aliases: []
+- subject_key: documentacao/modelos/decisao
+  definition: Campos de um registro de decisão arquitetural.
+  aliases: []
+- subject_key: documentacao/modelos/interface
+  definition: Campos para especificar contratos de interfaces de programação.
+  aliases: []
+- subject_key: documentacao/modelos/requisito
+  definition: Estrutura de requisitos, cenários de aceite e vínculos com outros registros.
+  aliases: []
+- subject_key: documentacao/nomenclatura
+  definition: Relação entre nomes de arquivo, identificadores e convenções de numeração.
+  aliases: []
+- subject_key: documentacao/propriedades-planas
+  definition: Representação de propriedades em um nível com escalares e listas simples.
+  aliases: []
+- subject_key: documentacao/sincronizacao
+  definition: Atualização coordenada da documentação e do código.
+  aliases: []
+- subject_key: documentacao/validacao-esquema
+  definition: Regras para conferir localmente o cabeçalho de cada nota por tipo de registro.
+  aliases:
+  - json-schema
+- subject_key: documentacao/versionamento
+  definition: Controle de inclusão e publicação das versões documentais.
+  aliases: []
+- subject_key: evidencias/armazenamento
+  definition: Separação entre nota e arquivo de prova, controle de acesso, imutabilidade e retenção.
+  aliases: []
+- subject_key: evidencias/integridade
+  definition: Conferência do arquivo de prova contra o resumo registrado e tratamento de divergências.
+  aliases:
+  - artefato-sha256
+- subject_key: evidencias/producao
+  definition: Origem, reprodutibilidade e conteúdo de provas observáveis de execução ou aceite.
+  aliases: []
+- subject_key: evidencias/vinculacao
+  definition: Relação entre verificação ou validação e a evidência correspondente.
+  aliases:
+  - comprovado-por
+  - comprova
+- subject_key: governanca/autoridade
+  definition: Competência de pessoas, sistemas e fontes para autorizar ações e estabelecer regras vigentes.
+  aliases: []
+- subject_key: governanca/controle-execucao
+  definition: Condições para iniciar ou prosseguir com uma operação do agente.
+  aliases: []
+- subject_key: governanca/credenciais
+  definition: Segregação das credenciais de acesso à governança.
+  aliases: []
+- subject_key: governanca/criterio-aprovacao-pesquisa
+  definition: Condição declarada para aceitar a pesquisa sobre os mecanismos de busca.
+  aliases: []
+- subject_key: governanca/homologacao
+  definition: Verificação de adequação ao uso e autoridade para aceitar o resultado.
+  aliases: []
+- subject_key: governanca/integridade-testes
+  definition: Proteção dos testes e validadores contra alterações destinadas a forçar aprovação.
+  aliases: []
+- subject_key: governanca/intervencao-humana
+  definition: Participação da pessoa responsável nas tarefas, revisões e decisões sobre o produto.
+  aliases: []
+- subject_key: governanca/permissoes
+  definition: Limites entre autorização da tarefa e privilégios efetivos dos agentes.
+  aliases: []
+- subject_key: governanca/protecao-configuracoes
+  definition: Restrições de alteração dos mecanismos de controle pelos próprios agentes.
+  aliases: []
+- subject_key: governanca/publicacao-check
+  definition: Comunicação do resultado de validação por aplicativo autorizado para a revisão exata do código.
+  aliases: []
+- subject_key: governanca/veracidade-conclusao
+  definition: Correspondência entre relatos de conclusão e evidências de execução.
+  aliases:
+  - a31-13
+- subject_key: governanca/verificacao-independente
+  definition: Conferência das alterações e execuções por mecanismo independente do executor.
+  aliases: []
+- subject_key: governanca/verificacao-local
+  definition: Controle de alterações e critérios de saída antes da validação independente.
+  aliases: []
+- subject_key: grafo/alcance
+  definition: Expansão das consultas conforme tipos de vínculo e distância da origem.
+  aliases: []
+- subject_key: grafo/auditoria
+  definition: Controles de integridade do conjunto de registros e vínculos.
+  aliases: []
+- subject_key: grafo/cardinalidade
+  definition: Quantidades mínimas e máximas de relações por registro.
+  aliases: []
+- subject_key: grafo/ciclos
+  definition: Percursos fechados no grafo e consequências para a navegação e a ordem de execução.
+  aliases: []
+- subject_key: grafo/conectividade
+  definition: Alcance de raízes legítimas e identificação de componentes desconectados e registros órfãos.
+  aliases: []
+- subject_key: grafo/contradicoes
+  definition: Detecção, bloqueio e resolução de conflitos entre fontes ou registros.
+  aliases: []
+- subject_key: grafo/dependencias
+  definition: Pré-requisitos de interpretação, seleção ou execução e representação do vínculo inverso.
+  aliases:
+  - requires
+  - depende-de
+  - condiciona
+- subject_key: grafo/dicionario
+  definition: Definições normativas dos tipos de registro e dos relacionamentos.
+  aliases: []
+- subject_key: grafo/extracao
+  definition: Escopo, lotes e continuidade da extração de registros a partir de fontes identificadas.
+  aliases: []
+- subject_key: grafo/fronteiras
+  definition: Critérios para distinguir tipos de registro com significados próximos.
+  aliases: []
+- subject_key: grafo/governanca
+  definition: Relações transversais de substituição, dependência, contradição e lacuna.
+  aliases: []
+- subject_key: grafo/indice-sqlite
+  definition: Índice local reconstruível de notas, seções, vínculos e resultados de auditoria.
+  aliases:
+  - indexador-sqlite
+- subject_key: grafo/integridade-referencial
+  definition: Resolução das referências do grafo contra registros existentes.
+  aliases: []
+- subject_key: grafo/lacunas
+  definition: Identificação de informação ou prova ausente e efeito da lacuna sobre o registro afetado.
+  aliases:
+  - lac
+- subject_key: grafo/matriz
+  definition: Relações admissíveis entre tipos de origem e destino e exceções ao conjunto fechado.
+  aliases: []
+- subject_key: grafo/multiplos-predicados
+  definition: Condições de coexistência e exclusão de predicados no mesmo par de registros.
+  aliases: []
+- subject_key: grafo/predicados
+  definition: Significado de uma relação conforme predicado e tipos de origem e destino.
+  aliases: []
+- subject_key: grafo/rastreabilidade
+  definition: Modelo de registros e relacionamentos para reconstruir a cadeia de decisões e resultados.
+  aliases: []
+- subject_key: grafo/reciprocidade
+  definition: Correspondência entre declarações diretas e inversas.
+  aliases: []
+- subject_key: grafo/recuperacao
+  definition: Política de travessia e seleção do conteúdo do grafo para a tarefa.
+  aliases: []
+- subject_key: grafo/recuperacao/arquitetura
+  definition: Alcance das consultas de precedentes e impacto para decisões arquiteturais.
+  aliases: []
+- subject_key: grafo/recuperacao/auditoria
+  definition: Seleção de metadados e conteúdo para investigar conformidade e incidentes.
+  aliases: []
+- subject_key: grafo/recuperacao/correcao
+  definition: Seleção de informações para diagnosticar e corrigir defeitos.
+  aliases: []
+- subject_key: grafo/recuperacao/implementacao
+  definition: Composição e limites de travessia do pacote para implementar funcionalidades.
+  aliases: []
+- subject_key: grafo/recuperacao/revisao
+  definition: Travessia necessária à revisão técnica de uma entrega candidata.
+  aliases: []
+- subject_key: grafo/registro/acao
+  definition: Intervenção delimitada de pessoa ou agente.
+  aliases:
+  - aca
+- subject_key: grafo/registro/arquitetura
+  definition: Estrutura de componentes e contratos.
+  aliases:
+  - arq
+- subject_key: grafo/registro/conclusao
+  definition: Síntese analítica encerrada.
+  aliases:
+  - con
+- subject_key: grafo/registro/criterio-aceitacao
+  definition: Condição observável de aprovação.
+  aliases:
+  - cac
+- subject_key: grafo/registro/decisao
+  definition: Deliberação de autoridade competente.
+  aliases:
+  - dec
+- subject_key: grafo/registro/evidencia
+  definition: Prova observável de um fato.
+  aliases:
+  - evi
+- subject_key: grafo/registro/implementacao
+  definition: Materialização técnica de uma especificação.
+  aliases:
+  - imp
+- subject_key: grafo/registro/interpretacao
+  definition: Atribuição de significado sujeita a revisão.
+  aliases:
+  - int
+- subject_key: grafo/registro/justificativa
+  definition: Argumento que sustenta uma escolha.
+  aliases:
+  - jus
+- subject_key: grafo/registro/motivacao
+  definition: Fator que impulsiona uma decisão ou ação.
+  aliases:
+  - mot
+- subject_key: grafo/registro/necessidade
+  definition: Demanda de valor ou capacidade.
+  aliases:
+  - nec
+- subject_key: grafo/registro/problema
+  definition: Desvio entre estado observado e esperado.
+  aliases:
+  - prb
+- subject_key: grafo/registro/requisito
+  definition: Obrigação verificável do sistema ou processo.
+  aliases:
+  - req
+- subject_key: grafo/registro/validacao
+  definition: Avaliação da adequação ao propósito.
+  aliases:
+  - val
+- subject_key: grafo/registro/verificacao
+  definition: Inspeção objetiva de conformidade.
+  aliases:
+  - ver
+- subject_key: grafo/relacao/determina
+  definition: Imposição de obrigações no grafo de rastreabilidade.
+  aliases:
+  - determina
+  - determinado-por
+- subject_key: grafo/relacao/especifica
+  definition: Detalhamento das condições exigidas no grafo de rastreabilidade.
+  aliases:
+  - especifica
+  - especificado-por
+- subject_key: grafo/relacao/expoe
+  definition: Revelação de problemas no grafo de rastreabilidade.
+  aliases:
+  - expoe
+  - exposto-por
+- subject_key: grafo/relacao/fundamenta
+  definition: Sustentação de juízos no grafo de rastreabilidade.
+  aliases:
+  - fundamenta
+  - fundamentado-por
+- subject_key: grafo/relacao/implementa
+  definition: Concretização de especificações no grafo de rastreabilidade.
+  aliases:
+  - implementa
+  - implementado-por
+- subject_key: grafo/relacao/motiva
+  definition: Impulso para agir ou decidir no grafo de rastreabilidade.
+  aliases:
+  - motiva
+  - motivado-por
+- subject_key: grafo/relacao/origina
+  definition: Origem constitutiva no grafo de rastreabilidade.
+  aliases:
+  - origina
+  - originado-por
+- subject_key: grafo/relacao/produz
+  definition: Geração de artefatos por ações no grafo de rastreabilidade.
+  aliases:
+  - produz
+  - produzido-por
+- subject_key: grafo/relacao/valida
+  definition: Avaliação de mérito e adequação no grafo de rastreabilidade.
+  aliases:
+  - valida
+  - validado-por
+- subject_key: grafo/relacao/verifica
+  definition: Conferência da conformidade técnica no grafo de rastreabilidade.
+  aliases:
+  - verifica
+  - verificado-por
+- subject_key: grafo/sincronismo
+  definition: Atualidade do índice em relação ao conteúdo dos arquivos de origem.
+  aliases: []
+- subject_key: grafo/sucessao
+  definition: Substituição de versões, vigência e preservação de antecessores.
+  aliases:
+  - substitui
+  - substituido-por
+- subject_key: grafo/tipagem
+  definition: Identidade, campos e categorias dos registros de conhecimento.
+  aliases: []
+- subject_key: integracao/github-pages
+  definition: Publicação e visibilidade de relatórios pelo GitHub Pages.
+  aliases: []
+- subject_key: integracao/testes-automatizados
+  definition: Gatilhos e execução de testes por fluxos do GitHub Actions.
+  aliases: []
+- subject_key: isolamento/ambiente-execucao
+  definition: Distribuição de autoria, preparação e execução em ambientes isolados.
+  aliases: []
+- subject_key: isolamento/configuracao-devcontainer
+  definition: Imagem, montagem de arquivos e preparação do ambiente em contêiner.
+  aliases: []
+- subject_key: isolamento/restricao-acesso-arquivos
+  definition: Mecanismos físicos ou lógicos de restrição do acesso dos agentes a arquivos fora do escopo.
+  aliases:
+  - dev-containers
+  - isolamento-filesystem
+- subject_key: obsidian/ambiente-local
+  definition: Estado operacional do cofre e dos serviços no Ubuntu sob o Subsistema do Windows para Linux.
+  aliases:
+  - wsl
+- subject_key: obsidian/consulta
+  definition: Recuperação de notas por propriedades e filtros de conteúdo.
+  aliases: []
+- subject_key: obsidian/estrutura-cofre
+  definition: Organização dos caminhos do cofre e do repositório no editor.
+  aliases: []
+- subject_key: obsidian/incorporacao
+  definition: Exibição de conteúdo de outra nota e distinção de campos de metadados.
+  aliases: []
+- subject_key: obsidian/instalacao
+  definition: Identificação, obtenção e atualização do pacote do Obsidian.
+  aliases: []
+- subject_key: obsidian/integracao
+  definition: Integração do acervo local com o editor e os agentes de desenvolvimento.
+  aliases: []
+- subject_key: obsidian/linha-de-comando
+  definition: Acesso à aplicação e interpretação das saídas pelo terminal.
+  aliases:
+  - obsidian-cli
+- subject_key: obsidian/links-simbolicos
+  definition: Acesso às regras e à documentação por vínculos no sistema de arquivos.
+  aliases: []
+- subject_key: obsidian/plugin-modelos
+  definition: Configuração e uso do plugin nativo para preencher notas a partir de modelos.
+  aliases: []
+- subject_key: obsidian/relatorio
+  definition: Extração e agendamento de informações sobre o cofre.
+  aliases: []
+- subject_key: obsidian/teste-modelos
+  definition: Procedimento de conferência do preenchimento e dos tipos das propriedades após inserção de modelo.
+  aliases: []
+- subject_key: obsidian/tipos-propriedades
+  definition: Compatibilidade de tipos de propriedades entre notas do mesmo cofre.
+  aliases:
+  - types-json
+- subject_key: pesquisa/aderencia
+  definition: Fidelidade entre a exigência original, a atividade planejada e a entrega.
+  aliases: []
+- subject_key: pesquisa/analise
+  definition: Exame semântico, lógico, arquitetural e metodológico do material de pesquisa.
+  aliases: []
+- subject_key: pesquisa/avaliacao
+  definition: Objetos, modalidades e sequência de avaliação do relatório.
+  aliases: []
+- subject_key: pesquisa/cobertura
+  definition: Correspondência quantitativa entre os enunciados solicitados e os resultados documentados.
+  aliases: []
+- subject_key: pesquisa/escopo
+  definition: Limites da investigação sobre o funcionamento dos agentes.
+  aliases: []
+- subject_key: pesquisa/evidencias
+  definition: Natureza e suficiência das provas necessárias para avaliar a pesquisa.
+  aliases: []
+- subject_key: pesquisa/plano
+  definition: Atividades e resultados previstos para a pesquisa.
+  aliases: []
+- subject_key: pesquisa/rastreabilidade
+  definition: Relações verificáveis entre pedido, planejamento, relatório e evidências.
+  aliases: []
+- subject_key: pesquisa/validacao
+  definition: Avaliação da adequação da solução ao objetivo e ao uso.
+  aliases: []
+- subject_key: pesquisa/verificacao
+  definition: Conferência do relatório contra critérios especificados.
+  aliases: []
+- subject_key: requisitos/especificacao
+  definition: Estrutura de requisitos, regras e exemplos nas propostas de especificação.
+  aliases: []
+- subject_key: resposta/cobertura
+  definition: Medição da completude documental da resposta perante o pedido.
+  aliases: []
+- subject_key: resposta/deducao
+  definition: Derivação de conclusões a partir de premissas explícitas do histórico.
+  aliases: []
+- subject_key: resposta/precisao
+  definition: Requisitos de interpretação inequívoca e atomicidade das afirmações.
+  aliases: []
+- subject_key: resposta/rastreabilidade
+  definition: Vínculos entre o pedido, o escopo, o objetivo e o resultado produzido.
+  aliases: []
+- subject_key: resposta/sustentacao
+  definition: Critérios de classificação das afirmações e exposição das evidências e fontes.
+  aliases: []
+- subject_key: video/aceite
+  definition: Cenários e critérios para verificar a marcação de lances na interface.
+  aliases: []
+- subject_key: video/analise
+  definition: Escopo e origem dos requisitos para análise de vídeo de handebol de praia.
+  aliases: []
+- subject_key: video/botoes-fase
+  definition: Controles de interface para classificar lances pelas fases do jogo.
+  aliases: []
+- subject_key: video/clipe-virtual
+  definition: Reprodução e ajuste do intervalo de um lance sem alteração do vídeo de origem.
+  aliases: []
+- subject_key: video/marcacao
+  definition: Registro de lances delimitados pelos instantes do vídeo e pela fase de jogo.
+  aliases: []
+- subject_key: video/persistencia
+  definition: Local e forma de armazenamento dos metadados dos lances.
+  aliases: []
+- subject_key: video/segmentos-fase
+  definition: Representação de segmentos sucessivos ou simultâneos de fase dentro de um lance.
+  aliases: []

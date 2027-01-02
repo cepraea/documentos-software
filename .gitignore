@@ -1,27 +1,27 @@
-
-
-
-# ARQUIVOS QUE SÓ FUNCIONAM LOCALMENTE
-.aiignore
-__pycache__
-
-# Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
-!gradle-wrapper.jar
-
-### Pastas com conteúdo de uso local
-
-.copilot/
+# Obsidian — estado volatil de interface e cache local
 .obsidian/
-.opencode/
-.taskplane/
-.venv/
-.vscode/
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/plugins/*/data.json.bak
+.trash/
 
-copilot/
-cucumber-artifacts/
-doc-as-code/
-full-auto-dev
-obsidian-plan/
-output/
-strictdoc/
-templates/
+# Indice compilado reconstruivel (gerado por scripts/compilar_indice.py)
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite.tmp
+
+# Ambiente Python e caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+*.code-workspace
+arquivo-legado/
